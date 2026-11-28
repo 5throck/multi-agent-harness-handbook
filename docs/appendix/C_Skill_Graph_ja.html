@@ -181,6 +181,7 @@
     <li><strong>グラフインテリジェンス</strong> — 関係を利用したルーティング提案、コンテキストバンドル自動構成</li>
     <li><strong>監査証跡スナップショット</strong> — 時点別グラフスナップショットで関係変化の履歴照会</li>
   </ul>
+  <p><strong>更新（2026-11-23）：</strong>4項目のうち「監査証跡スナップショット」は実装されました。フリートレポート <code>skill-graph-fleet-report.ts</code> が時点別スナップショットを <code>memory/skill-graph-metrics/snapshot-YYYY-MM-DD.json</code> に積み上げ（v2.5.0、毎日03:00の統一バッチが実行）、連続するスナップショットを再生して履歴ページ <code>docs/skill-graph-history.html</code> を描画します。v2.6.0 のオブザーバビリティ拡張（同日）は、6番目のAgentsタブ（プロジェクト別エージェントノードとエージェント&harr;スキル関係の変化）、構造ページ <code>docs/skill-graph-structure.html</code>、git履歴からルートタイムラインを逆構成する <code>memory/skill-graph-metrics/root-backfill.json</code> を追加しました — 残る3項目（ライフサイクル状態機械、バージョン管理・マイグレーション、グラフインテリジェンス）は引き続き未実装のビジョンです。</p>
   <p>要点は、今の設計がこの拡張を妨げないことだ。グラフは1次ストアではなくプロジェクションなので、消費者を増やしたりノードに状態を足しても、原典とジェネレーターだけ変えればよい。</p>
 
    <div class="chapter-nav">

@@ -181,6 +181,7 @@
     <li><strong>Inteligencia del grafo</strong> — sugerencias de enrutamiento basadas en relaciones y composición automática de paquetes de contexto</li>
     <li><strong>Instantáneas de pista de auditoría</strong> — instantáneas puntuales del grafo para consultar el historial de relaciones</li>
   </ul>
+  <p><strong>Actualización (2026-11-23):</strong> uno de los cuatro ítems, &ldquo;instantáneas de pista de auditoría&rdquo;, ya está implementado. El informe de flota <code>skill-graph-fleet-report.ts</code> acumula instantáneas puntuales en <code>memory/skill-graph-metrics/snapshot-YYYY-MM-DD.json</code> (v2.5.0, ejecutado por el lote unificado diario de las 03:00) y reproduce instantáneas consecutivas para renderizar la página de historial <code>docs/skill-graph-history.html</code>. La extensión de observabilidad v2.6.0 (el mismo día) añadió una sexta pestaña de Agents (nodos de agente por proyecto y cambios de relaciones agente&harr;habilidad), la página de estructura <code>docs/skill-graph-structure.html</code> y <code>memory/skill-graph-metrics/root-backfill.json</code>, que reconstruye la línea de tiempo de la raíz desde el historial de git &mdash; los otros tres ítems (máquina de estados del ciclo de vida, versionado y migración, inteligencia del grafo) siguen siendo visión sin implementar.</p>
   <p>La clave es que el diseño actual no bloquea estas extensiones. Como el grafo es una proyección, no un almacén primario, añadir consumidores o estado a los nodos solo requiere cambiar las fuentes y el generador.</p>
 
   <div class="chapter-nav">

@@ -104,13 +104,14 @@ tier: high                     # declaración escalar única (ADR-0102): solo el
   <table>
     <thead><tr><th>Nivel</th><th>Propósito</th><th>Ejemplo de la Familia Claude</th><th>Ejemplo de la Familia Antigravity</th><th>Ejemplo de la Familia Codex</th><th>Ejemplo de Z.AI (GLM)</th></tr></thead>
     <tbody>
-      <tr><td><strong>Alto</strong></td><td>Razonamiento complejo, diseño de arquitectura, planificación</td><td>claude-opus-5-5</td><td>gemini-3.1-pro</td><td>gpt-6.1-sol</td><td>glm-5.3</td></tr>
-      <tr><td><strong>Medio</strong></td><td>Revisión de código, pruebas, revisión de PR, puertas de calidad</td><td>claude-sonnet-5-5</td><td>gemini-3.8-flash</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Alto</strong></td><td>Razonamiento complejo, diseño de arquitectura, planificación</td><td>claude-opus-5-5</td><td>gemini-4-carbon</td><td>gpt-6.2-sol</td><td>glm-5.4</td></tr>
+      <tr><td><strong>Medio</strong></td><td>Revisión de código, pruebas, revisión de PR, puertas de calidad</td><td>claude-sonnet-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
       <tr><td><strong>Bajo</strong></td><td>Codificación rápida y repetitiva, mantenimiento de scripts</td><td>claude-haiku-5-5</td><td>gemini-3.8-flash</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
     </tbody>
   </table>
   </div>
   <p><strong>Novedades (2026-10)</strong> &mdash; el ejemplo de frontmatter de arriba es ahora una única línea escalar (ADR-0102, 2026-10-26). Un archivo de agente declara solo <code>tier: high|medium|low</code> &mdash; la declaración de techo de coste del autor &mdash; sin subclaves por plataforma. El roster <code>agent_tiers</code> del esquema se eliminó, de modo que el bloque <code>models</code> de <code>docs/workspace-schema.json</code> es el único mapeo plataforma&rarr;tier&rarr;modelo; <code>validate-model-registry.ts</code> v2 avisa sobre los bloques <code>tier:</code> heredados en forma de mapa por plataforma y falla sobre ellos cuando la flota converja.</p>
+  <p><strong>Novedades (2026-11-28)</strong> &mdash; tres columnas cambian de nuevo: z.ai Alto pasa a <code>glm-5.4</code>, codex Alto a <code>gpt-6.2-sol</code>, y las casillas de Antigravity son <code>gemini-4-carbon</code> (Alto) y <code>gemini-4-hydrogen</code> (Medio), verificado contra la documentación oficial de modelos el 2026-11-28 (serie Gemini 4). El nivel Bajo conserva deliberadamente <code>gemini-3.8-flash</code> &mdash; ese ID ya no aparece en Medio, solo en Bajo. La columna de claude no cambia.</p>
   <p>Esta asignación estática forma la línea base, pero en el tiempo de ejecución real el PM aplica <strong>Reglas de Ajuste de Nivel</strong> para optimizar dinámicamente el costo. Un agente con una línea base alta (architect) necesita el modelo más fuerte porque debe hacer juicios de diseño complejos. automation-engineer, por otro lado, escribe scripts estandarizados según ADR-0036, por lo que el nivel bajo es suficiente — la única pregunta que importa es si se requiere "juicio pesado."</p>
 
   <h3>Reglas de Ajuste de Nivel — Optimización de Costos en Tiempo de Ejecución</h3>

@@ -181,6 +181,7 @@
     <li><strong>Graph intelligence</strong> — relation-driven routing suggestions and automatic context bundle composition</li>
     <li><strong>Audit trail snapshots</strong> — point-in-time graph snapshots for querying relation history</li>
   </ul>
+  <p><strong>Update (2026-11-23):</strong> one of the four items, &ldquo;audit trail snapshots&rdquo;, is now implemented. The fleet report <code>skill-graph-fleet-report.ts</code> accumulates point-in-time snapshots at <code>memory/skill-graph-metrics/snapshot-YYYY-MM-DD.json</code> (v2.5.0, run by the daily unified 03:00 batch) and replays consecutive snapshots to render the history page <code>docs/skill-graph-history.html</code>. The v2.6.0 observability extension (same day) added a sixth Agents tab (per-project agent nodes and agent&harr;skill relationship changes), the structure page <code>docs/skill-graph-structure.html</code>, and <code>memory/skill-graph-metrics/root-backfill.json</code>, which reconstructs the root timeline from git history &mdash; the other three items (lifecycle state machine, versioning and migration, graph intelligence) remain unimplemented vision.</p>
   <p>The point is that today's design does not block these extensions. Because the graph is a projection, not a primary store, adding consumers or node state only requires changing the sources and the generator.</p>
 
    <div class="chapter-nav">

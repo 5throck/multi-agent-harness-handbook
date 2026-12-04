@@ -181,6 +181,7 @@
     <li><strong>그래프 인텔리전스</strong> — 관계를 이용한 라우팅 제안, 컨텍스트 번들 자동 구성</li>
     <li><strong>감사 추적 스냅샷</strong> — 시점별 그래프 스냅샷으로 관계 변화 이력 조회</li>
   </ul>
+  <p><strong>업데이트(2026-11-23):</strong> 네 항목 중 &lsquo;감사 추적 스냅샷&rsquo;은 구현됐다. 플릿 리포트 <code>skill-graph-fleet-report.ts</code>가 시점별 스냅샷을 <code>memory/skill-graph-metrics/snapshot-YYYY-MM-DD.json</code>에 적립하고(v2.5.0, 매일 03:00 통합 배치가 실행), 연속 스냅샷을 리플레이해 이력 페이지 <code>docs/skill-graph-history.html</code>을 렌더링한다. v2.6.0 관측 확장(같은 날)은 여기에 여섯 번째 에이전트 탭(프로젝트별 에이전트 노드·에이전트&harr;스킬 관계 변화), 구조 페이지 <code>docs/skill-graph-structure.html</code>, git 이력에서 루트 타임라인을 역재구성하는 <code>memory/skill-graph-metrics/root-backfill.json</code>을 더했다 &mdash; 나머지 세 항목(생애주기 상태 기계, 버전 관리·마이그레이션, 그래프 인텔리전스)은 여전히 미구현 비전이다.</p>
   <p>핵심은 지금의 설계가 이 확장을 막지 않는다는 것이다. 그래프가 1차 저장소가 아니라 투영이기 때문에, 소비자를 늘리거나 노드에 상태를 더해도 원천과 제너레이터만 고치면 된다.</p>
 
   <div class="chapter-nav">

@@ -3,6 +3,9 @@
 ### Added
 - Added `SECURITY.md` so GitHub reports a configured security policy under the **Security and quality** tab. It documents supported versions, private vulnerability reporting through GitHub Security Advisories, in-scope and out-of-scope report types, the disclosure policy, safe harbor, and the repository's existing security controls.
 
+### Fixed
+- **Chapter 10 learning objectives**: the `LOCKED·MERGE·DOCS_MERGE·…·ENV_SAMPLE SYNC` token chain had no spaces, so it offered no line-break point and overflowed the page container. The separators now carry spaces so the line wraps.
+
 ## 2026-11-21
 
 ### Changed

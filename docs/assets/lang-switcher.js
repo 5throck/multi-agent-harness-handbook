@@ -1,16 +1,15 @@
 /**
- * lang-switcher.js — Language switcher for the Multi-Agent Harness Handbook
+ * lang-switcher.js — Language switcher for handbook sites
  *
- * Provides a dropdown that lets users switch between Korean (default),
- * English, and Japanese translations of each page.
+ * Provides a dropdown that lets users switch between the Korean canonical
+ * page (suffix-less file) and its _en / _ja / _es translations.
  *
  * Behaviour:
  * - On load: reads localStorage('lang') and sets the matching option.
- * - Detects the current page language from the URL suffix (_en, _ja).
- * - Uses fetch(url, { method: 'HEAD' }) to check whether _en.html / _ja.html
- *   variants exist; caches results and disables options for unavailable
- *   languages.
- * - On change: strips any existing _en / _ja suffix from the current URL,
+ * - Detects the current page language from the URL suffix (_en, _ja, _es).
+ * - Uses fetch(url, { method: 'HEAD' }) to check whether each variant
+ *   exists; caches results and disables options for unavailable languages.
+ * - On change: strips any existing language suffix from the current URL,
  *   appends the new suffix (empty for Korean), saves to localStorage('lang'),
  *   and navigates to the new URL.
  *
@@ -20,6 +19,7 @@
  *       <option value="">한국어</option>
  *       <option value="en">English</option>
  *       <option value="ja">日本語</option>
+ *       <option value="es">Español</option>
  *     </select>
  *   </div>
  */
@@ -118,13 +118,13 @@
   }
 
   /**
-   * Resolves the URL to use for Korean. Most page families have a
-   * suffix-less file for Korean, but some (docs/setup/SETUP_*,
-   * SETUP_CHECKLIST_*) ship only `_en`/`_ja`/`_ko` variants with no
-   * suffix-less file. Deriving the scheme from the CURRENT page's own
-   * suffix breaks when switching directly from `_en`/`_ja` to Korean (e.g.
-   * from SETUP_CHECKLIST_en.html the plain SETUP_CHECKLIST.html 404s), so
-   * instead probe the plain file first and fall back to the `_ko` file.
+   * Resolves the URL to use for Korean. Every page group ships a
+   * suffix-less file as the Korean canonical variant (including
+   * docs/setup/SETUP_* and SETUP_CHECKLIST_*), so the plain target URL
+   * is normally correct. As a defensive fallback — e.g. if a future
+   * page family ever shipped suffixed variants without a suffix-less
+   * file — probe the plain file first and fall back to the `_ko` file
+   * rather than deriving the scheme from the CURRENT page's own suffix.
    * @param {function(string)} callback — invoked with the resolved URL
    */
   // Most browsers refuse fetch() against file:// URLs (opaque-origin CORS

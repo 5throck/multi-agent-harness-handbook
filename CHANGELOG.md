@@ -1,5 +1,10 @@
 ## [Unreleased]
 
+## Unreleased
+
+- Make handbook navigation and content readable on phones with an accessible sidebar drawer.
+- Re-vendor the shared handbook assets and validation tools.
+
 ### Added
 - Added `SECURITY.md` so GitHub reports a configured security policy under the **Security and quality** tab. It documents supported versions, private vulnerability reporting through GitHub Security Advisories, in-scope and out-of-scope report types, the disclosure policy, safe harbor, and the repository's existing security controls.
 

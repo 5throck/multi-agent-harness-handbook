@@ -24,8 +24,9 @@
      R. Checklist
      S. Workflow
      T. Search & Utilities
-     U. Responsive
-     V. Print
+     U. Utilities
+     V. Responsive (mobile sidebar drawer at 900px)
+     W. Print
    ========================================================================== */
 
 /* ==========================================================================
@@ -115,7 +116,9 @@ nav a {
   text-decoration: none;
   font-size: var(--font-size-small);
   border-left: 2px solid transparent;
-  transition: all .15s;
+  /* Explicit properties, not `all`: an `all` transition also animates the INHERITED `visibility`
+     of the mobile drawer, leaving the links unfocusable for the first .15s after it opens. */
+  transition: color .15s, background-color .15s, border-left-color .15s;
 }
 
 nav a:hover { color: var(--accent); background: var(--bg3); border-left-color: var(--accent); }
@@ -333,9 +336,6 @@ pre {
 }
 pre code { background: none; border: none; padding: 0; font-size: .875em; line-height: 1.6; }
 
-/* Code in table cells */
-td code { font-size: var(--font-size-label); }
-
 /* Blockquote */
 blockquote {
   border-left: 4px solid var(--accent);
@@ -356,6 +356,7 @@ tr:nth-child(even) td { background: var(--bg2); }
 /* First column: header nowrap, data auto-wrap (all tables) */
 th:first-child { white-space: nowrap; }
 td:first-child { width: auto; }
+td code { font-size: var(--font-size-label); }
 
 /* Table adjacency spacing */
 table + p,
@@ -641,10 +642,12 @@ pre.code-block {
   margin-bottom: 10px;
 }
 
-.platform-block.claude      { border-top: 3px solid var(--accent-green); }
-.platform-block.claudeapp   { border-top: 3px dashed var(--accent-green); }
-.platform-block.agy         { border-top: 3px solid var(--accent-dark); }
-.platform-block.antigravity { border-top: 3px dashed var(--accent-purple); }
+/* Top-border geometry: solid = CLI/app primary, dashed = the app/desktop sibling.
+   Colors stay on the themeable --platform-* tokens (every theme defines them). */
+.platform-block.claude      { border-top: 3px solid var(--platform-claude); }
+.platform-block.claudeapp   { border-top: 3px dashed var(--platform-claudeapp); }
+.platform-block.agy         { border-top: 3px solid var(--platform-agy); }
+.platform-block.antigravity { border-top: 3px dashed var(--platform-antigravity); }
 
 .situation {
   background: var(--bg-situation);
@@ -1185,7 +1188,7 @@ pre.code-block {
   transition: background-color .2s, border-color .2s, color .2s;
 }
 .search-bar input:focus { outline: none; border-color: var(--accent); }
-.search-bar .search-icon { position: absolute; left: calc(var(--spacing-unit) * 2.5); top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: 14px; pointer-events: none; }
+.search-bar .search-icon { position: absolute; left: calc(var(--spacing-unit) * 2.5); top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: var(--font-size-compact); pointer-events: none; }
 .search-bar .search-shortcut { position: absolute; right: calc(var(--spacing-unit) * 2); top: 50%; transform: translateY(-50%); color: var(--text-dim); font-size: var(--font-size-label); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 6px; pointer-events: none; }
 
 .search-results {
@@ -1229,6 +1232,45 @@ pre.code-block {
 }
 .inpage-search-bar .inpage-btn:hover { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
 .inpage-search-bar .match-count { font-size: var(--font-size-label); color: var(--text-dim); white-space: nowrap; }
+
+/* In-page search widget (injected into the sidebar by inpage-search.js) */
+.ip-search { padding: 10px 14px 12px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+.ip-search .ip-row { position: relative; display: flex; align-items: center; }
+.ip-search input {
+  width: 100%; padding: 7px 28px 7px 10px;
+  font-size: var(--font-size-small); font-family: var(--font-family);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--bg); color: var(--text); outline: none;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.ip-search input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--bg3); }
+.ip-search .ip-clear { position: absolute; right: 6px; border: none; background: none; color: var(--text-dim); cursor: pointer; font-size: 16px; line-height: 1; display: none; padding: 2px 4px; }
+.ip-search .ip-count { margin-top: 6px; font-size: var(--font-size-micro); color: var(--text-dim); min-height: 13px; }
+mark.ip-hit { background: var(--bg-note); color: inherit; border-radius: 2px; padding: 0 1px; }
+mark.ip-hit.ip-active { background: var(--bg-warn); outline: 2px solid var(--accent-amber); }
+
+/* Landing-page site search widget (injected by site-search.js) */
+.ss-wrap { margin: 0 0 40px; position: relative; }
+.ss-wrap input {
+  width: 100%; padding: 13px 16px; font-size: var(--font-size-body); font-family: var(--font-family);
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--bg); color: var(--text); outline: none;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.ss-wrap input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--bg3); }
+.ss-results {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); max-height: 62vh; overflow-y: auto; z-index: 30; display: none;
+}
+.ss-results.show { display: block; }
+.ss-item { display: block; padding: 10px 16px; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--text); }
+.ss-item:last-child { border-bottom: none; }
+.ss-item:hover, .ss-item.ss-active { background: var(--bg3); }
+.ss-item .ss-h { font-size: var(--font-size-compact); font-weight: 600; color: var(--accent); font-family: var(--font-mono); }
+.ss-item .ss-p { font-size: var(--font-size-label); color: var(--text-dim); margin-top: 2px; }
+.ss-msg { padding: 14px 16px; color: var(--text-dim); font-size: var(--font-size-small); }
+.ss-hint { margin-top: 8px; font-size: var(--font-size-label); color: var(--text-dim); }
 
 /* Dark mode toggle */
 .dark-mode-toggle {
@@ -1290,23 +1332,23 @@ pre.code-block {
 }
 
 /* ==========================================================================
-   U. Utility Classes
+   U. Utilities
    ========================================================================== */
 
 /* Dim text */
 .text-dim { color: var(--text-dim); font-size: var(--font-size-small); }
 
 /* Figure caption */
-.fig-caption { font-size: 12.5px; color: var(--text-dim); text-align: center; margin-top: 10px; }
+.fig-caption { font-size: var(--font-size-label); color: var(--text-dim); text-align: center; margin-top: 10px; }
 
 /* Flat/unstyled list */
 .flat-list { list-style: none; padding: 0; line-height: 2.2; }
 
 /* SVG / diagram container */
-.diagram-frame { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin: 20px 0 28px; }
+.diagram-frame { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; margin: 20px 0 28px; }
 
 /* Plain pre (non-code-block) */
-.pre-plain { font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: var(--text); white-space: pre; }
+.pre-plain { font-family: var(--font-mono); font-size: var(--font-size-small); line-height: 1.7; color: var(--text); white-space: pre; }
 
 /* cmd-chip non-link modifier */
 .cmd-chip--label { cursor: default; }
@@ -1315,16 +1357,147 @@ pre.code-block {
    V. Responsive
    ========================================================================== */
 
+/* SIDEBAR-DRAWER v1 */
+/* Mobile sidebar drawer. Contract: sidebar pages use
+   `.layout > nav` + `main`; assets/sidebar-toggle.js adds `html.sidebar-js`
+   (before first paint) and the ☰ button + backdrop. Without the script the
+   nav falls back to a bounded block stacked above main. */
+
+/* The toggle and backdrop never show on desktop, even if the script ran. */
+.sidebar-toggle, .sidebar-backdrop { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  main { padding: 72px 16px 64px; overflow-x: hidden; }
+  .reading { min-width: 0; }
+
+  /* Headings jumped to via hash links must clear the fixed buttons */
+  main h2, main h3, main [id] { scroll-margin-top: 72px; }
+
+  /* Opaque strip behind the fixed controls (☰, language switcher, dark toggle) so scrolled
+     text never runs under them. Keyed on the marker class: pages without the script keep
+     the plain layout. Below the controls (z 150/310), the backdrop (290) and the drawer (300). */
+  html.sidebar-js body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: calc(64px + env(safe-area-inset-top));
+    z-index: 140;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    transition: background-color .2s, border-color .2s;
+  }
+
+  /* main{overflow-x:hidden} must never silently clip content: long tokens wrap, grid/flex
+     children may shrink below their content width, wide schedule tables scroll in their wrapper. */
+  .reading { overflow-wrap: break-word; }
+  .reading code { overflow-wrap: anywhere; }
+  .reading pre code { overflow-wrap: normal; }
+  .compare-col, .col, .level-desc { min-width: 0; }
+  .table-schedule { overflow-x: auto; }
+  /* th/td wrap with overflow-wrap:anywhere, so without a floor the wrapper's narrow width would
+     squeeze the first two columns to one character per line instead of scrolling. */
+  .table-schedule th:nth-child(1), .table-schedule td:nth-child(1) { min-width: 18ch; }
+  .table-schedule th:nth-child(2), .table-schedule td:nth-child(2) { min-width: 24ch; }
+
+  /* No-JS fallback: nav stacked above main, bounded and scrollable */
+  html:not(.sidebar-js) .layout > nav {
+    position: static;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    max-height: 50vh;
+    overflow-y: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Drawer (closed) */
+  html.sidebar-js .layout > nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(82vw, 300px);
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 300;
+    padding-top: calc(64px + env(safe-area-inset-top));
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform .2s ease, visibility 0s linear .2s;
+    overscroll-behavior: contain;
+    box-shadow: var(--shadow-md);
+  }
+  /* Drawer (open) */
+  html.sidebar-open .layout > nav {
+    transform: none;
+    visibility: visible;
+    transition: transform .2s ease;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 290;
+    background: rgb(0 0 0 / .45);
+  }
+  .sidebar-backdrop[hidden] { display: none; }
+
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: calc(16px + env(safe-area-inset-top));
+    left: calc(12px + env(safe-area-inset-left));
+    width: 44px;
+    height: 44px;
+    z-index: 310;
+    padding: 0;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text);
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s;
+  }
+  .sidebar-toggle:hover { background: var(--bg3); border-color: var(--accent); }
+  .sidebar-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Scroll lock while the drawer is open */
+  html.sidebar-open, html.sidebar-open body { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.sidebar-js .layout > nav, html.sidebar-open .layout > nav { transition: none; }
+}
+
 @media (max-width: 640px) {
-  main { padding: 40px 18px 60px; }
   .chapter-nav { flex-direction: column; }
   .stat-grid, .compare-grid, .obj-grid { grid-template-columns: 1fr; }
   .grid { grid-template-columns: 1fr; }
-  nav { width: 200px; min-width: 200px; }
+  h1 { font-size: 1.6rem; }
+  h2 { font-size: 1.3rem; }
+  th:first-child { white-space: normal; }
+  /* minmax(0,1fr): a plain 1fr track is minmax(auto,1fr), so a long URL/code token in the value
+     cell would widen the track past the overflow:hidden box and get clipped. */
+  .version-box, .variant-list { grid-template-columns: fit-content(45%) minmax(0, 1fr); }
+  .vvalue, .variant-row > * { min-width: 0; overflow-wrap: anywhere; }
+  .variant-name { white-space: normal; overflow-wrap: anywhere; }
 }
 
 /* ==========================================================================
-   V. Print
+   W. Print
    ========================================================================== */
 
 footer {
@@ -1338,11 +1511,14 @@ footer {
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
-
 @media print {
-  nav, .dark-mode-toggle, .lang-switcher, .inpage-search-bar, .search-bar { display: none !important; }
+  nav, .dark-mode-toggle, .lang-switcher, .inpage-search-bar, .search-bar,
+  .sidebar-toggle, .sidebar-backdrop { display: none !important; }
+  html.sidebar-js body::before { display: none !important; }
+  html, body { overflow: visible !important; }
   body { margin: 0; padding: 0; max-width: none; }
   main { padding: 0; }
   .reading { max-width: none; }
   .layout { display: block; }
+  footer { font-size: var(--font-size-label); color: var(--text-dim); padding: calc(var(--spacing-unit) * 3) 0; text-align: center; }
 }

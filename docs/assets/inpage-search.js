@@ -2,6 +2,7 @@
    - Injects a search box at the top of the sidebar (nav)
    - Highlights matches in main content + count + Enter for next (Shift+Enter for previous)
    - Auto-applies ?q= from landing search
+   - Styles live in handbook-components.css (.ip-search*, mark.ip-hit*) — no <style> injection (CSP-friendly, theme-aware)
    Note: Sidebar nav links are NOT filtered (bundled labels disappeared entirely when enabled). Do not re-enable. */
 (function () {
   'use strict';
@@ -44,43 +45,12 @@
     return strings[lang] || strings.ko;
   }
 
-  /* ── CSS variable helper with fallback ── */
-  function cv(name, fallback) {
-    var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    return v || fallback;
-  }
-
   ready(function () {
-    var nav = document.querySelector('nav');
+    var nav = document.querySelector('.layout > nav') || document.querySelector('nav');
     var main = document.querySelector('main');
     if (!nav || !main) return;
 
     var S = getSearchStrings();
-
-    /* ── Theme-aware CSS colors ── */
-    var c = {
-      border:       cv('--color-border-default', '#d0d7de'),
-      bg:           cv('--color-canvas-default', '#fff'),
-      fg:           cv('--color-fg-default', '#1f2328'),
-      muted:        cv('--color-fg-muted', '#636c76'),
-      accent:       cv('--color-accent-fg', '#0969da'),
-      markBg:       cv('--color-attention-subtle', '#fff3a3'),
-      markActive:   cv('--color-attention-emphasis', '#ffd43b'),
-      markOutline:  cv('--color-danger-fg', '#f08c00')
-    };
-
-    var style = document.createElement('style');
-    style.textContent = [
-      '.ip-search{padding:10px 14px 12px;border-bottom:1px solid ' + c.border + ';margin-bottom:6px;}',
-      '.ip-search .ip-row{position:relative;display:flex;align-items:center;}',
-      '.ip-search input{width:100%;padding:7px 28px 7px 10px;font-size:13px;border:1px solid ' + c.border + ';border-radius:6px;background:' + c.bg + ';color:' + c.fg + ';outline:none;}',
-      '.ip-search input:focus{border-color:' + c.accent + ';box-shadow:0 0 0 2px rgba(9,105,218,.15);}',
-      '.ip-search .ip-clear{position:absolute;right:6px;border:none;background:none;color:' + c.muted + ';cursor:pointer;font-size:16px;line-height:1;display:none;padding:2px 4px;}',
-      '.ip-search .ip-count{margin-top:6px;font-size:11px;color:' + c.muted + ';min-height:13px;}',
-      'mark.ip-hit{background:' + c.markBg + ';color:inherit;border-radius:2px;padding:0 1px;}',
-      'mark.ip-hit.ip-active{background:' + c.markActive + ';outline:1px solid ' + c.markOutline + ';}'
-    ].join('');
-    document.head.appendChild(style);
 
     var box = document.createElement('div');
     box.className = 'ip-search';
@@ -170,6 +140,7 @@
 
     function apply(scrollFirst){
       var q = input.value.trim();
+      if (q.length > 200) { q = q.slice(0, 200); input.value = q; }
       clearBtn.style.display = q ? 'block' : 'none';
       highlight(q);
       if (!q){ countEl.textContent = ''; return; }

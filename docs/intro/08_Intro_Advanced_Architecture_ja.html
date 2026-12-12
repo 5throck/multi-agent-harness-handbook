@@ -106,13 +106,13 @@ tier: high                     # 単一のスカラー宣言（ADR-0102）：コ
     <thead><tr><th>ティア</th><th>目的</th><th>Claude系の例</th><th>Antigravity系の例</th><th>Codex系の例</th><th>Z.AI（GLM）の例</th></tr></thead>
     <tbody>
       <tr><td><strong>High</strong></td><td>複雑な推論、アーキテクチャ設計、計画立案</td><td>claude-opus-5-5</td><td>gemini-4-carbon</td><td>gpt-6.2-sol</td><td>glm-5.4</td></tr>
-      <tr><td><strong>Medium</strong></td><td>コードレビュー、テスト、PRレビュー、品質ゲート</td><td>claude-sonnet-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
-      <tr><td><strong>Low</strong></td><td>高速で反復的なコーディング、スクリプト保守</td><td>claude-haiku-5-5</td><td>gemini-3.8-flash</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Medium</strong></td><td>コードレビュー、テスト、PRレビュー、品質ゲート</td><td>claude-sonnet-5-5</td><td>gemini-4-neon</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Low</strong></td><td>高速で反復的なコーディング、スクリプト保守</td><td>claude-haiku-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
     </tbody>
   </table>
   </div>
   <p><strong>最新情報（2026-10）</strong> &mdash; 上のfrontmatter例は現在スカラー1行です（ADR-0102、2026-10-26）。エージェントファイルは<code>tier: high|medium|low</code>の1行だけでコスト上限を宣言し、プラットフォーム別のサブキーは持ちません。スキーマの<code>agent_tiers</code>ロスターは削除され、<code>docs/workspace-schema.json</code>の<code>models</code>ブロックだけが唯一のプラットフォーム&rarr;ティア&rarr;モデルマッピングです。<code>validate-model-registry.ts</code> v2は従来形式のプラットフォーム別<code>tier:</code>マップブロックに警告を出し、フリートが収束した後は失敗に変わります。</p>
-  <p><strong>最新情報（2026-11-28）</strong> &mdash; 3つの列が再度リベースされました: z.ai のHighは <code>glm-5.4</code>、codex のHighは <code>gpt-6.2-sol</code>、Antigravity はHigh <code>gemini-4-carbon</code>・Medium <code>gemini-4-hydrogen</code> です（2026-11-28、公式モデルドキュメントで検証。Gemini 4シリーズ）。Low の <code>gemini-3.8-flash</code> は意図的に維持され、このIDはもはやMediumではなくLowにのみ現れます。claude の列は変更なしです。</p>
+  <p><strong>最新情報（2026-11-28）</strong> 履歴: 以下は2026-11-28当時の情報です。現在のモデルは上の表を参照してください。 &mdash; 3つの列が再度リベースされました: z.ai のHighは <code>glm-5.4</code>、codex のHighは <code>gpt-6.2-sol</code>、Antigravity はHigh <code>gemini-4-carbon</code>・Medium <code>gemini-4-hydrogen</code> です（2026-11-28、公式モデルドキュメントで検証。Gemini 4シリーズ）。Low の <code>gemini-3.8-flash</code> は意図的に維持され、このIDはもはやMediumではなくLowにのみ現れます。claude の列は変更なしです。</p>
   <p>この静的な割り当てが基準線（ベースライン）となるが、実際の実行時にはPMが<strong>Tier Adjustment Rules</strong>を適用して動的にコストを最適化する。基準線がhighのエージェント（architect）は複雑な設計判断を下す必要があるため、最も強力なモデルが必要となる。一方automation-engineerはADR-0036に基づく定型化されたスクリプトを書く役割であるため、lowティアで十分である — 「重い判断」が必要かどうかだけを見ればよいためだ。</p>
 
   <h3>Tier Adjustment Rules — 実行時のコスト最適化</h3>
@@ -159,15 +159,15 @@ tier: high                     # 単一のスカラー宣言（ADR-0102）：コ
     <tbody>
       <tr><td>0</td><td>Create/update design doc → <code>docs/designs/&lt;spec-id&gt;-design.md</code></td><td>architect</td><td>High</td><td>[model]</td><td>NEW</td></tr>
       <tr><td>1</td><td>[task description]</td><td>[specialist]</td><td>High/Medium/Low</td><td>[model]</td><td>&lt;spec-id&gt;</td></tr>
-      <tr><td>N</td><td><code>/sync "type(scope): message"</code></td><td>pm</td><td>Medium</td><td>inherit (&lt;session model alias&gt;)</td><td></td></tr>
+      <tr><td>N</td><td><code>/sync "type(scope): message"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
     </tbody>
   </table>
   </div>
 
-  <div class="note"><strong>新着情報（2026-11）：</strong>テンプレートの <code>/sync</code> 行のModelセルは <code>inherit (&lt;セッションモデル別名&gt;)</code> となり、PM行ルールはより厳格になりました。PMが所有するすべてのステップ（デザインゲートの決定、検証、<code>/sync</code>）はそれぞれの行を持ち、全列を埋める必要があります — Agent <code>pm</code>、Tier <code>Medium</code>、Model <code>inherit (&lt;セッションモデル別名&gt;)</code>（PMセッション自体が動いているモデルの別名）。Agent/Tier/Modelを空にできる（<code>—</code>）のはE1&ndash;E5免除マーカー行だけです。さらに実行計画は必ずヘッダー行 — <code>PM running on: &lt;model&gt;</code> — で始まり、この行は現在のセッションのモデルを記録します。PM行のModelセルの括弧内の別名は、このヘッダー行と一致しなければなりません（ヘッダー <code>PM running on: sonnet</code> ↔ セル <code>inherit (sonnet)</code>）。PMティアはセッションホストエージェントの能力下限です — より高いモデルは許され、ティアより低いモデルは警告です。</div>
+  <div class="note"><strong>現在の実行計画:</strong> セッション担当PMの能力下限はMediumで、より高いモデルも使用できます。PMは<code>/sync</code>を直接実行せずautomation-engineerに委任します。PMの決定と検証の行にセッションモデルを記録します。</div>
 
   <h3>Design Gate（Row 0）</h3>
-  <p>Row 0は<strong>L0（ワークスペースルート）とL1（共通テンプレート）にのみ強制</strong>される。architectがまず設計文書を作成し、PMがこれを検証した後にのみ実装段階（Row 1以降）に進むことができる。L2 variantプロジェクトは自身のワークフローを管理するため、このゲートは適用されない。</p>
+    <p>デザインゲートはL0〜L3のコード変更に適用されます。L0/L1はarchitectとPMレビューを含む完全なRow 0手順、L2/L3は設計文書と<code>spec-register.ts</code>登録による軽量な手順を用います。E1〜E5の例外は引き続き適用されます。</p>
 
   <h3>Design Gate 例外カテゴリ</h3>
   <p>Row 0が負担となる単純な作業には、次の5つの例外カテゴリ（E1〜E5）のみが認められる。例外はPMが任意に作ることはできず、以下に定義されたカテゴリのみを使用しなければならない。</p>
@@ -197,7 +197,7 @@ tier: high                     # 単一のスカラー宣言（ADR-0102）：コ
       <tr><td>2</td><td>Update scripts/audit.ts</td><td>automation-engineer</td><td>Low</td><td>haiku</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>3</td><td>Update CLAUDE.md §5</td><td>docs-writer</td><td>Medium</td><td>sonnet</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>4</td><td>Update GEMINI.md §5</td><td>docs-writer</td><td>Medium</td><td>sonnet</td><td>&lt;spec-id&gt;</td></tr>
-      <tr><td>5</td><td><code>/sync "docs(agents): update pm.md and platform dispatch rules"</code></td><td>pm</td><td>Medium</td><td>inherit (sonnet)</td><td></td></tr>
+      <tr><td>5</td><td><code>/sync "docs(agents): update pm.md and platform dispatch rules"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
     </tbody>
   </table>
   </div>

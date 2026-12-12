@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 // scripts/check-external-links.ts
 // L4 — External link validation for handbook HTML files.
-// @version 1.3.1
+// @version 1.4.0
+// LOCAL-PATCH(upstream-request: pending) — request blocked: this standalone project is not registered with the workspace upstream service.
 // Extends the internal-only check-links.ts by testing external URLs:
 //   1. Extracts all <a href="http..."> links from HTML files
 //   2. Performs HTTP HEAD requests with redirect following (max 5 hops)
@@ -59,48 +60,56 @@ export interface ExternalLinkIssue {
   url: string;
   status: number | "TIMEOUT" | "ERROR";
   redirectChain?: string; // Optional: show redirect chain when final status fails
+  detail?: string;
 }
 
 // ---------------------------------------------------------------------------
 // HTTP request helper with redirect following and HEAD→GET fallback
 // ---------------------------------------------------------------------------
 
-interface CheckResult {
-  status: number;
-  redirectChain: string; // Only populated when final result fails
+export interface CheckResult {
+  status: number | "TIMEOUT" | "ERROR";
+  redirectChain: string;
+  detail?: string;
 }
 
 const MAX_REDIRECTS = 5;
 const RETRYABLE_HEAD_STATUS = new Set([403, 405, 501]);
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
+const RETRYABLE_ERROR = new Set(["EAI_AGAIN", "ECONNRESET", "ETIMEDOUT", "ECONNREFUSED"]);
 
 /**
  * Perform HTTP request with redirect following and HEAD→GET fallback.
  * Follows 3xx redirects (max 5 hops). If HEAD returns 403/405/501, retries with GET.
  * Returns final status after all redirects and fallback attempts.
  */
-function checkUrl(urlStr: string): Promise<CheckResult | "TIMEOUT" | "ERROR"> {
+function checkOnce(urlStr: string, timeoutMs: number): Promise<CheckResult> {
   return new Promise((resolve) => {
     let parsed: URL;
     try {
       parsed = new URL(urlStr);
     } catch {
-      resolve("ERROR");
+      resolve({ status: "ERROR", redirectChain: "", detail: "Invalid URL" });
       return;
     }
 
-    const transport = parsed.protocol === "https:" ? https : http;
     let redirectCount = 0;
     const redirectChain: string[] = [];
     let currentMethod = "HEAD";
 
     const performRequest = (urlObj: URL): void => {
+      if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") {
+        resolve({ status: "ERROR", redirectChain: redirectChain.join(" → "), detail: `Unsupported protocol: ${urlObj.protocol}` });
+        return;
+      }
+      const transport = urlObj.protocol === "https:" ? https : http;
       const req = transport.request(
         {
           hostname: urlObj.hostname,
           port: urlObj.port || (urlObj.protocol === "https:" ? 443 : 80),
           path: urlObj.pathname + urlObj.search,
           method: currentMethod,
-          timeout: TIMEOUT_MS,
+          timeout: timeoutMs,
           headers: {
             "User-Agent":
               "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
@@ -121,7 +130,7 @@ function checkUrl(urlStr: string): Promise<CheckResult | "TIMEOUT" | "ERROR"> {
           if (status >= 300 && status < 400 && res.headers.location) {
             if (redirectCount >= MAX_REDIRECTS) {
               // Too many redirects - treat as error
-              resolve("ERROR");
+              resolve({ status: "ERROR", redirectChain: redirectChain.join(" → "), detail: "Redirect limit exceeded" });
               return;
             }
 
@@ -132,7 +141,7 @@ function checkUrl(urlStr: string): Promise<CheckResult | "TIMEOUT" | "ERROR"> {
             try {
               nextUrl = new URL(res.headers.location, urlObj.href).href;
             } catch {
-              resolve("ERROR");
+              resolve({ status: "ERROR", redirectChain: redirectChain.join(" → "), detail: "Invalid redirect URL" });
               return;
             }
 
@@ -140,7 +149,7 @@ function checkUrl(urlStr: string): Promise<CheckResult | "TIMEOUT" | "ERROR"> {
             try {
               nextParsed = new URL(nextUrl);
             } catch {
-              resolve("ERROR");
+              resolve({ status: "ERROR", redirectChain: redirectChain.join(" → "), detail: "Invalid redirect URL" });
               return;
             }
 
@@ -170,11 +179,11 @@ function checkUrl(urlStr: string): Promise<CheckResult | "TIMEOUT" | "ERROR"> {
 
       req.on("timeout", () => {
         req.destroy();
-        resolve("TIMEOUT");
+        resolve({ status: "TIMEOUT", redirectChain: redirectChain.join(" → "), detail: `Request timed out after ${timeoutMs} ms` });
       });
 
-      req.on("error", () => {
-        resolve("ERROR");
+      req.on("error", (error: NodeJS.ErrnoException) => {
+        resolve({ status: "ERROR", redirectChain: redirectChain.join(" → "), detail: error.code ?? "Request failed" });
       });
 
       req.end();
@@ -182,6 +191,20 @@ function checkUrl(urlStr: string): Promise<CheckResult | "TIMEOUT" | "ERROR"> {
 
     performRequest(parsed);
   });
+}
+
+/** Retry only transient transport/server failures. A persistent 403 remains a failure. */
+export async function checkUrl(urlStr: string, options: { timeoutMs?: number; retryDelayMs?: number } = {}): Promise<CheckResult> {
+  const timeoutMs = options.timeoutMs ?? TIMEOUT_MS;
+  let result = await checkOnce(urlStr, timeoutMs);
+  const retryable = result.status === "TIMEOUT" ||
+    (result.status === "ERROR" && RETRYABLE_ERROR.has(result.detail ?? "")) ||
+    (typeof result.status === "number" && RETRYABLE_STATUS.has(result.status));
+  if (retryable) {
+    await new Promise((resolve) => setTimeout(resolve, options.retryDelayMs ?? 300));
+    result = await checkOnce(urlStr, timeoutMs);
+  }
+  return result;
 }
 
 // ---------------------------------------------------------------------------
@@ -269,7 +292,7 @@ export async function checkExternalLinks(): Promise<ExternalLinkIssue[]> {
   });
 
   // Build a status map for quick lookup
-  const statusMap = new Map<string, CheckResult | "TIMEOUT" | "ERROR">();
+  const statusMap = new Map<string, CheckResult>();
   for (const { url, result } of results) {
     statusMap.set(url, result);
   }
@@ -278,8 +301,7 @@ export async function checkExternalLinks(): Promise<ExternalLinkIssue[]> {
   for (const pair of fileUrlPairs) {
     const status = statusMap.get(pair.url);
     if (status === undefined) continue;
-    if (typeof status === "object") {
-      // Non-2xx status is a broken link
+    if (typeof status.status === "number") {
       if (status.status < 200 || status.status >= 300) {
         all.push({
           file: pair.file,
@@ -290,7 +312,7 @@ export async function checkExternalLinks(): Promise<ExternalLinkIssue[]> {
       }
     } else {
       // TIMEOUT or ERROR
-      all.push({ file: pair.file, url: pair.url, status });
+      all.push({ file: pair.file, url: pair.url, status: status.status, detail: status.detail, redirectChain: status.redirectChain || undefined });
     }
   }
 
@@ -316,7 +338,8 @@ if (import.meta.main) {
       if (seen.has(key)) continue;
       seen.add(key);
       const redirectInfo = issue.redirectChain ? ` (${issue.redirectChain})` : "";
-      console.error(`  ${issue.file}: ${issue.url} -> ${issue.status}${redirectInfo}`);
+      const detail = issue.detail ? ` (${issue.detail})` : "";
+      console.error(`  ${issue.file}: ${issue.url} -> ${issue.status}${detail}${redirectInfo}`);
     }
     process.exit(1);
   });

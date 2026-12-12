@@ -106,14 +106,14 @@ tier: high                     # 단일 스칼라 선언(ADR-0102): 비용 상�
     <thead><tr><th>티어</th><th>목적</th><th>Claude 계열 예시</th><th>Antigravity 계열 예시</th><th>Codex 계열 예시</th><th>Z.AI (GLM) 예시</th></tr></thead>
     <tbody>
       <tr><td><strong>High</strong></td><td>복잡한 추론, 아키텍처 설계, 계획 수립</td><td>claude-opus-5-5</td><td>gemini-4-carbon</td><td>gpt-6.2-sol</td><td>glm-5.4</td></tr>
-      <tr><td><strong>Medium</strong></td><td>코드 리뷰, 테스트, PR 리뷰, 품질 게이트</td><td>claude-sonnet-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
-      <tr><td><strong>Low</strong></td><td>빠르고 반복적인 코딩, 스크립트 유지보수</td><td>claude-haiku-5-5</td><td>gemini-3.8-flash</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Medium</strong></td><td>코드 리뷰, 테스트, PR 리뷰, 품질 게이트</td><td>claude-sonnet-5-5</td><td>gemini-4-neon</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Low</strong></td><td>빠르고 반복적인 코딩, 스크립트 유지보수</td><td>claude-haiku-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
     </tbody>
   </table>
   </div>
-  <p><strong>새 소식(2026-09)</strong> &mdash; 예시 모델은 현재 레지스트리(<code>AGENTS.md</code> &sect;3.6)를 따릅니다. High와 Medium은 각각 <code>claude-opus-5-5</code>, <code>claude-sonnet-5-5</code>로 매핑되고, Gemini 두 행은 모두 <code>gemini-3.8-flash</code>입니다. 플랫폼 패리티도 다섯 번째 디렉터리를 포함합니다 &mdash; Hermes 플랫폼과 함께 <code>.hermes/</code>가 합류했습니다(ADR-0088). 2026-10에는 Low 티어 예시가 <code>claude-haiku-5-5</code>로 바뀌었고(별칭 <code>haiku</code>는 유지), 스킬은 모델 ID 리터럴을 하드코딩할 수 없게 되었습니다. 레지스트리 ID는 <code>docs/workspace-schema.json</code>(<code>models.*</code>)에만 두며, 모델 변경은 <code>model-migration</code> 스킬로 진행합니다. 2026-10-23부터 레지스트리는 7개 플랫폼을 다룹니다 &mdash; Z.AI가 <code>zai</code> 키로 합류했고(High는 <code>glm-5.3</code>, Medium·Low는 <code>glm-5.3-flash</code>, GLM 모델은 low/high/max 추론 레벨을 제공), <code>hermes</code>는 스키마 전용에서 완전 검증 대상으로 승격되었습니다(claude 모델 ID를 그대로 매핑합니다). 2026-11에는 codex 열이 GPT-6.x 세대로 이동했습니다: <code>gpt-5.6-sol</code>은 <code>gpt-6.1-sol</code>로, <code>gpt-5.6-terra</code>는 <code>gpt-6.1-terra</code>로, <code>gpt-5.6-luna</code>는 <code>gpt-6-luna</code>로 바뀌었습니다 &mdash; Low 티어는 6.1이 아니라 <code>gpt-6-luna</code>에 자리잡습니다(2026-10-31 OpenAI 모델 문서 기준 검증; sol/terra/luna 패턴은 유지, <code>gpt-6-astra</code>는 의도적으로 미채택). 같은 레지스트리 배치에서 zai 추론 자세도 균일하게 선언되었습니다 &mdash; 모든 티어에서 워크스페이스 디스패치 추론 수준은 <code>high</code> &mdash; 그리고 <code>zcode</code>가 zai 열로 모델을 해석하는 레지스트리 전용 플랫폼으로 등록되었습니다.</p>
+  <p><strong>새 소식(2026-09)</strong> &mdash; 예시 모델은 당시 레지스트리(<code>AGENTS.md</code> &sect;3.6)를 따릅니다. High와 Medium은 각각 <code>claude-opus-5-5</code>, <code>claude-sonnet-5-5</code>로 매핑되고, Gemini 두 행은 모두 <code>gemini-3.8-flash</code>입니다. 플랫폼 패리티도 다섯 번째 디렉터리를 포함합니다 &mdash; Hermes 플랫폼과 함께 <code>.hermes/</code>가 합류했습니다(ADR-0088). 2026-10에는 Low 티어 예시가 <code>claude-haiku-5-5</code>로 바뀌었고(별칭 <code>haiku</code>는 유지), 스킬은 모델 ID 리터럴을 하드코딩할 수 없게 되었습니다. 레지스트리 ID는 <code>docs/workspace-schema.json</code>(<code>models.*</code>)에만 두며, 모델 변경은 <code>model-migration</code> 스킬로 진행합니다. 2026-10-23부터 레지스트리는 7개 플랫폼을 다룹니다 &mdash; Z.AI가 <code>zai</code> 키로 합류했고(High는 <code>glm-5.3</code>, Medium·Low는 <code>glm-5.3-flash</code>, GLM 모델은 low/high/max 추론 레벨을 제공), <code>hermes</code>는 스키마 전용에서 완전 검증 대상으로 승격되었습니다(claude 모델 ID를 그대로 매핑합니다). 2026-11에는 codex 열이 GPT-6.x 세대로 이동했습니다: <code>gpt-5.6-sol</code>은 <code>gpt-6.1-sol</code>로, <code>gpt-5.6-terra</code>는 <code>gpt-6.1-terra</code>로, <code>gpt-5.6-luna</code>는 <code>gpt-6-luna</code>로 바뀌었습니다 &mdash; Low 티어는 6.1이 아니라 <code>gpt-6-luna</code>에 자리잡습니다(2026-10-31 OpenAI 모델 문서 기준 검증; sol/terra/luna 패턴은 유지, <code>gpt-6-astra</code>는 의도적으로 미채택). 같은 레지스트리 배치에서 zai 추론 자세도 균일하게 선언되었습니다 &mdash; 모든 티어에서 워크스페이스 디스패치 추론 수준은 <code>high</code> &mdash; 그리고 <code>zcode</code>가 zai 열로 모델을 해석하는 레지스트리 전용 플랫폼으로 등록되었습니다.</p>
   <p><strong>새 소식(2026-10)</strong> &mdash; 위 frontmatter 예시는 이제 스칼라 한 줄입니다(ADR-0102, 2026-10-26). 에이전트 파일은 <code>tier: high|medium|low</code> 한 줄로 비용 상한만 선언하고 플랫폼별 하위 키는 두지 않습니다. 스키마의 <code>agent_tiers</code> 목록은 삭제되었으므로 <code>docs/workspace-schema.json</code>의 <code>models</code> 블록만이 유일한 플랫폼&rarr;티어&rarr;모델 매핑이고, <code>validate-model-registry.ts</code> v2는 기존의 플랫폼별 <code>tier:</code> 맵 블록에 경고를 준 뒤 플릿이 수렴하면 실패로 바꿉니다.</p>
-  <p><strong>새 소식(2026-11-28)</strong> &mdash; 세 열이 다시 리베이스됐습니다: z.ai High는 <code>glm-5.4</code>, codex High는 <code>gpt-6.2-sol</code>, Antigravity는 High <code>gemini-4-carbon</code>·Medium <code>gemini-4-hydrogen</code>입니다(2026-11-28 공식 모델 문서 기준 검증; Gemini 4 시리즈). Low의 <code>gemini-3.8-flash</code>는 의도적으로 유지되어, 이 ID는 이제 Medium이 아니라 Low에만 나옵니다. claude 열은 그대로입니다.</p>
+  <p><strong>새 소식(2026-11-28)</strong> 역사적 기록: 아래 내용은 2026-11-28 당시 기준이며 현재 모델은 위 표를 확인하세요.  &mdash; 세 열이 다시 리베이스됐습니다: z.ai High는 <code>glm-5.4</code>, codex High는 <code>gpt-6.2-sol</code>, Antigravity는 High <code>gemini-4-carbon</code>·Medium <code>gemini-4-hydrogen</code>입니다(2026-11-28 공식 모델 문서 기준 검증; Gemini 4 시리즈). Low의 <code>gemini-3.8-flash</code>는 의도적으로 유지되어, 이 ID는 이제 Medium이 아니라 Low에만 나옵니다. claude 열은 그대로입니다.</p>
   <p>이 정적 배정이 기준선(baseline)이 되지만, 실제 실행 시점에서는 PM이 <strong>Tier Adjustment Rules</strong>을 적용해 동적으로 비용을 최적화한다. 기준선이 high인 에이전트(architect)는 복잡한 설계 판단을 내려야 하므로 가장 강한 모델이 필요하다. 반면 automation-engineer는 ADR-0036에 따른 정형화된 스크립트를 작성하는 역할이므로 low 티어로 충분하다 — "무거운 판단"이 필요한가만 보면 되기 때문이다.</p>
 
   <h3>Tier Adjustment Rules — 실행 시 비용 최적화</h3>
@@ -160,15 +160,15 @@ tier: high                     # 단일 스칼라 선언(ADR-0102): 비용 상�
     <tbody>
       <tr><td>0</td><td>Create/update design doc → <code>docs/designs/&lt;spec-id&gt;-design.md</code></td><td>architect</td><td>High</td><td>[model]</td><td>NEW</td></tr>
       <tr><td>1</td><td>[task description]</td><td>[specialist]</td><td>High/Medium/Low</td><td>[model]</td><td>&lt;spec-id&gt;</td></tr>
-      <tr><td>N</td><td><code>/sync "type(scope): message"</code></td><td>pm</td><td>Medium</td><td>inherit (&lt;session model alias&gt;)</td><td></td></tr>
+      <tr><td>N</td><td><code>/sync "type(scope): message"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
     </tbody>
   </table>
   </div>
 
-  <div class="note"><strong>새 소식(2026-11):</strong> 템플릿의 <code>/sync</code> 행 Model 셀이 <code>inherit (&lt;세션 모델 별칭&gt;)</code>으로 바뀌었고, PM 행 규칙도 더 엄격해졌습니다. PM이 소유한 모든 단계(설계 게이트 결정, 검증, <code>/sync</code>)는 각자의 행을 가져야 하며 모든 열을 채워야 합니다 — Agent <code>pm</code>, Tier <code>Medium</code>, Model <code>inherit (&lt;세션 모델 별칭&gt;)</code>(PM 세션이 구동되는 모델의 별칭). Agent/Tier/Model을 비워 둘 수 있는(<code>—</code>) 행은 E1&ndash;E5 면제 표시 행뿐입니다. 실행 계획은 또한 한 줄의 헤더 — <code>PM running on: &lt;model&gt;</code> — 로 시작해야 하며, 이 줄은 현재 세션의 모델을 기록합니다. PM 행 Model 셀의 괄호 안 별칭은 이 헤더 줄과 일치해야 합니다(헤더 <code>PM running on: sonnet</code> ↔ 행 <code>inherit (sonnet)</code>). PM 티어는 세션 호스트 에이전트의 능력 하한선입니다 — 더 높은 모델은 허용되고, 티어보다 낮은 모델은 경고입니다.</div>
+  <div class="note"><strong>현재 실행 계획:</strong> PM은 Medium 역량 하한을 가진 세션 담당자이며 더 높은 모델을 사용할 수 있다. PM은 <code>/sync</code>를 직접 실행하지 않고 automation-engineer에게 배정한다. PM 결정과 검증에는 실행 모델을 기재한다.</div>
 
   <h3>Design Gate (Row 0)</h3>
-  <p>Row 0은 <strong>L0(워크스페이스 루트)과 L1(공통 템플릿)에만 강제</strong>된다. architect가 설계 문서를 먼저 작성하고, PM이 이를 검증한 뒤에야 구현 단계(Row 1 이후)로 진행할 수 있다. L2 variant 프로젝트는 자체 워크플로우를 관리하므로 이 게이트가 적용되지 않는다.</p>
+    <p>디자인 게이트는 L0~L3의 코드 변경에 적용된다. L0/L1은 architect가 설계를 작성하고 PM이 검증하는 전체 Row 0 절차를 쓴다. L2/L3은 설계 문서와 <code>spec-register.ts</code> 등록으로 더 가볍게 적용하며 E1~E5 예외는 그대로 유지한다.</p>
 
   <h3>Design Gate 예외 카테고리</h3>
   <p>Row 0이 부담스러운 단순 작업에는 다음 5가지 예외 카테고리(E1~E5)만 인정한다. 예외는 PM이 임의로 만들 수 없고, 아래 정의된 카테고리만 사용해야 한다.</p>
@@ -198,7 +198,7 @@ tier: high                     # 단일 스칼라 선언(ADR-0102): 비용 상�
       <tr><td>2</td><td>Update scripts/audit.ts</td><td>automation-engineer</td><td>Low</td><td>haiku</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>3</td><td>Update CLAUDE.md §5</td><td>docs-writer</td><td>Medium</td><td>sonnet</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>4</td><td>Update GEMINI.md §5</td><td>docs-writer</td><td>Medium</td><td>sonnet</td><td>&lt;spec-id&gt;</td></tr>
-      <tr><td>5</td><td><code>/sync "docs(agents): update pm.md and platform dispatch rules"</code></td><td>pm</td><td>Medium</td><td>inherit (sonnet)</td><td></td></tr>
+      <tr><td>5</td><td><code>/sync "docs(agents): update pm.md and platform dispatch rules"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
     </tbody>
   </table>
   </div>

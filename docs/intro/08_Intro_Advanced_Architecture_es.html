@@ -112,7 +112,7 @@ tier: high                     # declaración escalar única (ADR-0102): solo el
   </table>
   </div>
   <p><strong>Novedades (2026-10)</strong> &mdash; el ejemplo de frontmatter de arriba es ahora una única línea escalar (ADR-0102, 2026-10-26). Un archivo de agente declara solo <code>tier: high|medium|low</code> &mdash; la declaración de techo de coste del autor &mdash; sin subclaves por plataforma. El roster <code>agent_tiers</code> del esquema se eliminó, de modo que el bloque <code>models</code> de <code>docs/workspace-schema.json</code> es el único mapeo plataforma&rarr;tier&rarr;modelo; <code>validate-model-registry.ts</code> v2 avisa sobre los bloques <code>tier:</code> heredados en forma de mapa por plataforma y falla sobre ellos cuando la flota converja.</p>
-  <p><strong>Novedades (2026-11-28)</strong> &mdash; tres columnas cambian de nuevo: z.ai Alto pasa a <code>glm-5.4</code>, codex Alto a <code>gpt-6.2-sol</code>, y las casillas de Antigravity son <code>gemini-4-carbon</code> (Alto) y <code>gemini-4-hydrogen</code> (Medio), verificado contra la documentación oficial de modelos el 2026-11-28 (serie Gemini 4). El nivel Bajo conserva deliberadamente <code>gemini-3.8-flash</code> &mdash; ese ID ya no aparece en Medio, solo en Bajo. La columna de claude no cambia.</p>
+  <p><strong>Novedades (2026-11-28)</strong> Nota histórica: lo siguiente corresponde al 2026-11-28; consulte la tabla anterior para los modelos actuales.  &mdash; tres columnas cambian de nuevo: z.ai Alto pasa a <code>glm-5.4</code>, codex Alto a <code>gpt-6.2-sol</code>, y las casillas de Antigravity son <code>gemini-4-carbon</code> (Alto) y <code>gemini-4-hydrogen</code> (Medio), verificado contra la documentación oficial de modelos el 2026-11-28 (serie Gemini 4). El nivel Bajo conserva deliberadamente <code>gemini-3.8-flash</code> &mdash; ese ID ya no aparece en Medio, solo en Bajo. La columna de claude no cambia.</p>
   <p>Esta asignación estática forma la línea base, pero en el tiempo de ejecución real el PM aplica <strong>Reglas de Ajuste de Nivel</strong> para optimizar dinámicamente el costo. Un agente con una línea base alta (architect) necesita el modelo más fuerte porque debe hacer juicios de diseño complejos. automation-engineer, por otro lado, escribe scripts estandarizados según ADR-0036, por lo que el nivel bajo es suficiente — la única pregunta que importa es si se requiere "juicio pesado."</p>
 
   <h3>Reglas de Ajuste de Nivel — Optimización de Costos en Tiempo de Ejecución</h3>
@@ -159,12 +159,12 @@ tier: high                     # declaración escalar única (ADR-0102): solo el
     <tbody>
       <tr><td>0</td><td>Crear/actualizar documento de diseño → <code>docs/designs/&lt;spec-id&gt;-design.md</code></td><td>architect</td><td>Alto</td><td>[modelo]</td><td>NUEVO</td></tr>
       <tr><td>1</td><td>[descripción de la tarea]</td><td>[especialista]</td><td>Alto/Medio/Bajo</td><td>[modelo]</td><td>&lt;spec-id&gt;</td></tr>
-      <tr><td>N</td><td><code>/sync "tipo(alcance): mensaje"</code></td><td>pm</td><td>Medio</td><td>inherit (&lt;alias del modelo de la sesión&gt;)</td><td></td></tr>
+      <tr><td>N</td><td><code>/sync "tipo(alcance): mensaje"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
     </tbody>
   </table>
   </div>
 
-  <div class="note"><strong>Novedades (2026-11):</strong> la celda Modelo de la fila <code>/sync</code> de la plantilla ahora dice <code>inherit (&lt;alias del modelo de la sesión&gt;)</code>, y la regla de la fila del PM se volvió más estricta. Cada paso propiedad del PM (la decisión de la puerta de diseño, la verificación, <code>/sync</code>) debe aparecer como su propia fila con todas las columnas completas — Agente <code>pm</code>, Nivel <code>Medio</code>, Modelo <code>inherit (&lt;alias del modelo de la sesión&gt;)</code> (el alias del modelo en el que corre la propia sesión del PM). Solo las filas de exención E1&ndash;E5 pueden dejar Agente/Nivel/Modelo en blanco (<code>—</code>). Todo plan de ejecución debe abrir además con una línea de cabecera — <code>PM running on: &lt;modelo&gt;</code> — que registra el modelo de la sesión actual, y el alias entre paréntesis de la celda Modelo de la fila del PM debe coincidir con esa línea de cabecera (cabecera <code>PM running on: sonnet</code> se empareja con celda <code>inherit (sonnet)</code>). El nivel del PM es un suelo de capacidad para un agente alojado en la sesión — un modelo más alto está permitido; un modelo por debajo del nivel es una advertencia.</div>
+  <div class="note"><strong>Plan de ejecución actual:</strong> El PM de la sesión tiene un mínimo de capacidad Medium y puede usar un modelo superior. El PM delega <code>/sync</code> a automation-engineer y registra el modelo de sesión en sus filas de decisión y verificación.</div>
 
   <h3>Puerta de Diseño (Fila 0)</h3>
   <p>La Fila 0 es <strong>obligatoria solo para L0 (raíz del espacio de trabajo) y L1 (plantillas comunes)</strong>. El Architect debe escribir primero el documento de diseño, y solo después de que el PM lo verifique puede proceder la implementación (Fila 1 en adelante). Los proyectos de variantes L2 gestionan su propio flujo de trabajo, por lo que esta puerta no se aplica a ellos.</p>
@@ -197,7 +197,7 @@ tier: high                     # declaración escalar única (ADR-0102): solo el
       <tr><td>2</td><td>Actualizar scripts/audit.ts</td><td>automation-engineer</td><td>Bajo</td><td>haiku</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>3</td><td>Actualizar CLAUDE.md §5</td><td>docs-writer</td><td>Medio</td><td>sonnet</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>4</td><td>Actualizar GEMINI.md §5</td><td>docs-writer</td><td>Medio</td><td>sonnet</td><td>&lt;spec-id&gt;</td></tr>
-      <tr><td>5</td><td><code>/sync "docs(agents): actualizar pm.md y reglas de despacho de plataformas"</code></td><td>pm</td><td>Medio</td><td>inherit (sonnet)</td><td></td></tr>
+      <tr><td>5</td><td><code>/sync "docs(agents): actualizar pm.md y reglas de despacho de plataformas"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
     </tbody>
   </table>
   </div>

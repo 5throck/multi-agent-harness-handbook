@@ -166,7 +166,7 @@ bun scripts/list-template-versions.ts</pre>
             <strong>Explore the scaffolded project structure</strong>
             <p>Review the full structure of the generated project directory. Focus on the agent definition files, the Phase configuration in <code>docs/context.md</code>, and the roster in <code>AGENTS.md</code> to understand how co-consult builds its Phase 0-6 consulting workflow.</p>
             <div style="position:relative">
-              <pre class="code-block">cd physical-ai-market-research
+              <pre class="code-block">cd Projects/physical-ai-market-research
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">Copy</button>
             </div>
@@ -190,83 +190,27 @@ Step 4 — Define validation criteria: Source URLs included for every item, a nu
             <strong>Run the agent team on the Physical AI market research topic</strong>
             <p>Start a PM session inside the project and hand the defined consulting task to the PM to run the agent team. Watch which agent is active in each Phase and what output it produces as the process unfolds.</p>
             <div class="flow-box">
-              co-consult's Phase 0-6 workflow runs just like a real consulting project.<br><br>
-              <strong>Phase 0 (Kickoff):</strong> PM receives the task and defines the project scope and schedule<br>
-              <strong>Phase 1 (Market Analysis / Organizational Diagnosis):</strong> Strategy Analyst estimates the Physical AI market size and maps competitors; Industry Expert provides robotics/autonomous-driving domain technology trends; SME reinforces the practical perspective based on smart-factory deployment cases<br>
-              <strong>Phase 1.5 (Cross-Validation):</strong> Multiple agents cross-review each other's outputs to secure information reliability<br>
-              <strong>Phase 2 (Proposal Approval Gate):</strong> PM reviews the Phase 1 results and judges whether they are client-ready<br>
-              <strong>Phase 3 (Content Creation):</strong> Communications Lead drafts the client-facing final report (Markdown) while Solutions Architect designs the technical solution in parallel — in this exercise the report with its five sections (Executive Summary / Current-State Analysis / Opportunities &amp; Threats / Strategic Recommendations / References) is completed at this stage<br>
-              <strong>Phase 4 (Platform Delivery):</strong> Delivery Manager coordinates stakeholder reviews and Technology Specialist implements the collaboration-platform workflows<br>
-              <strong>Phase 5 (QA &amp; Finalization):</strong> The PM (Engagement Leader) runs the audit scripts to validate that all deliverables meet quality standards<br>
-              <strong>Phase 6 (PR &amp; Handoff):</strong> The PM coordinates the work; the automation-engineer runs <code>/sync</code> to create the PR, and the final output is handed to the client
+              <strong>Phase 0:</strong> Setup<br>
+              <strong>Phase 1:</strong> Research<br>
+              <strong>Phase 2:</strong> Analysis<br>
+              <strong>Phase 3:</strong> Design · approval<br>
+              <strong>Phase 4:</strong> Deliverables<br>
+              <strong>Phase 5:</strong> Review<br>
+              <strong>Phase 6:</strong> Handoff
             </div>
 
             <div class="note">
-              <svg role="img" aria-label="Variant practice example 1 workflow indicator" viewBox="0 0 780 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;display:block;margin:0 auto;">
-                <defs>
-                  <marker id="arrowC" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--text-dim)"/></marker>
-                  <marker id="arrowO" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--accent-amber)"/></marker>
-                </defs>
-                <!-- Phase 0 기획 -->
-                <rect x="2" y="32" width="72" height="52" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1.5"/>
-                <text x="38" y="54" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 0</text>
-                <text x="38" y="72" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent)">Planning</text>
-                <line x1="74" y1="58" x2="86" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 1 병렬 3 agents -->
-                <rect x="88" y="6" width="68" height="40" rx="8" fill="var(--accent-purple)" opacity="0.12" stroke="var(--accent-purple)" stroke-width="1.5"/>
-                <text x="122" y="24" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="var(--text)" font-weight="700">Analyst</text>
-                <text x="122" y="37" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--accent-purple)">Market Analysis</text>
-                <rect x="88" y="38" width="68" height="40" rx="8" fill="var(--accent-purple)" opacity="0.12" stroke="var(--accent-purple)" stroke-width="1.5"/>
-                <text x="122" y="56" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="var(--text)" font-weight="700">Expert</text>
-                <text x="122" y="69" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--accent-purple)">Domain View</text>
-                <rect x="88" y="70" width="68" height="40" rx="8" fill="var(--accent-purple)" opacity="0.12" stroke="var(--accent-purple)" stroke-width="1.5"/>
-                <text x="122" y="88" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="var(--text)" font-weight="700">SME</text>
-                <text x="122" y="101" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--accent-purple)">Practical Cases</text>
-                <line x1="156" y1="58" x2="168" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 1.5 교차 검증 -->
-                <rect x="170" y="38" width="78" height="40" rx="8" fill="var(--accent-green)" opacity="0.15" stroke="var(--accent-green)" stroke-width="1.5"/>
-                <text x="209" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 1.5</text>
-                <text x="209" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent-green)">Cross-Validation</text>
-                <line x1="248" y1="58" x2="260" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 2 승인 게이트 (orange highlighted) -->
-                <rect x="262" y="32" width="82" height="52" rx="8" fill="var(--accent-amber)" opacity="0.12" stroke="var(--accent-amber)" stroke-width="2.5"/>
-                <text x="303" y="50" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 2</text>
-                <text x="303" y="65" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8" fill="var(--accent-amber)" font-weight="600">Approval Gate</text>
-                <text x="303" y="78" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7" fill="var(--accent-amber)">Human Approval</text>
-                <line x1="344" y1="58" x2="356" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 3 종합 보고서 -->
-                <rect x="358" y="38" width="82" height="40" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1.5"/>
-                <text x="399" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 3</text>
-                <text x="399" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent)">Content Creation</text>
-                <line x1="440" y1="58" x2="452" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 4 요약/발표 -->
-                <rect x="454" y="38" width="82" height="40" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1.5"/>
-                <text x="495" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 4</text>
-                <text x="495" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent)">Platform Delivery</text>
-                <line x1="536" y1="58" x2="548" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 5 핸드오프 -->
-                <rect x="550" y="38" width="82" height="40" rx="8" fill="var(--accent-green)" opacity="0.15" stroke="var(--accent-green)" stroke-width="1.5"/>
-                <text x="591" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 5-6</text>
-                <text x="591" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent-green)">QA &amp; Handoff</text>
-                <!-- Phase labels top row -->
-                <text x="38" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Kickoff</text>
-                <text x="122" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Parallel Research</text>
-                <text x="209" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Build Trust</text>
-                <text x="303" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Quality Gate</text>
-                <text x="399" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Content Creation</text>
-                <text x="495" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Platform Delivery</text>
-                <text x="591" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">Client Handoff</text>
-              </svg>
+              <svg role="img" aria-label="co-consult phases 0 through 6" viewBox="0 0 770 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;display:block;margin:0 auto;"><g font-family="system-ui,sans-serif"><rect x="8" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="58" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 0</text><text x="58" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Setup</text><rect x="116" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="166" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 1</text><text x="166" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Research</text><rect x="224" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="274" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 2</text><text x="274" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Analysis</text><rect x="332" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="382" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 3</text><text x="382" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Design · approval</text><rect x="440" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="490" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 4</text><text x="490" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Deliverables</text><rect x="548" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="598" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 5</text><text x="598" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Review</text><rect x="656" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="706" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 6</text><text x="706" y="57" text-anchor="middle" font-size="9" fill="var(--text)">Handoff</text></g></svg>
             </div>
           </div>
         </li>
         <li>
           <div class="step-content">
             <strong>Review the deliverables — trace the agent handoffs</strong>
-            <p>Once the run completes, review the resulting deliverables. Trace how the market analysis produced by Strategy Analyst in Phase 1 flows through cross-validation in Phase 1.5 into the final report in Phase 4.</p>
+            <p>Trace how research and analysis lead to solution design and user approval in Phase 3, deliverable creation in Phase 4, and review in Phase 5.</p>
             <div style="position:relative">
               <pre class="code-block">find . -name "*.md" -not -path "*/node_modules/*" | head -20
-cat docs/reports/*.md   # Review the generated report</pre>
+find deliverables/reports -type f -name "*.md"</pre>
               <button class="copy-btn">Copy</button>
             </div>
           </div>
@@ -274,7 +218,7 @@ cat docs/reports/*.md   # Review the generated report</pre>
       </ol>
 
       <div class="tip-box">
-        Open <code>physical-ai-market-research/agents/</code> and look at the agent definition files to see how each agent's <code>phases</code>, <code>handoff_to</code>, and <code>handoff_from</code> fields are structured. In this exercise you can experience how four agent types — the <strong>research agent</strong> (Strategy Analyst: market/competitor/regulatory research), the <strong>analysis agent</strong> (Industry Expert: pattern and insight extraction), the <strong>writing agent</strong> (PM: structuring the report/proposal draft), and the <strong>coordination agent</strong> (Change Management Partner: overall quality review and integration) — collaborate within a real consulting pipeline.
+        Inspect the agent definitions under <code>Projects/physical-ai-market-research/agents/</code>, including <code>phases</code>, <code>handoff_to</code>, and <code>handoff_from</code>. Industry Expert researches and Strategy Analyst analyzes. After user approval in Phase 3, Communications Lead and Technical Writer create deliverables, and Engagement Leader leads Phase 5 review.
       </div>
 
     </div>
@@ -307,6 +251,11 @@ cat docs/reports/*.md   # Review the generated report</pre>
             <strong>Scaffold a Korean cuisine globalization deck project with co-deck</strong>
             <p>In the same workspace used for G-1, this time create a presentation project with the <code>co-deck</code> variant.</p>
             <div style="position:relative">
+              <p>Run this from the G-1 project root to return to the workspace root. Skip it if you are already at the workspace root.</p>
+              <pre class="code-block">cd ../..</pre>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <div style="position:relative">
               <pre class="code-block">bun scripts/new-project.ts "korean-cuisine-globalization" --variant co-deck</pre>
               <button class="copy-btn">Copy</button>
             </div>
@@ -317,7 +266,7 @@ cat docs/reports/*.md   # Review the generated report</pre>
             <strong>Explore the scaffolded project structure</strong>
             <p>Open it side by side with the co-consult project (<code>physical-ai-market-research/</code>) and compare the structures. Check how the number of agents, Phase (Stage) composition, and specialist skill list differ.</p>
             <div style="position:relative">
-              <pre class="code-block">cd korean-cuisine-globalization
+              <pre class="code-block">cd Projects/korean-cuisine-globalization
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">Copy</button>
             </div>

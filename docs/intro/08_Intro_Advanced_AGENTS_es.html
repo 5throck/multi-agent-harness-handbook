@@ -241,7 +241,7 @@ Role: Finaliza el documento incorporando la retroalimentación.</pre>
   <div class="note">Un agente sin <code>handoff_to</code> declarado (<code>editor</code> en el ejemplo anterior) es el punto final del pipeline. El orquestador devuelve el resultado de ese agente al usuario final.</div>
 
   <h3>5. Verificación</h3>
-  <p>Una vez completada la redacción, verifique la estructura con <code>bun run agent:verify</code>. Este script verifica la completitud del frontmatter del agente, la presencia de las secciones requeridas y la consistencia con el registro de <code>AGENTS.md</code>.</p>
+  <p>En este workspace, <code>agent:verify</code> compara los nombres de <code>agents/*.md</code> con las referencias de AGENTS.md y CONSTITUTION.md y comprueba el bloque compartido de PM. Valide por separado el frontmatter y los handoffs con las herramientas de ciclo de vida.</p>
 
   <!-- ═══════════════════════════════════════════════════════
        4. Verification and Lifecycle
@@ -257,7 +257,7 @@ Role: Finaliza el documento incorporando la retroalimentación.</pre>
       <tr>
         <td><strong>Crear</strong></td>
         <td>Actualiza la tabla de AGENTS.md y las definiciones agents/*.md según la política del proyecto</td>
-        <td><code>bun run agent:verify</code> — completitud estructural</td>
+        <td><code>bun run agent:verify</code> — Comprobación de archivos y referencias</td>
       </tr>
       <tr>
         <td><strong>Verificar</strong></td>
@@ -277,17 +277,17 @@ Role: Finaliza el documento incorporando la retroalimentación.</pre>
       <tr>
         <td><strong>Deprecar</strong></td>
         <td>Elimina o comenta la entrada del agente correspondiente en AGENTS.md</td>
-        <td><code>agent:verify</code> — integridad referencial (asegura que el <code>handoff_to</code> de ningún otro agente apunte a un agente deprecado)</td>
+        <td>Compruebe handoffs con validación de ciclo de vida</td>
       </tr>
     </tbody>
   </table>
   </div>
 
-  <p>Acostumbrarse a ejecutar <code>agent:verify</code> cada vez que crea o modifica un agente le permite detectar inconsistencias desde el principio — como "listado en el registro pero no existe un archivo de definición real" o "el agente al que apunta handoff_to ha sido eliminado."</p>
+  <p>En este workspace, <code>agent:verify</code> compara los nombres de <code>agents/*.md</code> con las referencias de AGENTS.md y CONSTITUTION.md y comprueba el bloque compartido de PM. Valide por separado el frontmatter y los handoffs con las herramientas de ciclo de vida.</p>
 
   <p>Automatizar este flujo de verificación puede integrarse como un paso de <code>validate-templates.ts</code> en el pipeline de CI/CD cubierto en el Capítulo 10 §1 (Despliegue y SSOT).</p>
 
-  <div class="note"><strong>FAQ:</strong> Si al ejecutar <code>bun run agent:verify</code> se produce un error como "la tabla de AGENTS.md y la lista real de archivos <code>agents/*.md</code> están desincronizadas", compare los nombres de agente en AGENTS.md con los nombres de archivo en la carpeta <code>.claude/agents/</code>, luego añada las entradas faltantes o elimine los archivos innecesarios. → <a href="../faq/00_FAQ_es.html">FAQ</a></div>
+  <div class="note"><strong>FAQ:</strong> Ante errores, compare <code>agents/</code> con las referencias del registro e investigue la causa. La opción predeterminada es deprecar; la eliminación definitiva requiere una petición explícita del usuario. → <a href="../faq/00_FAQ_es.html">FAQ</a></div>
 
   <div class="chapter-nav">
     <a href="08_Intro_Advanced_Chapter_es.html" class="prev"><div class="dir">← Anterior</div><div class="ttl">Capítulo 10 §2 · Gestión del Ciclo de Vida</div></a>

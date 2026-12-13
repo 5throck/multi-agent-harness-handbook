@@ -47,7 +47,7 @@
       <li>Uso básico de <code>upgrade-project.ts</code> y el principio de ejecutar primero <code>--dry-run</code></li>
       <li>Los 8 modos de manejo de archivos: LOCKED, MERGE, DOCS_MERGE, VARIANT_DOCS_SYNC, COMMANDS_SYNC, SYNC_IF_NEWER, PRESERVE y PRUNE</li>
       <li>La maquinaria de dependencias externas (2026-11): el manifiesto <code>external-deps.json</code>, la descarga en el scaffolding, la pasada EXTERNAL DEPS con compuerta de compatibilidad y el guardián de vendoring</li>
-      <li>La instantánea automática con git stash y la red de seguridad de <code>--rollback</code></li>
+      <li>Puntos de recuperación antes de actualizar y límites de <code>--rollback</code></li>
       <li>Cómo esto es exactamente la dirección opuesta a la "promoción" cubierta en el Capítulo 13</li>
     </ul>
   </div>
@@ -128,12 +128,12 @@
   <p>La entrada de ppt-master muestra la forma de punta a punta: repo <code>https://github.com/hugohe3/ppt-master</code> (MIT), pin <code>v6.8.0</code>, clonado en <code>external/ppt-master</code> detrás del adaptador del pipeline de decks, con un test de contrato como su <code>compatibility_test</code>. Cuando ppt-master publique v6.9.0, la pasada de actualización ejecuta primero el test de contrato — el pin solo se mueve si pasa; de lo contrario se mantiene con una fila de reporte.</p>
 
   <h2 id="safety">Redes de seguridad — instantáneas y reversión</h2>
-  <p>Antes de ejecutarse (cuando no está en modo <code>--dry-run</code>), el script ejecuta automáticamente <code>git stash push -m pre-upgrade-snapshot-YYYYMMDD</code> para tomar una instantánea del estado actual de su árbol de trabajo. Si no está satisfecho con el resultado de la actualización, puede revertirlo inmediatamente con el siguiente comando.</p>
+  <p>Antes de actualizar, cree un punto de recuperación independiente y compruebe la cobertura de archivos rastreados, no rastreados e ignorados. El script puede guardar cambios rastreados y no rastreados en un stash, pero no crea uno si el árbol está limpio o no hay ningún commit; los archivos ignorados quedan excluidos.</p>
   <div style="position:relative">
   <pre class="code-block">bun scripts/upgrade-project.ts &lt;project-path&gt; --rollback</pre>
   <button class="copy-btn">Copiar</button>
 </div>
-  <p>Este comando encuentra la instantánea <code>pre-upgrade-snapshot-*</code> que se acaba de crear y la restaura mediante <code>git stash pop</code>. La propia actualización no crea un commit, así que después de revisar el resultado, necesitará verificar los cambios con <code>git diff</code> como de costumbre y confirmarlos usted mismo.</p>
+  <p>Este comando solo aplica el stash <code>pre-upgrade-snapshot-*</code> más reciente mediante <code>git stash pop</code>; no deshace todos los cambios de la actualización. Compruebe posibles conflictos y use el punto de recuperación independiente y el procedimiento de sincronización del proyecto según sea necesario.</p>
   <p>Como paso final, <code>.claude/template-version.txt</code> se actualiza a la nueva versión — conservando su línea <code>country=</code> — y los elementos de arranque de seguridad — <code>.gitleaks.toml</code>, hooks de pre-commit, <code>.gitattributes</code> (eol=lf), <code>.gitignore</code> (patrones .env), y <code>git core.hooksPath</code> — se verifican automáticamente (estos son los mismos elementos cubiertos por los principios de barreras de protección del Capítulo 3). Si <code>core.hooksPath</code> está mal configurado, el script lo corrige por sí solo.</p>
 
   <h2 id="vs-promotion">Cómo se diferencia de la promoción</h2>

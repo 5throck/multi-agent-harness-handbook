@@ -149,32 +149,63 @@
     ④ Haga clic en <strong>"Sí"</strong> cuando aparezca el aviso de Control de Cuentas de Usuario (UAC).<br>
     Si la barra de título muestra algo como <code>Administrador: Windows PowerShell</code>, lo abriste correctamente. Algunos pasos, como las instalaciones de winget, pueden fallar o saltarse silenciosamente sin privilegios de administrador.
   </div>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-cd ./setup
-powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
-# Flags opcionales: -WSL2, -WezTerm, -Docker, -Force (reinstalar herramientas aunque ya estén presentes)</pre>
+  <p>Primero clone desde el directorio de trabajo padre. Si <code>setup</code> ya existe o falla el clon, deténgase e inspeccione la ruta y los archivos existentes. No sobrescriba ni ejecute scripts existentes.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Compruebe el remoto y el estado con estos comandos. Continúe solo después de confirmar que es el repositorio confiable 5throck/setup y revisar si hay cambios inesperados.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Entre en el repositorio verificado.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Ejecute el instalador.</p>
+<div style="position:relative">
+  <pre class="code-block">powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</pre>
   <button class="copy-btn">Copiar</button>
 </div>
   <p>Después de que el script termine, cierra completamente y vuelve a abrir su terminal para que los cambios de PATH surtan efecto.</p>
 
   <h3>Instalación en macOS / Linux</h3>
   <p>Clona el repositorio <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> con el comando de abajo. Ejecuta setup-mac.sh en macOS y setup-linux.sh en Linux; ambos soportan los flags opcionales <code>--wezterm</code> y <code>--docker</code>.</p>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-
-# macOS
-cd ./setup && bash setup-mac.sh
-
-# Linux
-cd ./setup && bash setup-linux.sh</pre>
+  <p>Primero clone desde el directorio de trabajo padre. Si <code>setup</code> ya existe o falla el clon, deténgase e inspeccione la ruta y los archivos existentes. No sobrescriba ni ejecute scripts existentes.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Compruebe el remoto y el estado con estos comandos. Continúe solo después de confirmar que es el repositorio confiable 5throck/setup y revisar si hay cambios inesperados.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Entre en el repositorio verificado.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Ejecute el instalador. macOS:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-mac.sh</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Ejecute el instalador. Linux:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-linux.sh</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 
   <h3>Verificar la Instalación</h3>
   <p>Independientemente del sistema operativo, ejecutar setup-common.ts con <code>bun</code> imprime una tabla de verificación que muestra el estado de la instalación. Una vez que cada elemento muestre ✅, estás listo para comenzar la práctica de abajo.</p>
   <div style="position:relative">
-  <pre class="code-block">cd ./setup && bun setup-common.ts</pre>
+  <p>Si ha reabierto la terminal, primero cambie al directorio <code>setup</code> clonado.</p>
+  <pre class="code-block">bun setup-common.ts</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 
@@ -633,49 +664,17 @@ EOF</pre>
       </div>
 
       <div class="platform-block codexcli">
-        <div class="platform-block-title"><span class="badge">Codex CLI</span> — Dos Terminales, Dos Sesiones</div>
-        <p class="text-dim" style="margin-bottom:10px;">Abra dos ventanas de terminal apuntando a la misma carpeta <code>harness-lab/</code> (o use una ventana dividida con tmux o similar — la propia Codex CLI no tiene soporte integrado como el <code>teammateMode: "tmux"</code> de Claude Code, así que configure el multiplexor de terminal usted mismo).</p>
-        <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① Primera Terminal — Redactar topic-a.txt como el Rol writer</strong>
-              <p>En la primera terminal, entra en <code>harness-lab/</code>, ejecuta <code>codex</code>, y pega la oración de abajo.</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">Como el rol writer definido en agents/writer.md, escribe un borrador sobre 'el trabajo remoto' en topic-a.txt. Una vez hecho, cambia al rol reviewer en agents/reviewer.md y revísalo también.</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② Segunda Terminal — Redactar topic-b.txt como el Rol writer, al Mismo Tiempo</strong>
-              <p>Abre una segunda terminal separada de ①, entra en la misma <code>harness-lab/</code>, y ejecuta <code>codex</code> de nuevo. Esta sesión es completamente independiente de la de ① — simplemente mira el mismo espacio de trabajo, sin compartir ni contexto de conversación ni estado de progreso.</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">Como el rol writer definido en agents/writer.md, escribe un borrador sobre 'la semana laboral de cuatro días' en topic-b.txt. Una vez hecho, cambia al rol reviewer en agents/reviewer.md y revísalo también.</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div class="flow-box">
-          Como las dos sesiones se ejecutan como procesos separados, realmente avanzan al mismo tiempo — pero esto es diferente en naturaleza del paralelismo de Claude Agent Teams, donde un único orquestador coordina a dos compañeros de equipo mediante una lista de tareas compartida. Las dos sesiones de Codex no tienen conciencia una de la otra, no hay lista de tareas compartida y no hay canal de comunicación directo entre sesiones como <code>SendMessage</code>. Si ambas sesiones tocan el mismo archivo a la vez (por ejemplo, ambas intentando editar <code>AGENTS.md</code>), puede ocurrir un conflicto simple a nivel del sistema de archivos — asignar <strong>archivos objetivo completamente separados</strong> es una práctica de seguridad tan importante aquí como lo es para Claude/Antigravity.
-        </div>
-        <div class="tip-box">
-          Si quiere ver el progreso de ambas sesiones de un vistazo, dividir las ventanas lado a lado con un multiplexor de terminal como WezTerm o tmux ayuda — esto es un asunto de configuración del entorno de terminal, no una característica propia de Codex.
-        </div>
-        <div class="warning-box">
-          <strong>Fallo Común</strong> — si ambas sesiones intentan modificar <code>agents/writer.md</code> en sí (por ejemplo, enviando solicitudes de "cambiar el nivel" desde ambas a la vez), puede ocurrir una carrera de escritura y el cambio de un lado puede quedar sobrescrito. Al ejecutar en paralelo, haz que cada sesión toque solo su propio archivo objetivo (topic-a.txt/topic-b.txt), y evita solicitudes que cambien el propio archivo de definición de rol en una sesión paralela.
-        </div>
+        <p>Comienza en la raíz de un repositorio Git independiente para la práctica. Si no tiene un HEAD confirmado o faltan en HEAD los archivos necesarios, detente y consulta la documentación oficial de Git worktree. No confirmes archivos existentes del usuario sin autorización. <a href="https://git-scm.com/docs/git-worktree">git worktree</a></p>
+        <p>Primero verifica que estos comandos funcionen y que el árbol esté limpio. Los archivos sin confirmar no se copian a los worktrees nuevos.</p>
+        <div style="position:relative"><pre class="code-block">git rev-parse --show-toplevel
+git rev-parse --verify HEAD
+git status --short
+git branch --list practice-a practice-b
+git worktree list</pre><button class="copy-btn">Copiar</button></div>
+        <p>Si alguna ruta o rama ya existe, detente y elige otros nombres. Comprueba que el primer comando termine correctamente antes de ejecutar el segundo.</p>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-a ../harness-lab-a HEAD</pre><button class="copy-btn">Copiar</button></div>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-b ../harness-lab-b HEAD</pre><button class="copy-btn">Copiar</button></div>
+        <p>En cada terminal entra en su worktree e inicia Codex. Redacta y revisa topic-a.txt sobre trabajo remoto en una sesión y topic-b.txt sobre la semana de cuatro días en la otra. Comprueba antes que los archivos de rol necesarios estén en el commit base. Las ramas, el índice y los archivos generados compartidos pueden causar conflictos aunque cambien archivos distintos.</p>
       </div>
 
       <div class="related-cmds">
@@ -693,119 +692,20 @@ codex</pre>
     </div>
     <div class="card-body">
 
-      <div class="situation">
-        Este escenario te permite sentir, de primera mano y antes de que se te digan los números, qué diferencia real hacen los niveles de modelo (high/medium/low) cubiertos en detalle en el Capítulo 10, en Codex. Referencia el mismo rol reviewer tres veces, cambiando solo el modelo, y compara visualmente la velocidad de respuesta y la calidad del resultado. Ten en cuenta que los nombres de nivel de modelo de Codex difieren de los de la familia Claude (haiku/sonnet/opus). <strong>Actualización (2026-11):</strong> los ID de ejemplo de este ejercicio siguen el registro vigente — la columna codex fue rebasada a la generación GPT-6.x (<code>gpt-5.6-sol/terra/luna</code> pasó a <code>gpt-6.1-sol</code>/<code>gpt-6.1-terra</code>/<code>gpt-6-luna</code>; ojo: Bajo aterriza en <code>gpt-6-luna</code>, no en 6.1).
-      </div>
-
-      <div class="cmd-list">
-        <div class="cmd-list-title">Elementos Utilizados</div>
-        <div class="cmd-chips">
-          <a class="cmd-chip" href="../intro/05_Intro_Chapter_es.html#s3">Niveles de Modelo (Cap.7)</a>
-        </div>
-      </div>
-
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
-        <div >Tabla Comparativa de Niveles de Modelo de Codex</div>
-        <svg role="img" aria-label="Practice example C result diagram" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
-          <rect x="0" y="0" width="520" height="30" rx="6" fill="var(--bg3)"/>
-          <text x="72" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Modelo</text>
-          <text x="198" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Velocidad</text>
-          <text x="338" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Costo</text>
-          <text x="465" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Calidad</text>
-
-          <!-- Row 1: gpt-6-luna (low) -->
-          <rect x="0" y="34" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="63" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent)">gpt-6-luna</text>
-          <rect x="110" y="46" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="178" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">rápida</text>
-          <rect x="270" y="46" width="68" height="16" rx="4" fill="var(--accent-green)" opacity="0.6"/>
-          <text x="304" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">bajo</text>
-          <rect x="400" y="46" width="65" height="16" rx="4" fill="var(--accent-amber)" opacity="0.6"/>
-          <text x="433" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">básica</text>
-          <text x="490" y="53" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">tareas rutinarias</text>
-          <text x="490" y="65" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">revisión de errores</text>
-
-          <!-- Row 2: gpt-6.1-terra (medium) -->
-          <rect x="0" y="88" width="520" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="117" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-purple)">gpt-6.1-terra</text>
-          <rect x="110" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="155" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">media</text>
-          <rect x="270" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="315" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">medio</text>
-          <rect x="400" y="100" width="100" height="16" rx="4" fill="var(--accent-purple)" opacity="0.6"/>
-          <text x="450" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">buena</text>
-          <text x="490" y="107" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">revisión general</text>
-          <text x="490" y="119" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">revisión de código</text>
-
-          <!-- Row 3: gpt-6.1-sol (high) -->
-          <rect x="0" y="142" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="171" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-red)">gpt-6.1-sol</text>
-          <rect x="110" y="154" width="45" height="16" rx="4" fill="var(--accent-red)" opacity="0.7"/>
-          <text x="133" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">lenta</text>
-          <rect x="270" y="154" width="135" height="16" rx="4" fill="var(--accent-red)" opacity="0.6"/>
-          <text x="338" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">alto</text>
-          <rect x="400" y="154" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="468" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">excelente</text>
-          <text x="490" y="161" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">lógica compleja</text>
-          <text x="490" y="173" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">arquitectura</text>
-
-          <text x="260" y="212" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ Rol ligero = nivel bajo, juicio pesado = nivel alto — asigna la herramienta adecuada al trabajo</text>
-        </svg>
-      </div>
-
+      <div class="situation"><strong>Comparar modelos mediante selección explícita</strong><p>Revisa el mismo argument.txt con dos o tres modelos y registra los resultados y el tiempo. La disponibilidad y el coste dependen de la cuenta y del entorno.</p></div>
       <div class="platform-block codexapp">
-        <div class="platform-block-title"><span class="badge">Codex Desktop App</span> — Mismo Archivo, Solicitando una Revisión en Tres Niveles de Modelo</div>
-        <p class="text-dim" style="margin-bottom:10px;">Prepara un pasaje con un vacío lógico, un poco más complejo que el <code>notes.txt</code> de G-1. Pega el texto de abajo en el chat tal cual.</p>
         <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① Preparar el Archivo a Revisar</strong>
-              <div style="position:relative">
-                <pre class="code-block">Crea argument.txt con el siguiente texto: "El trabajo remoto siempre es más productivo que el trabajo de oficina. Esto es porque las personas que trabajan remotamente dicen que el trabajo remoto es bueno. Por lo tanto, cada empresa debería ser totalmente remota."</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② Revisar en el Nivel low (gpt-6-luna)</strong>
-              <p>Pega el texto de abajo en el chat tal cual. El PM cambia el campo <code>tier.codex</code> en <code>agents/reviewer.md</code> a <code>low</code> y luego revisa en ese rol.</p>
-              <div style="position:relative">
-                <pre class="code-block">Cambia el campo tier.codex en agents/reviewer.md a low. Luego revisa argument.txt en ese rol reviewer.</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>③ Repetir la Misma Solicitud en el Nivel medium (gpt-6.1-terra)</strong>
-              <p>Cambia <code>tier.codex</code> a <code>medium</code> de la misma manera y revisa de nuevo. Compara con el resultado de low para ver si señala con precisión un vacío lógico como el razonamiento circular.</p>
-              <div style="position:relative">
-                <pre class="code-block">Cambia el campo tier.codex en agents/reviewer.md a medium. Luego revisa argument.txt en ese rol reviewer.</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>④ Repetir la Misma Solicitud en el Nivel high (gpt-6.1-sol)</strong>
-              <p>Cambia <code>tier.codex</code> a <code>high</code> de la misma manera y revisa de nuevo. Anota cómo difieren el tiempo de respuesta y la profundidad de la crítica respecto a ②③.</p>
-              <div style="position:relative">
-                <pre class="code-block">Cambia el campo tier.codex en agents/reviewer.md a high. Luego revisa argument.txt en ese rol reviewer.</pre>
-                <button class="copy-btn">Copiar</button>
-              </div>
-            </div>
-          </li>
+          <li>1. Prepara argument.txt con un fallo lógico.</li>
+          <li>Ejemplo de fallo: afirmar que el trabajo remoto siempre es más productivo porque a quienes lo practican les gusta.</li>
+          <li>2. Selecciona un modelo disponible en el selector de Codex o mediante el despacho explícito del entorno, y verifica el modelo usado.</li>
+          <li>3. Repite la misma solicitud y registra el modelo, la fecha y el resultado. La comparación es ilustrativa y no garantiza velocidad, calidad ni coste.</li>
         </ol>
-        <div class="flow-box">
-          Para una simple revisión de errores tipográficos, los tres niveles apenas difieren, pero para un trabajo como este — "detectar un fallo en la estructura de un argumento" — cuanto más bajo el nivel, más claramente tiende a fallar en señalar el razonamiento circular como tal y en su lugar comenta solo sobre la redacción superficial. Por el contrario, <code>gpt-6-luna</code> responde más rápido de los tres — vivir la compensación entre velocidad y profundidad deja mucho más claro por qué existe el principio del Capítulo 7: "un juicio más pesado requiere un nivel más alto, las tareas más rutinarias requieren uno más bajo".
-        </div>
-        <div class="tip-box">
-          Simplemente puede decirle a Codex Desktop App "cambie el campo tier.codex" cada vez — no necesita abrir el archivo de definición usted mismo; el PM edita <code>agents/reviewer.md</code> por su cuenta y luego revisa en ese rol.
-        </div>
-        <div class="warning-box">
-          <strong>Fallo Común</strong> — si el campo <code>tier.codex</code> recibe un valor que no existe (un error como usar nombres de la familia Claude tales como <code>haiku</code>/<code>sonnet</code>/<code>opus</code>, por ejemplo), el PM puede ignorarlo silenciosamente y volver a un nivel por defecto. Después de terminar ②③④, abra <code>agents/reviewer.md</code> usted mismo y confirme que el valor de <code>tier.codex</code> coincide exactamente con el previsto — <code>low</code>/<code>medium</code>/<code>high</code>.
-        </div>
+        <div style="position:relative"><pre class="code-block">Crea argument.txt con: «El trabajo remoto siempre es más productivo porque a quienes lo practican les gusta».</pre><button class="copy-btn">Copiar</button></div>
+        <div style="position:relative"><pre class="code-block">Revisa argument.txt y detecta fallos lógicos.</pre><button class="copy-btn">Copiar</button></div>
+        <p>Si solo hay un modelo disponible, repite con ese modelo y omite la comparación entre modelos. No supongas que un modelo está disponible.</p>
+
+        <p>Comprueba si cada respuesta detecta la generalización apresurada, la relevancia de la preferencia como prueba de productividad y otras explicaciones; registra el modelo, las horas de inicio y fin y la respuesta para compararlas.</p>
+        <div class="warning-box">El nivel es metadato para el despacho. Editar la definición de un agente no cambia el modelo de la sesión actual del PM. El usuario selecciona el modelo de sesión; comprueba disponibilidad y política del repositorio.</div>
       </div>
 
       <div class="related-cmds">

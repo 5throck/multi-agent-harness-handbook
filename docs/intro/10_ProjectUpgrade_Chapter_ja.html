@@ -42,7 +42,7 @@
       <li><code>upgrade-project.ts</code>の基本的な使い方と<code>--dry-run</code>を先に行う原則</li>
       <li>LOCKED・MERGE・DOCS_MERGE・VARIANT_DOCS_SYNC・COMMANDS_SYNC・SYNC_IF_NEWER・PRESERVE・PRUNEの8つのファイル処理方式</li>
       <li>外部依存関係のマシナリー(2026-11): <code>external-deps.json</code>マニフェスト、スキャフォールド時のフェッチ、互換性ゲート付きEXTERNAL DEPSパス、ベンダリングガード</li>
-      <li>自動のgit stashスナップショットと<code>--rollback</code>による復元という安全装置</li>
+      <li>アップグレード前の復元点と<code>--rollback</code>の制限</li>
       <li>第13章で扱う「昇格」とは方向が正反対である点</li>
     </ul>
   </div>
@@ -123,12 +123,12 @@
   <p>ppt-masterのエントリがこの形を端から端まで見せている。repo <code>https://github.com/hugohe3/ppt-master</code>（MIT）、pin <code>v6.8.0</code>、デッキパイプラインのアダプターの裏の<code>external/ppt-master</code>へクローン、そして<code>compatibility_test</code>としての契約テスト。ppt-masterがv6.9.0を出したら、アップグレードパスはまず契約テストを実行する — 通ったときだけピンが動き、そうでなければ報告行とともにピンを保持する。</p>
 
   <h2 id="safety">安全装置 — スナップショットとロールバック</h2>
-  <p>実行前(<code>--dry-run</code>でない場合)、スクリプトは自動的に<code>git stash push -m pre-upgrade-snapshot-YYYYMMDD</code>を実行し、現在の作業ツリーの状態をスナップショットとして残す。アップグレードの結果が気に入らない場合は、次のコマンドで即座に元に戻せる。</p>
+  <p>アップグレード前に独立した復元点を作成し、追跡済み・未追跡・無視されたファイルの保護範囲を確認する。変更があれば追跡済みと未追跡のファイルをstashする場合があるが、クリーンなツリーやコミットのないリポジトリではstashは作られず、無視されたファイルも含まれない。</p>
   <div style="position:relative">
   <pre class="code-block">bun scripts/upgrade-project.ts &lt;project-path&gt; --rollback</pre>
   <button class="copy-btn">コピー</button>
 </div>
-  <p>このコマンドは、直前に作成された<code>pre-upgrade-snapshot-*</code>スタッシュを探し出し、<code>git stash pop</code>で復元する。アップグレード自体はコミットを作成しないため、結果を確認した後は通常どおり<code>git diff</code>で変更内容を確認し、自分でコミットする必要がある。</p>
+  <p>このコマンドは最新の<code>pre-upgrade-snapshot-*</code> stashを<code>git stash pop</code>で適用するだけで、アップグレードの全変更を取り消すものではない。競合と復元範囲を確認し、必要に応じて独立した復元点とプロジェクトの同期手順を使う。</p>
   <p>仕上げの段階として、<code>.claude/template-version.txt</code>が新しいバージョンに更新され(このとき<code>country=</code>行は保持される)、<code>.gitleaks.toml</code>・pre-commitフック・<code>.gitattributes</code>(eol=lf)・<code>.gitignore</code>(.envパターン)・<code>git core.hooksPath</code>といったセキュリティブートストラップ項目が自動でチェックされる(第3章のガードレール原則と同じ項目である)。<code>core.hooksPath</code>が誤っている場合、スクリプトが自動で修正する。</p>
 
   <h2 id="vs-promotion">昇格との方向の違い</h2>

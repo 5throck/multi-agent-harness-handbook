@@ -47,7 +47,7 @@
       <li>Basic usage of <code>upgrade-project.ts</code> and the principle of running <code>--dry-run</code> first</li>
       <li>The main file-handling modes: LOCKED, MERGE, DOCS_MERGE, VARIANT_DOCS_SYNC, COMMANDS_SYNC, SYNC_IF_NEWER, PRESERVE, PRUNE, plus TEMPLATE TREE SYNC and ENV_SAMPLE SYNC</li>
       <li>The external-dependency machinery (2026-11): the <code>external-deps.json</code> manifest, the scaffold fetch, the compat-gated EXTERNAL DEPS pass, and the vendoring guard</li>
-      <li>The automatic git stash snapshot and the <code>--rollback</code> safety net</li>
+      <li>Recovery points before upgrade and the limits of <code>--rollback</code></li>
       <li>How this is the exact opposite direction from the "promotion" covered in Chapter 13</li>
     </ul>
   </div>
@@ -128,12 +128,12 @@
   <p>The ppt-master entry shows the shape end to end: repo <code>https://github.com/hugohe3/ppt-master</code> (MIT), pin <code>v6.8.0</code>, cloned into <code>external/ppt-master</code> behind the deck pipeline's adapter, with a contract test as its <code>compatibility_test</code>. When ppt-master publishes v6.9.0, the upgrade pass runs the contract test first — the pin moves only on pass, and otherwise holds with a report row.</p>
 
   <h2 id="safety">Safety nets — snapshots and rollback</h2>
-  <p>Before running (when not in <code>--dry-run</code> mode), the script automatically runs <code>git stash push -m pre-upgrade-snapshot-YYYYMMDD</code> to snapshot the current state of your working tree. If you're not happy with the upgrade result, you can revert it immediately with the following command.</p>
+  <p>Before upgrading, create an independent recovery point and verify coverage of tracked, untracked, and ignored files. The script may stash tracked and untracked changes, but no stash is created for a clean tree or a repository without a commit; ignored files are excluded.</p>
   <div style="position:relative">
   <pre class="code-block">bun scripts/upgrade-project.ts &lt;project-path&gt; --rollback</pre>
   <button class="copy-btn">Copy</button>
 </div>
-  <p>This command finds the <code>pre-upgrade-snapshot-*</code> stash that was just created and restores it via <code>git stash pop</code>. The upgrade itself does not create a commit, so after reviewing the result, you'll need to check the changes with <code>git diff</code> as usual and commit them yourself.</p>
+  <p>This command only applies the latest <code>pre-upgrade-snapshot-*</code> stash with <code>git stash pop</code>; it does not undo every upgrade change. Check for conflicts and use the independent recovery point and the project’s synchronization procedure as needed.</p>
   <p>As a final step, <code>.claude/template-version.txt</code> is updated to the new version — with its <code>country=</code> line preserved — and security bootstrap items — <code>.gitleaks.toml</code>, pre-commit hooks, <code>.gitattributes</code> (eol=lf), <code>.gitignore</code> (.env patterns), and <code>git core.hooksPath</code> — are automatically checked (these are the same items covered by the Chapter 3 guardrail principles). If <code>core.hooksPath</code> is misconfigured, the script fixes it on its own.</p>
 
   <h2 id="vs-promotion">How this differs from promotion</h2>

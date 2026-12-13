@@ -241,7 +241,7 @@ Role: Finalizes the document by incorporating feedback.</pre>
   <div class="note">An agent with no <code>handoff_to</code> declared (<code>editor</code> in the example above) is the endpoint of the pipeline. The orchestrator returns that agent's result to the end user.</div>
 
   <h3>5. Verification</h3>
-  <p>Once authoring is complete, verify the structure with <code>bun run agent:verify</code>. This script checks the completeness of agent frontmatter, the presence of required sections, and consistency with the <code>AGENTS.md</code> roster.</p>
+  <p>In this workspace, <code>agent:verify</code> compares <code>agents/*.md</code> filenames with references in AGENTS.md and CONSTITUTION.md and checks the PM shared block. Use separate lifecycle validation for frontmatter and handoffs.</p>
 
   <!-- ═══════════════════════════════════════════════════════
        4. Verification and Lifecycle
@@ -257,7 +257,7 @@ Role: Finalizes the document by incorporating feedback.</pre>
       <tr>
         <td><strong>Create</strong></td>
         <td>Updates the AGENTS.md roster and agents/*.md role definitions according to project policy</td>
-        <td><code>bun run agent:verify</code> — structural completeness</td>
+        <td><code>bun run agent:verify</code> — File and roster reference checks</td>
       </tr>
       <tr>
         <td><strong>Verify</strong></td>
@@ -277,17 +277,17 @@ Role: Finalizes the document by incorporating feedback.</pre>
       <tr>
         <td><strong>Deprecate</strong></td>
         <td>Removes or comments out the corresponding agent entry from AGENTS.md</td>
-        <td><code>agent:verify</code> — reference integrity (ensures no other agent's <code>handoff_to</code> points to a deprecated agent)</td>
+        <td>Check handoffs with separate lifecycle validation</td>
       </tr>
     </tbody>
   </table>
   </div>
 
-  <p>Making it a habit to run <code>agent:verify</code> whenever you create or change an agent lets you catch inconsistencies early — such as "listed in the roster but no actual definition file exists" or "the agent pointed to by handoff_to has been deleted."</p>
+  <p>In this workspace, <code>agent:verify</code> compares <code>agents/*.md</code> filenames with references in AGENTS.md and CONSTITUTION.md and checks the PM shared block. Use separate lifecycle validation for frontmatter and handoffs.</p>
 
   <p>Automating this verification flow can be integrated as a <code>validate-templates.ts</code> step in the CI/CD pipeline covered in Chapter 10 §1 (Deployment and SSOT).</p>
 
-  <div class="note"><strong>FAQ:</strong> If running <code>bun run agent:verify</code> produces an error such as "the AGENTS.md table and the actual list of <code>agents/*.md</code> files are out of sync," compare the agent names in AGENTS.md against the filenames in the <code>.claude/agents/</code> folder, then add any missing entries or remove unnecessary files. → <a href="../faq/00_FAQ_en.html">FAQ</a></div>
+  <div class="note"><strong>FAQ:</strong> On errors, compare <code>agents/</code> with roster references and investigate the cause. Deprecation is the default; hard deletion requires an explicit user request. → <a href="../faq/00_FAQ_en.html">FAQ</a></div>
 
   <div class="chapter-nav">
     <a href="08_Intro_Advanced_Chapter_en.html" class="prev"><div class="dir">← Previous</div><div class="ttl">Chapter 10 §2 · Lifecycle Management</div></a>

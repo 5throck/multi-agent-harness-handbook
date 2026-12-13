@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Chapter 10 · i18n Design and Content Quality - multi-agent-harness-handbook">
+  <meta name="description" content="Chapter 5 · i18n Design and Content Quality - multi-agent-harness-handbook">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>Chapter 10 · i18n Design and Content Quality</title>
+  <title>Chapter 5 · i18n Design and Content Quality</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_en.html" class="nav-home">← Handbook home</a>
-  <div class="nav-title">Chapter 10 · i18n Design and Content Quality</div>
+  <div class="nav-title">Chapter 5 · i18n Design and Content Quality</div>
   <a href="#scope">i18n is broader than a language switch</a>
   <a href="#ssot">Create one source of truth for wording and structure</a>
   <a href="#layout">Treat long translations and regional formats as layout input</a>
@@ -25,7 +25,7 @@
 </nav>
 <main><article class="reading">
   <div class="chapter-eyebrow">Chapter 5</div>
-  <h1>Chapter 10 · i18n Design and Content Quality</h1>
+  <h1>Chapter 5 · i18n Design and Content Quality</h1>
   <p class="lead">Design internationalization as a product contract for language, country rules, formatting, and screen states—not as a pile of translated files.</p>
   <div class="keypoints"><div class="kp-title">In this chapter</div><ul><li>Separate locales from country profiles</li><li>Translatable assets and SSOT</li><li>Layouts for length, format, and state</li><li>Parity validation and operations</li></ul></div>
   <h2 id="scope">i18n is broader than a language switch</h2><p>Internationalization lets people complete the same product task across languages and regions. A locale affects words, dates, numbers, and ordering. A country profile affects regulations, currencies, data providers, and disclosure rules. Combining them makes a text change capable of changing business rules.</p><p>Think of a trip: a locale is the language and local notation on a guide; a country profile is the border rule and currency. They may be chosen together, but they have different owners and validation.</p><div class="diagram-frame">
@@ -44,12 +44,12 @@
   </svg>
 </div><table><thead><tr><th>Review item</th><th>Intent</th></tr></thead><tbody><tr><td>Canonical language</td><td> basis for headings, exercises, and code blocks</td></tr><tr><td>Message keys</td><td> stable semantic names</td></tr><tr><td>Glossary</td><td> one expression per concept</td></tr><tr><td>Change record</td><td> distinguish wording changes from structure changes</td></tr></tbody></table><div class="flow-box"><strong>Standard:</strong> Canonical content → message keys and glossary → translations → structure, link, term checks</div><h3>Practice</h3><p>A key is a semantic contract, not an opaque developer shortcut. Use names such as <code>review.approve</code> and never recycle one key for a new meaning.</p><div class="code-block"><pre><code>{
   &quot;review&quot;: {
-    &quot;approve&quot;: &quot;승인&quot;,
-    &quot;returnForChanges&quot;: &quot;수정 요청&quot;,
-    &quot;empty&quot;: &quot;검토할 보고서가 없습니다.&quot;
+    &quot;approve&quot;: &quot;Approve&quot;,
+    &quot;returnForChanges&quot;: &quot;Request changes&quot;,
+    &quot;empty&quot;: &quot;No reports to review.&quot;
   },
   &quot;errors&quot;: {
-    &quot;network&quot;: &quot;연결을 확인한 뒤 다시 시도하세요.&quot;
+    &quot;network&quot;: &quot;Check your connection and try again.&quot;
   }
 }</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div><h2 id="layout">Treat long translations and regional formats as layout input</h2><p>A word can expand or contract across languages. Fixed-width buttons and tables clip text or push content off-screen. Format dates and numbers with locale-aware formatters rather than string concatenation, and inspect line breaks in the real edition.</p><p>Empty and error states require translation too. Preview long names, zero results, permission denial, and network failure in every language.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Treat long translations and regional formats as layout input">

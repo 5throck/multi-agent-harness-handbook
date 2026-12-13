@@ -47,7 +47,7 @@
       <li><code>upgrade-project.ts</code>의 기본 사용법과 <code>--dry-run</code> 우선 원칙</li>
       <li>LOCKED · MERGE · DOCS_MERGE · VARIANT_DOCS_SYNC · COMMANDS_SYNC · SYNC_IF_NEWER · PRESERVE · PRUNE와 TEMPLATE TREE SYNC · ENV_SAMPLE SYNC 등 주요 파일 처리 방식</li>
       <li>외부 의존성 매커니즘(2026-11): <code>external-deps.json</code> 매니페스트, 스캐폴드 패치, 호환성 게이트를 통과해야만 핀을 옮기는 EXTERNAL DEPS 패스, 벤더링 가드</li>
-      <li>자동 git stash 스냅샷과 <code>--rollback</code>으로 되돌리는 안전장치</li>
+      <li>업그레이드 전 복구 지점과 <code>--rollback</code>의 제한</li>
       <li>13장에서 다루는 "승격"과 방향이 정반대라는 점</li>
     </ul>
   </div>
@@ -128,12 +128,12 @@
   <p>ppt-master 항목이 이 모양을 끝까지 보여준다. repo <code>https://github.com/hugohe3/ppt-master</code>(MIT), pin <code>v6.8.0</code>, 덱 파이프라인 어댑터 뒤의 <code>external/ppt-master</code>에 클론, 그리고 <code>compatibility_test</code>로서의 계약 테스트. ppt-master가 v6.9.0을 내놓으면 업그레이드 패스는 먼저 계약 테스트를 돌린다 — 통과할 때만 핀이 움직이고, 그렇지 않으면 보고 행과 함께 핀을 유지한다.</p>
 
   <h2 id="safety">안전장치 — 스냅샷과 롤백</h2>
-  <p>실행 전(<code>--dry-run</code>이 아닐 때) 스크립트는 자동으로 <code>git stash push -m pre-upgrade-snapshot-YYYYMMDD</code>를 실행해 현재 작업 트리 상태를 스냅샷으로 남긴다. 업그레이드 결과가 마음에 들지 않으면 다음 명령으로 즉시 되돌릴 수 있다.</p>
+  <p>업그레이드 전에 독립적인 복구 지점을 만들고 추적·미추적·무시된 파일의 보존 범위를 확인한다. 변경이 있는 저장소에서는 스크립트가 추적 및 미추적 파일을 stash할 수 있지만, 깨끗한 트리나 커밋이 없는 저장소에는 stash가 없으며 무시된 파일은 포함되지 않는다.</p>
   <div style="position:relative">
   <pre class="code-block">bun scripts/upgrade-project.ts &lt;project-path&gt; --rollback</pre>
   <button class="copy-btn">복사</button>
 </div>
-  <p>이 명령은 방금 만든 <code>pre-upgrade-snapshot-*</code> 스태시를 찾아 <code>git stash pop</code>으로 복원한다. 업그레이드 자체는 커밋을 만들지 않으므로, 결과를 확인한 뒤에는 평소처럼 <code>git diff</code>로 변경 내용을 검토하고 직접 커밋해야 한다.</p>
+  <p>이 명령은 가장 최근의 <code>pre-upgrade-snapshot-*</code> stash를 <code>git stash pop</code>으로 적용할 뿐, 업그레이드의 모든 변경을 되돌리는 기능이 아니다. 충돌 가능성과 복구 범위를 확인하고, 별도 복구 지점 및 프로젝트의 동기화 절차를 사용한다.</p>
   <p>마무리 단계로 <code>.claude/template-version.txt</code>가 새 버전으로 갱신되며 이때 <code>country=</code> 줄은 그대로 보존되고, <code>.gitleaks.toml</code>·pre-commit 훅·<code>.gitattributes</code>(eol=lf)·<code>.gitignore</code>(.env 패턴)·<code>git core.hooksPath</code> 같은 보안 부트스트랩 항목이 자동으로 점검된다(3장 가드레일 원칙과 동일한 항목들이다). <code>core.hooksPath</code>가 잘못돼 있으면 스크립트가 스스로 고쳐준다.</p>
 
   <h2 id="vs-promotion">승격과의 방향 차이</h2>

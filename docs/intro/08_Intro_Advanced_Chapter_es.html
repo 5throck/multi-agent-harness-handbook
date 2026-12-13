@@ -133,13 +133,7 @@
   <p>Establezca el campo <code>status</code> inicial en <code>draft</code>. En este estado, el agente no es seleccionado automáticamente en sesiones de producción.</p>
 
   <h3 id="s2-agent-verify">Verificar — Verificación de un Agente</h3>
-  <p>Verifique que el archivo de agente creado se ajuste a la especificación del espacio de trabajo ejecutando <code>bun run agent:verify</code>. Este comando verifica lo siguiente.</p>
-  <ul>
-    <li>Si hay campos de frontmatter faltantes o con errores tipográficos</li>
-    <li>Si el agente está correctamente registrado en <code>AGENTS.md</code></li>
-    <li>Si las habilidades y scripts que referencia existen realmente</li>
-    <li>Si su rol se superpone con el de otro agente</li>
-  </ul>
+  <p>En este workspace, <code>bun run agent:verify</code> comprueba nombres de <code>agents/*.md</code>, referencias en AGENTS.md y CONSTITUTION.md y el bloque compartido del PM. Valida frontmatter, handoffs y adecuación del rol mediante otras comprobaciones de ciclo de vida y revisión.</p>
   <p>Una vez que la verificación pasa, cambie <code>status</code> a <code>active</code>. Si falla, el agente permanece en <code>draft</code>; corrija los problemas según los mensajes de error y reverifique.</p>
 
   <h3 id="s2-agent-operate">Operar — Operación de un Agente</h3>

@@ -149,32 +149,63 @@
     ④ 사용자 계정 컨트롤(UAC) 창이 뜨면 <strong>"예"</strong>를 눌러 승인한다.<br>
     창 제목 표시줄에 <code>관리자: Windows PowerShell</code>처럼 "관리자"가 붙어 있으면 제대로 연 것이다. winget 설치 등 일부 단계는 관리자 권한 없이 실행하면 오류가 나거나 조용히 건너뛰어질 수 있다.
   </div>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-cd ./setup
-powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
-# 선택 옵션: -WSL2, -WezTerm, -Docker, -Force (이미 설치된 도구도 재설치)</pre>
+  <p>먼저 상위 작업 디렉터리에서 복제한다. <code>setup</code>이 이미 있거나 복제가 실패하면 중단하고 경로와 기존 파일을 확인한다. 덮어쓰거나 기존 스크립트를 실행하지 않는다.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>다음 명령으로 원격 주소와 상태를 확인한다. 신뢰한 5throck/setup 저장소가 맞고 예상치 못한 변경이 없음을 직접 확인한 뒤에만 설치를 계속한다.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>확인한 저장소에 들어간다.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>설치 명령을 실행한다.</p>
+<div style="position:relative">
+  <pre class="code-block">powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</pre>
   <button class="copy-btn">복사</button>
 </div>
   <p>스크립트가 끝나면 터미널을 완전히 닫았다가 다시 열어야 PATH 변경 사항이 적용된다.</p>
 
   <h3>macOS / Linux에서 설치하기</h3>
   <p>아래 명령으로 <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> 저장소를 클론해서 사용한다. macOS는 setup-mac.sh, Linux는 setup-linux.sh를 실행하며, 둘 다 <code>--wezterm</code>, <code>--docker</code> 선택 플래그를 지원한다.</p>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-
-# macOS
-cd ./setup && bash setup-mac.sh
-
-# Linux
-cd ./setup && bash setup-linux.sh</pre>
+  <p>먼저 상위 작업 디렉터리에서 복제한다. <code>setup</code>이 이미 있거나 복제가 실패하면 중단하고 경로와 기존 파일을 확인한다. 덮어쓰거나 기존 스크립트를 실행하지 않는다.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>다음 명령으로 원격 주소와 상태를 확인한다. 신뢰한 5throck/setup 저장소가 맞고 예상치 못한 변경이 없음을 직접 확인한 뒤에만 설치를 계속한다.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>확인한 저장소에 들어간다.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>설치 명령을 실행한다. macOS:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-mac.sh</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>설치 명령을 실행한다. Linux:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-linux.sh</pre>
   <button class="copy-btn">복사</button>
 </div>
 
   <h3>설치 검증하기</h3>
   <p>운영체제와 무관하게 setup-common.ts를 <code>bun</code>으로 실행하면 설치 상태를 점검하는 체크리스트 표가 출력된다. 모든 항목이 ✅로 표시되면 아래 실습을 진행할 준비가 된 것이다.</p>
   <div style="position:relative">
-  <pre class="code-block">cd ./setup && bun setup-common.ts</pre>
+  <p>터미널을 다시 열었다면 저장소를 복제한 위치의 <code>setup</code> 디렉터리로 먼저 이동한다.</p>
+  <pre class="code-block">bun setup-common.ts</pre>
   <button class="copy-btn">복사</button>
 </div>
 
@@ -633,49 +664,17 @@ EOF</pre>
       </div>
 
       <div class="platform-block codexcli">
-        <div class="platform-block-title"><span class="badge">Codex CLI</span> — 터미널 두 개, 세션 두 개</div>
-        <p class="text-dim" style="margin-bottom:10px;">같은 <code>harness-lab/</code> 폴더를 대상으로 터미널 창을 두 개 연다(또는 tmux/tmux 유사 분할 창을 써도 된다 — Codex CLI 자체에는 Claude Code의 <code>teammateMode: "tmux"</code> 같은 내장 지원이 없으므로 터미널 멀티플렉서는 사용자가 직접 구성한다).</p>
-        <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① 첫 번째 터미널 — writer 역할로 topic-a.txt 작성</strong>
-              <p>첫 번째 터미널에서 <code>harness-lab/</code>로 이동해 <code>codex</code>를 실행하고 아래 문장을 붙여넣는다.</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">agents/writer.md에 정의된 writer 역할로 topic-a.txt에 '재택근무' 주제 초안을 써줘. 완료되면 agents/reviewer.md의 reviewer 역할로 전환해서 검토도 해줘.</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② 두 번째 터미널 — 동시에 writer 역할로 topic-b.txt 작성</strong>
-              <p>①과 별개인 두 번째 터미널을 새로 열고, 같은 <code>harness-lab/</code>로 이동해 <code>codex</code>를 또 실행한다. 이 세션은 ①의 세션과 완전히 독립적이다 — 같은 워크스페이스를 보고 있을 뿐, 대화 맥락도 진행 상태도 공유하지 않는다.</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">agents/writer.md에 정의된 writer 역할로 topic-b.txt에 '4일 근무제' 주제 초안을 써줘. 완료되면 agents/reviewer.md의 reviewer 역할로 전환해서 검토도 해줘.</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div class="flow-box">
-          두 세션은 서로 다른 프로세스로 실행되기 때문에 실제로 동시에 진행된다 — 다만 이것은 "하나의 오케스트레이터가 두 팀메이트를 공유 작업 목록으로 조율하는" Claude Agent Teams의 병렬과는 성격이 다르다. Codex의 두 세션은 서로의 존재를 모르고, 공유 작업 목록도 없고, <code>SendMessage</code> 같은 세션 간 직접 통신 수단도 없다. 두 세션이 같은 파일(예: 둘 다 <code>AGENTS.md</code>를 수정하려 한다)을 동시에 건드리면 파일 시스템 수준의 충돌이 그대로 발생할 수 있으므로, <strong>완전히 분리된 대상 파일</strong>을 배정하는 것이 안전하다는 점은 Claude/Antigravity와 동일하다.
-        </div>
-        <div class="tip-box">
-          두 세션의 진행 상황을 한눈에 보고 싶다면 WezTerm이나 tmux 같은 터미널 멀티플렉서로 창을 나란히 분할해두면 편하다 — 이는 Codex 자체 기능이 아니라 터미널 환경 설정의 영역이다.
-        </div>
-        <div class="warning-box">
-          <strong>흔한 실패</strong> — 두 세션이 <code>agents/writer.md</code> 자체를 수정하려 시도하면(예: "티어를 바꿔줘" 같은 요청을 양쪽에서 동시에 보내면) 파일 쓰기 경쟁이 발생해 한쪽 변경이 덮어써질 수 있다. 병렬로 돌릴 때는 "대상 파일(topic-a.txt/topic-b.txt)"만 각자 건드리게 하고, 역할 정의 파일 자체를 변경하는 요청은 병렬 세션에서 피한다.
-        </div>
+        <p>별도의 실습 전용 Git 저장소의 루트에서 시작하세요. 저장소에 커밋된 HEAD가 없거나 실습에 필요한 파일이 HEAD에 포함되지 않았다면 중단하고 Git worktree 공식 문서를 참고하세요. 기존 사용자 파일을 임의로 커밋하지 마세요. <a href="https://git-scm.com/docs/git-worktree">git worktree</a></p>
+        <p>먼저 아래 명령의 결과가 성공하고 작업 트리가 깨끗한지 확인합니다. 미커밋 파일은 새 worktree에 자동으로 복사되지 않습니다.</p>
+        <div style="position:relative"><pre class="code-block">git rev-parse --show-toplevel
+git rev-parse --verify HEAD
+git status --short
+git branch --list practice-a practice-b
+git worktree list</pre><button class="copy-btn">복사</button></div>
+        <p>두 경로와 브랜치 이름이 이미 존재하면 중단하고 다른 이름을 선택하세요. 먼저 첫 명령의 성공을 확인한 뒤 두 번째를 실행합니다.</p>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-a ../harness-lab-a HEAD</pre><button class="copy-btn">복사</button></div>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-b ../harness-lab-b HEAD</pre><button class="copy-btn">복사</button></div>
+        <p>각 터미널에서 해당 worktree로 이동해 Codex를 실행합니다. 첫 세션은 원격 근무의 topic-a.txt, 둘째는 주 4일 근무제의 topic-b.txt를 작성하고 각각 검토합니다. 필요한 역할 파일은 기준 커밋에 포함되어 있는지 먼저 확인합니다. branch·index·생성물 공유로 다른 파일도 충돌할 수 있습니다.</p>
       </div>
 
       <div class="related-cmds">
@@ -693,119 +692,20 @@ codex</pre>
     </div>
     <div class="card-body">
 
-      <div class="situation">
-        10장에서 상세히 다루는 모델 티어(high/medium/low)가 Codex에서 실제로 어떤 체감 차이를 만드는지, 숫자로 설명 듣기 전에 직접 겪어보는 시나리오다. 같은 reviewer 역할을 모델만 바꿔가며 세 번 참조하고, 응답 속도와 결과 품질을 눈으로 비교한다. Codex의 모델 티어 이름은 Claude 계열(haiku/sonnet/opus)과 다르다는 점에 유의한다. <strong>업데이트(2026-11):</strong> 이 실습의 예시 ID는 현재 레지스트리를 따른다 — codex 열이 GPT-6.x 세대로 리베이스되었다(<code>gpt-5.6-sol/terra/luna</code>가 <code>gpt-6.1-sol</code>/<code>gpt-6.1-terra</code>/<code>gpt-6-luna</code>로; Low는 6.1이 아니라 <code>gpt-6-luna</code>에 자리잡는 점 유의).
-      </div>
-
-      <div class="cmd-list">
-        <div class="cmd-list-title">사용 요소</div>
-        <div class="cmd-chips">
-          <a class="cmd-chip" href="../intro/05_Intro_Chapter.html#s3">모델 티어 (7장)</a>
-        </div>
-      </div>
-
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
-        <div >Codex 모델 티어 비교 차트</div>
-        <svg role="img" aria-label="Practice example C result diagram" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
-          <rect x="0" y="0" width="520" height="30" rx="6" fill="var(--bg3)"/>
-          <text x="72" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">모델</text>
-          <text x="198" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">속도</text>
-          <text x="338" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">비용</text>
-          <text x="465" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">품질</text>
-
-          <!-- Row 1: gpt-6-luna (low) -->
-          <rect x="0" y="34" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="63" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent)">gpt-6-luna</text>
-          <rect x="110" y="46" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="178" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">빠름</text>
-          <rect x="270" y="46" width="68" height="16" rx="4" fill="var(--accent-green)" opacity="0.6"/>
-          <text x="304" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">낮음</text>
-          <rect x="400" y="46" width="65" height="16" rx="4" fill="var(--accent-amber)" opacity="0.6"/>
-          <text x="433" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">기본</text>
-          <text x="490" y="53" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">정형 작업</text>
-          <text x="490" y="65" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">오탈자 검토</text>
-
-          <!-- Row 2: gpt-6.1-terra (medium) -->
-          <rect x="0" y="88" width="520" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="117" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-purple)">gpt-6.1-terra</text>
-          <rect x="110" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="155" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">중간</text>
-          <rect x="270" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="315" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">중간</text>
-          <rect x="400" y="100" width="100" height="16" rx="4" fill="var(--accent-purple)" opacity="0.6"/>
-          <text x="450" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">양호</text>
-          <text x="490" y="107" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">일반 검토</text>
-          <text x="490" y="119" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">코드 리뷰</text>
-
-          <!-- Row 3: gpt-6.1-sol (high) -->
-          <rect x="0" y="142" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="171" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-red)">gpt-6.1-sol</text>
-          <rect x="110" y="154" width="45" height="16" rx="4" fill="var(--accent-red)" opacity="0.7"/>
-          <text x="133" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">느림</text>
-          <rect x="270" y="154" width="135" height="16" rx="4" fill="var(--accent-red)" opacity="0.6"/>
-          <text x="338" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">높음</text>
-          <rect x="400" y="154" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="468" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">우수</text>
-          <text x="490" y="161" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">복잡 논리</text>
-          <text x="490" y="173" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">아키텍처</text>
-
-          <text x="260" y="212" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ 가벼운 역할=낮은 티어, 무거운 판단=높은 티어 — 적재적소에 배정</text>
-        </svg>
-      </div>
-
+      <div class="situation"><strong>모델 비교는 설정에서 선택</strong><p>같은 argument.txt를 두세 모델로 검토하고 결과와 소요 시간을 기록합니다. 모델의 사용 가능 여부와 비용은 계정·환경에 따라 다릅니다.</p></div>
       <div class="platform-block codexapp">
-        <div class="platform-block-title"><span class="badge">Codex Desktop App</span> — 같은 파일, 세 가지 모델 티어로 검토 요청</div>
-        <p class="text-dim" style="margin-bottom:10px;">G-1의 <code>notes.txt</code>보다 조금 더 복잡한, 논리적 허점이 있는 글을 준비한다. 채팅창에 아래 문장을 그대로 붙여넣는다.</p>
         <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① 검토 대상 파일 준비</strong>
-              <div style="position:relative">
-                <pre class="code-block">argument.txt 파일을 만들고 다음 내용을 써줘: "재택근무는 항상 사무실 근무보다 생산적이다. 왜냐하면 재택근무를 하는 사람들이 재택근무가 좋다고 말하기 때문이다. 따라서 모든 회사는 재택근무만 해야 한다."</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② low 티어(gpt-6-luna)로 검토</strong>
-              <p>채팅창에 아래 문장을 그대로 붙여넣는다. PM이 <code>agents/reviewer.md</code>의 <code>tier.codex</code> 필드를 <code>low</code>로 바꾼 뒤 그 역할로 검토를 수행한다.</p>
-              <div style="position:relative">
-                <pre class="code-block">agents/reviewer.md의 tier.codex 필드를 low로 바꿔줘. 그리고 그 reviewer 역할로 argument.txt를 검토해줘.</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>③ medium 티어(gpt-6.1-terra)로 같은 요청 반복</strong>
-              <p>같은 방식으로 <code>tier.codex</code>를 <code>medium</code>으로 바꾼 뒤 검토한다. 순환 논증(circular reasoning) 같은 논리적 허점을 정확히 짚어내는지 low 결과와 비교한다.</p>
-              <div style="position:relative">
-                <pre class="code-block">agents/reviewer.md의 tier.codex 필드를 medium으로 바꿔줘. 그리고 그 reviewer 역할로 argument.txt를 검토해줘.</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>④ high 티어(gpt-6.1-sol)로 같은 요청 반복</strong>
-              <p>같은 방식으로 <code>tier.codex</code>를 <code>high</code>로 바꾼 뒤 검토한다. 응답 시간과 지적의 깊이가 ②③과 어떻게 다른지 기록한다.</p>
-              <div style="position:relative">
-                <pre class="code-block">agents/reviewer.md의 tier.codex 필드를 high로 바꿔줘. 그리고 그 reviewer 역할로 argument.txt를 검토해줘.</pre>
-                <button class="copy-btn">복사</button>
-              </div>
-            </div>
-          </li>
+          <li>1. 논리적 허점이 있는 argument.txt를 준비합니다.</li>
+          <li>논리적 허점 예시: 원격 근무자가 좋다고 말하므로 원격 근무가 항상 더 생산적이라고 주장합니다.</li>
+          <li>2. Codex의 모델 선택 UI 또는 해당 환경의 명시적 dispatch를 통해 사용 가능한 모델을 선택하고 실제 적용 모델을 확인합니다.</li>
+          <li>3. 같은 검토 요청을 반복하고, 선택한 모델·시점·결과를 기록합니다. 비교는 예시이며 속도·품질·비용을 보장하지 않습니다.</li>
         </ol>
-        <div class="flow-box">
-          간단한 오탈자 검토라면 세 티어의 결과 차이가 거의 없지만, 이번처럼 "논증 구조의 허점을 짚어야 하는" 작업에서는 티어가 낮을수록 순환 논증을 순환 논증이라고 정확히 짚지 못하고 표면적인 문장만 지적하는 경향이 뚜렷해진다. 반대로 <code>gpt-6-luna</code>는 셋 중 가장 빠르게 응답한다 — 7장에서 설명하는 "판단이 무거운 역할일수록 높은 티어, 정형화된 작업일수록 낮은 티어"라는 원칙이 왜 존재하는지, 속도와 깊이의 트레이드오프를 직접 겪어보면 훨씬 분명해진다.
-        </div>
-        <div class="tip-box">
-          매번 Codex Desktop App에 "tier.codex 필드를 바꿔줘"라고 요청하면 된다 — 정의 파일을 직접 열 필요 없고, PM이 알아서 <code>agents/reviewer.md</code>를 수정한 뒤 그 역할로 검토를 수행한다.
-        </div>
-        <div class="warning-box">
-          <strong>흔한 실패</strong> — <code>tier.codex</code> 필드에 존재하지 않는 값(<code>haiku</code>/<code>sonnet</code>/<code>opus</code> 같은 Claude 계열 이름을 그대로 쓰는 실수 등)이 들어가면 PM이 값을 무시하고 기본 티어로 조용히 대체할 수 있다. ②③④를 마친 뒤에는 <code>agents/reviewer.md</code>를 직접 열어 <code>tier.codex</code> 값이 <code>low</code>/<code>medium</code>/<code>high</code> 중 의도한 값과 정확히 일치하는지 확인한다.
-        </div>
+        <div style="position:relative"><pre class="code-block">argument.txt에 “원격 근무자가 좋아하므로 원격 근무는 항상 더 생산적이다”를 작성해 주세요.</pre><button class="copy-btn">복사</button></div>
+        <div style="position:relative"><pre class="code-block">argument.txt의 논리적 허점을 검토해 주세요.</pre><button class="copy-btn">복사</button></div>
+        <p>사용 가능한 모델이 하나뿐이면 같은 모델에서 요청을 반복하고 모델 간 비교는 생략하세요. 모델을 임의로 가정하지 마세요.</p>
+
+        <p>각 결과가 성급한 일반화, 선호도와 생산성 근거의 관련성, 다른 가능한 설명을 검토하는지 확인하고 사용 모델과 시작·완료 시각, 답변을 기록해 비교합니다.</p>
+        <div class="warning-box">tier는 디스패치에 사용되는 메타데이터입니다. 정의 파일을 바꿔도 현재 PM 세션의 모델은 바뀌지 않습니다. 세션 모델은 사용자가 선택하며, 사용 가능한 모델과 저장소 정책을 확인하세요.</div>
       </div>
 
       <div class="related-cmds">

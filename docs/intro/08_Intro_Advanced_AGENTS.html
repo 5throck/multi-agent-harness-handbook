@@ -241,7 +241,7 @@ handoff_to: editor (검토 완료 후 최종 편집으로 이어짐)
   <div class="note">handoff_to가 선언되지 않은 에이전트(위 예시의 <code>editor</code>)는 파이프라인의 종점이다. 오케스트레이터는 에이전트의 결과를 최종 사용자에게 반환한다.</div>
 
   <h3>5. 검증</h3>
-  <p>작성이 완료되면 <code>bun run agent:verify</code>로 구조를 검증한다. 이 스크립트는 에이전트 frontmatter의 완결성, 필수 섹션 존재, <code>AGENTS.md</code> 로스터와의 정합성을 확인한다.</p>
+  <p>이 workspace의 <code>agent:verify</code>는 <code>agents/*.md</code> 파일명과 AGENTS.md·CONSTITUTION.md 참조, PM 공유 블록을 비교한다. frontmatter나 handoff는 별도의 lifecycle 검증으로 확인한다.</p>
 
   <!-- ═══════════════════════════════════════════════════════
        4. 검증과 생애주기
@@ -257,7 +257,7 @@ handoff_to: editor (검토 완료 후 최종 편집으로 이어짐)
       <tr>
         <td><strong>Create</strong></td>
         <td>프로젝트 정책에 따라 AGENTS.md 로스터와 agents/*.md 역할 정의를 갱신한다</td>
-        <td><code>bun run agent:verify</code> — 구조 완결성</td>
+        <td><code>bun run agent:verify</code> — 파일·로스터 참조 검사</td>
       </tr>
       <tr>
         <td><strong>Verify</strong></td>
@@ -277,17 +277,17 @@ handoff_to: editor (검토 완료 후 최종 편집으로 이어짐)
       <tr>
         <td><strong>Deprecate</strong></td>
         <td>AGENTS.md에서 해당 에이전트 항목을 제거하거나 주석 처리</td>
-        <td><code>agent:verify</code> — 참조 무결성 (다른 에이전트의 handoff_to가 deprecated를 가리키지 않는지)</td>
+        <td>handoff는 별도 lifecycle 검증으로 확인</td>
       </tr>
     </tbody>
   </table>
   </div>
 
-  <p>에이전트를 새로 만들거나 변경할 때마다 <code>agent:verify</code>를 실행하는 것을 습관화하면, "로스터에는 있는데 실제 정의 파일이 없는" 또는 "handoff_to가 가리키는 에이전트가 삭제된" 같은 불일치를 조기에 발견할 수 있다.</p>
+  <p>이 workspace의 <code>agent:verify</code>는 <code>agents/*.md</code> 파일명과 AGENTS.md·CONSTITUTION.md 참조, PM 공유 블록을 비교한다. frontmatter나 handoff는 별도의 lifecycle 검증으로 확인한다.</p>
 
   <p>이 검증 흐름의 자동화는 10장 §1(배포와 SSOT)에서 다루는 CI/CD 파이프라인에 <code>validate-templates.ts</code> 단계로 통합할 수 있다.</p>
 
-  <div class="note"><strong>FAQ:</strong> <code>bun run agent:verify</code> 실행 시 "AGENTS.md 표와 실제 <code>agents/*.md</code> 파일 목록이 어긋난다"는 오류가 나면, AGENTS.md의 에이전트 이름과 <code>.claude/agents/</code> 폴더의 파일명을 대조하고 누락된 항목을 추가하거나 불필요한 파일을 제거한다. → <a href="../faq/00_FAQ.html">FAQ</a></div>
+  <div class="note"><strong>FAQ:</strong> 오류가 나면 <code>agents/</code>와 로스터 참조를 비교하고 원인을 확인한다. 기본 조치는 deprecated이며 영구 삭제는 사용자의 명시적 요청이 있을 때만 한다. → <a href="../faq/00_FAQ.html">FAQ</a></div>
 
   <div class="chapter-nav">
     <a href="08_Intro_Advanced_Chapter.html" class="prev"><div class="dir">← 이전</div><div class="ttl">10장 §2 · 생애주기 관리</div></a>

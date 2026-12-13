@@ -116,7 +116,7 @@
         <!-- Graph (center hub) -->
         <rect x="255" y="80" width="150" height="60" rx="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
         <text x="330" y="106" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="700">Graph</text>
-        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v1)</text>
+        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v2)</text>
 
         <!-- arrows into graph -->
         <line x1="200" y1="63" x2="262" y2="92" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
@@ -137,17 +137,17 @@ schema_version: '1.0'
 variant: co-deck
 stages:
   - id: S1
-    title: Deck Source Research
+    title: Research
     order: 1
-    owner_agent: version
+    owner_agent: research
   - id: S2
-    title: Version Export Control
+    title: Storyline
     order: 2
-    owner_agent: version
+    owner_agent: storyline
   - id: S3
-    title: Deck Publish and Versioning
+    title: Slide Deck
     order: 3
-    owner_agent: pdf-export</code></pre>
+    owner_agent: storyline</code></pre>
 <button type="button" class="copy-btn">Copy</button>
 </div>
 
@@ -174,11 +174,11 @@ stages:
 
         <text x="20" y="150" font-size="11" fill="var(--accent)" font-weight="700">Domain stage axis — differs per variant, workflow</text>
         <rect x="20" y="160" width="170" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Deck Source Research</text>
+        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Research</text>
         <rect x="200" y="160" width="200" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Version Export Control</text>
+        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Storyline</text>
         <rect x="410" y="160" width="190" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Publish and Versioning</text>
+        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Slide Deck</text>
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">co-deck example — boundaries do not line up neatly with phase</text>
       </g>
     </svg>
@@ -197,9 +197,9 @@ schema_version: '1.0'
 variant: co-deck
 generated_from: procedures/
 rows:
-  - stage: S2
+  - stage: S5
     activity: procedure.co-deck.deck-build-and-export
-    accountable: version
+    accountable: html-build
     responsible:
       - html-build
       - measure
@@ -218,8 +218,8 @@ variant: co-deck
 gates:
   - id: DG-DECK-01
     title: "Layout gate passes with zero violations before export."
-    stage: S2
-    decider_agent: version
+    stage: S8
+    decider_agent: html-build
     inputs:
       - pdf_deck
     outcomes:
@@ -260,14 +260,14 @@ gates:
   <p>With this migration, the prose <code>quality_gates</code> field was removed entirely from the procedures of the nine governed templates: quality criteria stopped being scattered sentences and became data with a name, a decider, inputs, and outcomes.</p>
 
   <h2 id="s5">Graph — the Domain Execution Graph</h2>
-  <p>The fourth group is the relationship layer. The skill relationship graph (<code>docs/skill-graph.json</code>) you met in Reference C is a projection regenerated from source files at every <code>/sync</code> — never a primary store. The Domain Execution Graph is a <strong>vocabulary profile</strong> layered on top of it: the graph gains a <code>graph_profile: "deg/v1"</code> marker plus new node and edge types.</p>
+  <p>The fourth group is the relationship layer. The skill relationship graph (<code>docs/skill-graph.json</code>) you met in Reference C is a projection regenerated from source files at every <code>/sync</code> — never a primary store. The Domain Execution Graph is a <strong>vocabulary profile</strong> layered on top of it: the graph gains a <code>graph_profile: "deg/v2"</code> marker plus new node and edge types.</p>
   <ul>
     <li><code>stage</code> nodes with <code>in_stage</code>·<code>stage_follows</code> edges — which activity belongs to which stage, and the order of stages</li>
     <li><code>step_uses_skill</code>·<code>step_by_agent</code>·<code>produces</code> — which skill a procedure step uses, who performs it, what it produces (already present since ADR-0060 Amendment 5)</li>
     <li><code>accountable_for</code>·<code>consulted_on</code>·<code>informed_of</code> — accountability edges derived from RACI</li>
     <li><code>decision_gate</code> nodes with <code>gated_by</code>·<code>decides_on</code> — which activity waits on which gate's verdict</li>
   </ul>
-  <p>The point: data that used to live in four separate groups becomes <strong>connected executable knowledge</strong> in one graph. "This activity is in S2, performed by html-build, uses skill X, produces pdf_deck, and must pass gate DG-DECK-01" becomes answerable with a single graph query. Reference C's principles — regenerated from source, advisory — carry over unchanged. ADR-0084 adds a <strong>graph delta log</strong> on top: recording the structural diff of the graph at every /sync yields a chronological trace of how the operating model itself evolved.</p>
+  <p>The graph connects stages, activities, responsible actors, artifacts, and decision gates. For example, co-deck’s deck-build-and-export activity is in S5 and accountable to html-build. Check the generated graph and source YAML for actual links and gate scope. Source files remain authoritative; the graph is a regenerated advisory projection.</p>
 
   <h2 id="s6">Extensions — actor model · evidence backporting · delta log</h2>
   <p>ADR-0083 left extension candidates such as the actor model, a richer evidence model, and the SkillHone evolution loop as "named, not designed". The follow-up ADR-0084 implemented the actor model and added two more routes: evidence backporting and the graph delta log.</p>

@@ -133,13 +133,7 @@
   <p>Set the initial <code>status</code> field to <code>draft</code>. In this state, the agent is not automatically selected in production sessions.</p>
 
   <h3 id="s2-agent-verify">Verify — Verifying an Agent</h3>
-  <p>Verify that the created agent file conforms to the workspace specification by running <code>bun run agent:verify</code>. This command checks the following.</p>
-  <ul>
-    <li>Whether any frontmatter fields are missing or mistyped</li>
-    <li>Whether the agent is correctly registered in <code>AGENTS.md</code></li>
-    <li>Whether the skills and scripts it references actually exist</li>
-    <li>Whether its role overlaps with another agent's</li>
-  </ul>
+  <p>In this workspace, <code>bun run agent:verify</code> checks <code>agents/*.md</code> filenames against AGENTS.md and CONSTITUTION.md references and checks the PM shared block. Validate frontmatter, handoffs, and role suitability separately through lifecycle checks and review.</p>
   <p>Once verification passes, change <code>status</code> to <code>active</code>. If it fails, the agent remains in <code>draft</code>; fix the issues based on the error messages and re-verify.</p>
 
   <h3 id="s2-agent-operate">Operate — Operating an Agent</h3>

@@ -143,32 +143,63 @@
     ④ 사용자 계정 컨트롤(UAC) 창이 뜨면 <strong>"예"</strong>를 눌러 승인한다.<br>
     창 제목 표시줄에 <code>관리자: Windows PowerShell</code>처럼 "관리자"가 붙어 있으면 제대로 연 것이다. winget 설치 등 일부 단계는 관리자 권한 없이 실행하면 오류가 나거나 조용히 건너뛰어질 수 있다.
   </div>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-cd ./setup
-powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
-# 선택 옵션: -WSL2, -WezTerm, -Docker, -Force (이미 설치된 도구도 재설치)</pre>
+  <p>먼저 상위 작업 디렉터리에서 복제한다. <code>setup</code>이 이미 있거나 복제가 실패하면 중단하고 경로와 기존 파일을 확인한다. 덮어쓰거나 기존 스크립트를 실행하지 않는다.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>다음 명령으로 원격 주소와 상태를 확인한다. 신뢰한 5throck/setup 저장소가 맞고 예상치 못한 변경이 없음을 직접 확인한 뒤에만 설치를 계속한다.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>확인한 저장소에 들어간다.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>설치 명령을 실행한다.</p>
+<div style="position:relative">
+  <pre class="code-block">powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</pre>
   <button class="copy-btn">복사</button>
 </div>
   <p>스크립트가 끝나면 터미널을 완전히 닫았다가 다시 열어야 PATH 변경 사항이 적용된다.</p>
 
   <h3>macOS / Linux에서 설치하기</h3>
   <p>아래 명령으로 <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> 저장소를 클론해서 사용한다. macOS는 setup-mac.sh, Linux는 setup-linux.sh를 실행하며, 둘 다 <code>--wezterm</code>, <code>--docker</code> 선택 플래그를 지원한다.</p>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-
-# macOS
-cd ./setup && bash setup-mac.sh
-
-# Linux
-cd ./setup && bash setup-linux.sh</pre>
+  <p>먼저 상위 작업 디렉터리에서 복제한다. <code>setup</code>이 이미 있거나 복제가 실패하면 중단하고 경로와 기존 파일을 확인한다. 덮어쓰거나 기존 스크립트를 실행하지 않는다.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>다음 명령으로 원격 주소와 상태를 확인한다. 신뢰한 5throck/setup 저장소가 맞고 예상치 못한 변경이 없음을 직접 확인한 뒤에만 설치를 계속한다.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>확인한 저장소에 들어간다.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>설치 명령을 실행한다. macOS:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-mac.sh</pre>
+  <button class="copy-btn">복사</button>
+</div>
+<p>설치 명령을 실행한다. Linux:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-linux.sh</pre>
   <button class="copy-btn">복사</button>
 </div>
 
   <h3>설치 검증하기</h3>
   <p>운영체제와 무관하게 setup-common.ts를 <code>bun</code>으로 실행하면 설치 상태를 점검하는 체크리스트 표가 출력된다. 모든 항목이 ✅로 표시되면 아래 실습을 진행할 준비가 된 것이다.</p>
   <div style="position:relative">
-  <pre class="code-block">cd ./setup && bun setup-common.ts</pre>
+  <p>터미널을 다시 열었다면 저장소를 복제한 위치의 <code>setup</code> 디렉터리로 먼저 이동한다.</p>
+  <pre class="code-block">bun setup-common.ts</pre>
   <button class="copy-btn">복사</button>
 </div>
 

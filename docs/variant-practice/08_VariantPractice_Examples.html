@@ -166,7 +166,7 @@ bun scripts/list-template-versions.ts</pre>
             <strong>스캐폴딩된 프로젝트 구조 살펴보기</strong>
             <p>생성된 프로젝트 디렉토리의 전체 구조를 확인한다. 에이전트 정의 파일, <code>docs/context.md</code>의 Phase 구성, <code>AGENTS.md</code>의 로스터를 중심으로 co-consult가 어떻게 Phase 0~6 컨설팅 워크플로우를 구성하는지 파악한다.</p>
             <div style="position:relative">
-              <pre class="code-block">cd physical-ai-market-research
+              <pre class="code-block">cd Projects/physical-ai-market-research
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">복사</button>
             </div>
@@ -190,80 +190,24 @@ Step 4 — 검증 기준: 각 항목에 출처 URL 포함, 시사점 5개 이상
             <strong>Physical AI 시장조사 주제로 에이전트팀 가동</strong>
             <p>프로젝트 내에서 PM 세션을 시작하고, 정의한 컨설팅 과제를 PM에게 전달하여 에이전트팀을 가동한다. 각 Phase에서 어떤 에이전트가 활동하는지, 어떤 결과물이 산출되는지 관찰하면서 진행한다.</p>
             <div class="flow-box">
-              co-consult의 Phase 0~6 워크플로우가 실제 컨설팅 프로젝트처럼 가동된다.<br><br>
-              <strong>Phase 0 (킥오프):</strong> PM이 과제를 받아 프로젝트 범위와 일정을 정의<br>
-              <strong>Phase 1 (시장 분석·조직 진단):</strong> Strategy Analyst가 Physical AI 시장 규모 추정·경쟁사 매핑, Industry Expert가 로봇/자율주행 도메인 기술 트렌드 제공, SME가 스마트 팩토리 구축 사례 기반 실무 관점 보강<br>
-              <strong>Phase 1.5 (교차 검증):</strong> 복수 에이전트가 서로 산출물을 교차 검토하여 정보의 신뢰성 확보<br>
-              <strong>Phase 2 (제안 승인 게이트):</strong> PM이 Phase 1 결과를 검토, 클라이언트 제출 수준인지 승인 판단<br>
-              <strong>Phase 3 (콘텐츠 제작):</strong> Communications Lead가 고객 전달용 최종 보고서(마크다운) 초안을 작성하고, Solutions Architect가 기술 솔루션 설계를 병행한다. 실습에서는 핵심 요약/현황 분석/기회와 위협/전략적 제언/참고 자료 5개 섹션 구조의 보고서가 이 단계에서 완성된다<br>
-              <strong>Phase 4 (플랫폼 납품):</strong> Delivery Manager가 이해관계자 검토를 조율하고, Technology Specialist가 협업 플랫폼 워크플로우 구현을 담당한다<br>
-              <strong>Phase 5 (QA·최종 점검):</strong> PM(Engagement Leader)이 audit 스크립트로 모든 산출물의 품질 기준 충족 여부를 검증한다<br>
-              <strong>Phase 6 (PR·인도):</strong> PM이 작업을 조율하고 automation-engineer가 <code>/sync</code>를 실행해 PR을 만든 뒤 최종 결과물을 고객에게 인도한다
+              <strong>Phase 0:</strong> 착수<br>
+              <strong>Phase 1:</strong> 조사<br>
+              <strong>Phase 2:</strong> 분석<br>
+              <strong>Phase 3:</strong> 설계·승인<br>
+              <strong>Phase 4:</strong> 산출물<br>
+              <strong>Phase 5:</strong> 검토<br>
+              <strong>Phase 6:</strong> 인도
             </div>
 
             <div class="note">
-              <svg role="img" aria-label="Variant practice example 1 workflow indicator" viewBox="0 0 780 140" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;display:block;margin:0 auto;">
-                <defs>
-                  <marker id="arrowC" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--text-dim)"/></marker>
-                  <marker id="arrowO" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="var(--accent-amber)"/></marker>
-                </defs>
-                <!-- Phase 0 기획 -->
-                <rect x="2" y="32" width="72" height="52" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1.5"/>
-                <text x="38" y="54" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 0</text>
-                <text x="38" y="72" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent)">기획</text>
-                <line x1="74" y1="58" x2="86" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 1 병렬 3 agents -->
-                <rect x="88" y="6" width="68" height="40" rx="8" fill="var(--accent-purple)" opacity="0.12" stroke="var(--accent-purple)" stroke-width="1.5"/>
-                <text x="122" y="24" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="var(--text)" font-weight="700">Analyst</text>
-                <text x="122" y="37" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--accent-purple)">시장 분석</text>
-                <rect x="88" y="38" width="68" height="40" rx="8" fill="var(--accent-purple)" opacity="0.12" stroke="var(--accent-purple)" stroke-width="1.5"/>
-                <text x="122" y="56" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="var(--text)" font-weight="700">Expert</text>
-                <text x="122" y="69" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--accent-purple)">도메인 관점</text>
-                <rect x="88" y="70" width="68" height="40" rx="8" fill="var(--accent-purple)" opacity="0.12" stroke="var(--accent-purple)" stroke-width="1.5"/>
-                <text x="122" y="88" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8.5" fill="var(--text)" font-weight="700">SME</text>
-                <text x="122" y="101" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--accent-purple)">실무 사례</text>
-                <line x1="156" y1="58" x2="168" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 1.5 교차 검증 -->
-                <rect x="170" y="38" width="78" height="40" rx="8" fill="var(--accent-green)" opacity="0.15" stroke="var(--accent-green)" stroke-width="1.5"/>
-                <text x="209" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 1.5</text>
-                <text x="209" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent-green)">교차 검증</text>
-                <line x1="248" y1="58" x2="260" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 2 승인 게이트 (orange highlighted) -->
-                <rect x="262" y="32" width="82" height="52" rx="8" fill="var(--accent-amber)" opacity="0.12" stroke="var(--accent-amber)" stroke-width="2.5"/>
-                <text x="303" y="50" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 2</text>
-                <text x="303" y="65" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="8" fill="var(--accent-amber)" font-weight="600">승인 게이트</text>
-                <text x="303" y="78" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7" fill="var(--accent-amber)">사람 승인</text>
-                <line x1="344" y1="58" x2="356" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 3 종합 보고서 -->
-                <rect x="358" y="38" width="82" height="40" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1.5"/>
-                <text x="399" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 3</text>
-                <text x="399" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent)">콘텐츠 제작</text>
-                <line x1="440" y1="58" x2="452" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 4 요약/발표 -->
-                <rect x="454" y="38" width="82" height="40" rx="8" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1.5"/>
-                <text x="495" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 4</text>
-                <text x="495" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent)">플랫폼 납품</text>
-                <line x1="536" y1="58" x2="548" y2="58" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#arrowC)"/>
-                <!-- Phase 5 핸드오프 -->
-                <rect x="550" y="38" width="82" height="40" rx="8" fill="var(--accent-green)" opacity="0.15" stroke="var(--accent-green)" stroke-width="1.5"/>
-                <text x="591" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--text)" font-weight="700">Phase 5-6</text>
-                <text x="591" y="70" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="9" fill="var(--accent-green)">QA·인도</text>
-                <!-- Phase labels top row -->
-                <text x="38" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">킥오프</text>
-                <text x="122" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">병렬 조사</text>
-                <text x="209" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">신뢰 확보</text>
-                <text x="303" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">품질 관문</text>
-                <text x="399" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">솔루션 설계</text>
-                <text x="495" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">납품</text>
-                <text x="591" y="128" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="7.5" fill="var(--text-dim)">고객 인도</text>
-              </svg>
+              <svg role="img" aria-label="co-consult Phase 0부터 6까지의 순서" viewBox="0 0 770 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:740px;display:block;margin:0 auto;"><g font-family="system-ui,sans-serif"><rect x="8" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="58" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 0</text><text x="58" y="57" text-anchor="middle" font-size="9" fill="var(--text)">착수</text><rect x="116" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="166" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 1</text><text x="166" y="57" text-anchor="middle" font-size="9" fill="var(--text)">조사</text><rect x="224" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="274" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 2</text><text x="274" y="57" text-anchor="middle" font-size="9" fill="var(--text)">분석</text><rect x="332" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="382" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 3</text><text x="382" y="57" text-anchor="middle" font-size="9" fill="var(--text)">설계·승인</text><rect x="440" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="490" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 4</text><text x="490" y="57" text-anchor="middle" font-size="9" fill="var(--text)">산출물</text><rect x="548" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="598" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 5</text><text x="598" y="57" text-anchor="middle" font-size="9" fill="var(--text)">검토</text><rect x="656" y="20" width="100" height="48" rx="8" fill="var(--bg2)" stroke="var(--border)"/><text x="706" y="40" text-anchor="middle" font-size="10" fill="var(--text)">Phase 6</text><text x="706" y="57" text-anchor="middle" font-size="9" fill="var(--text)">인도</text></g></svg>
             </div>
           </div>
         </li>
         <li>
           <div class="step-content">
             <strong>결과물 검토 — 에이전트 핸드오프 추적</strong>
-            <p>가동이 완료되면 산출된 결과물을 확인한다. Phase 1에서 Strategy Analyst가 산출한 시장 분석 결과가 Phase 1.5에서 교차 검증을 거쳐 Phase 4의 최종 보고서로 어떻게 연결되었는지 추적해본다.</p>
+            <p>시장 조사와 분석이 Phase 3의 솔루션 설계 및 사용자 승인을 거쳐 Phase 4의 보고서 작성과 Phase 5 검토로 이어지는지 확인한다.</p>
             <div style="position:relative">
               <pre class="code-block">find . -name "*.md" -not -path "*/node_modules/*" | head -20
 cat docs/reports/*.md   # 산출된 보고서 확인</pre>
@@ -274,7 +218,7 @@ cat docs/reports/*.md   # 산출된 보고서 확인</pre>
       </ol>
 
       <div class="tip-box">
-        <code>physical-ai-market-research/agents/</code>를 열어 에이전트 정의 파일들을 살펴보면, 각 에이전트의 <code>phases</code>, <code>handoff_to</code>, <code>handoff_from</code> 필드가 어떻게 구성되어 있는지 확인할 수 있다. 이 실습에서는 네 가지 에이전트 유형 — <strong>리서치 에이전트</strong>(Strategy Analyst: 시장·경쟁사·규제 조사), <strong>분석 에이전트</strong>(Industry Expert: 패턴·인사이트 도출), <strong>작성 에이전트</strong>(PM: 보고서·제안서 초안 구조화), <strong>조율 에이전트</strong>(Change Management Partner: 전체 품질 검토·통합) — 이 실제 컨설팅 파이프라인에서 어떻게 협력하는지를 경험할 수 있다.
+        <code>Projects/physical-ai-market-research/agents/</code>의 정의 파일에서 각 에이전트의 <code>phases</code>, <code>handoff_to</code>, <code>handoff_from</code>을 확인한다. Industry Expert는 조사, Strategy Analyst는 분석을 맡는다. Phase 3 사용자 승인 후 Communications Lead와 Technical Writer가 산출물을 작성하고 Engagement Leader가 Phase 5 검토를 이끈다.
       </div>
 
     </div>
@@ -307,6 +251,11 @@ cat docs/reports/*.md   # 산출된 보고서 확인</pre>
             <strong>co-deck로 한식 세계화 발표자료 프로젝트 스캐폴딩</strong>
             <p>G-1에서 사용한 것과 동일한 워크스페이스에서, 이번에는 <code>co-deck</code> 베리언트(variant)로 발표자료 프로젝트를 생성한다.</p>
             <div style="position:relative">
+              <p>G-1 프로젝트 루트에 있다면 이 명령으로 workspace root로 돌아간다. 이미 workspace root에 있다면 이 명령을 건너뛴다.</p>
+              <pre class="code-block">cd ../..</pre>
+              <button class="copy-btn">복사</button>
+            </div>
+            <div style="position:relative">
               <pre class="code-block">bun scripts/new-project.ts "korean-cuisine-globalization" --variant co-deck</pre>
               <button class="copy-btn">복사</button>
             </div>
@@ -317,7 +266,7 @@ cat docs/reports/*.md   # 산출된 보고서 확인</pre>
             <strong>스캐폴딩된 프로젝트 구조 살펴보기</strong>
             <p>co-consult 프로젝트(<code>physical-ai-market-research/</code>)와 나란히 열어 구조를 비교한다. 에이전트 수, Phase(Stage) 구성, 전문 스킬 목록이 어떻게 다른지 확인한다.</p>
             <div style="position:relative">
-              <pre class="code-block">cd korean-cuisine-globalization
+              <pre class="code-block">cd Projects/korean-cuisine-globalization
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">복사</button>
             </div>

@@ -241,7 +241,7 @@ handoff_to: editor(レビュー完了後に最終編集へ引き継ぐ)
   <div class="note">handoff_toが宣言されていないエージェント(上記例の<code>editor</code>)は、パイプラインの終点である。オーケストレーターはそのエージェントの結果を最終ユーザーに返す。</div>
 
   <h3>5. 検証</h3>
-  <p>作成が完了したら、<code>bun run agent:verify</code>で構造を検証する。このスクリプトは、エージェントfrontmatterの完全性、必須セクションの存在、<code>AGENTS.md</code>ロスターとの整合性を確認する。</p>
+  <p>このworkspaceの<code>agent:verify</code>は<code>agents/*.md</code>のファイル名とAGENTS.md・CONSTITUTION.mdの参照、PM共有ブロックを比較する。frontmatterとhandoffは別のライフサイクル検証で確認する。</p>
 
   <!-- ═══════════════════════════════════════════════════════
        4. 検証とライフサイクル
@@ -257,7 +257,7 @@ handoff_to: editor(レビュー完了後に最終編集へ引き継ぐ)
       <tr>
         <td><strong>Create</strong></td>
         <td>プロジェクト方針に従って AGENTS.md ロスターと agents/*.md 役割定義を更新する</td>
-        <td><code>bun run agent:verify</code> — 構造の完全性</td>
+        <td><code>bun run agent:verify</code> — ファイルとロスター参照の検査</td>
       </tr>
       <tr>
         <td><strong>Verify</strong></td>
@@ -277,17 +277,17 @@ handoff_to: editor(レビュー完了後に最終編集へ引き継ぐ)
       <tr>
         <td><strong>Deprecate</strong></td>
         <td>AGENTS.mdから該当エージェント項目を削除、またはコメントアウト</td>
-        <td><code>agent:verify</code> — 参照整合性(他のエージェントのhandoff_toがdeprecatedを指していないか)</td>
+        <td>handoffは別のライフサイクル検証で確認</td>
       </tr>
     </tbody>
   </table>
   </div>
 
-  <p>エージェントを新規作成または変更するたびに<code>agent:verify</code>を実行することを習慣化すれば、「ロスターにはあるが実際の定義ファイルが存在しない」や「handoff_toが指すエージェントが削除されている」といった不整合を早期に発見できる。</p>
+  <p>このworkspaceの<code>agent:verify</code>は<code>agents/*.md</code>のファイル名とAGENTS.md・CONSTITUTION.mdの参照、PM共有ブロックを比較する。frontmatterとhandoffは別のライフサイクル検証で確認する。</p>
 
   <p>この検証フローの自動化は、第10章§1(デプロイとSSOT)で扱うCI/CDパイプラインに<code>validate-templates.ts</code>のステップとして統合できる。</p>
 
-  <div class="note"><strong>FAQ:</strong> <code>bun run agent:verify</code>実行時に「AGENTS.mdの表と実際の<code>agents/*.md</code>ファイル一覧が食い違っている」というエラーが出た場合、AGENTS.mdのエージェント名と<code>.claude/agents/</code>フォルダのファイル名を照合し、不足している項目を追加するか不要なファイルを削除する。→ <a href="../faq/00_FAQ_ja.html">FAQ</a></div>
+  <div class="note"><strong>FAQ:</strong> エラー時は<code>agents/</code>とロスター参照を比較し原因を調べる。原則はdeprecatedで、完全削除にはユーザーの明示的な依頼が必要。 → <a href="../faq/00_FAQ_ja.html">FAQ</a></div>
 
   <div class="chapter-nav">
     <a href="08_Intro_Advanced_Chapter_ja.html" class="prev"><div class="dir">← 前へ</div><div class="ttl">第10章 §2 · ライフサイクル管理</div></a>

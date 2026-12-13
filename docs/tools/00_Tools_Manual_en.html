@@ -76,8 +76,8 @@ OpenAI family
   <p>This handbook treats <strong>Claude Desktop App</strong> as its default hands-on tool. Because the flow of creating and invoking subagents through the GUI is the same, you can follow the content below just as easily using Claude Code (CLI). Both tools run on the same Claude engine, but since their execution environments differ, some of the mechanisms that make up a multi-agent harness only work in the CLI. The biggest differences are in <strong>automation hooks</strong> and <strong>Agent Teams execution modes</strong>.</p>
 
   <h3>Claude Desktop App (or Claude Code) — <code>.claude/agents/*.md</code> Subagents</h3>
-  <p>Claude Desktop App defines custom subagents via <code>.claude/agents/*.md</code> files and invokes them with the <code>Agent</code>/<code>Task</code> tool, exactly as Claude Code does. However, the <code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code> hooks defined in <code>.claude/settings.json</code> do not fire in Claude Desktop App. They only auto-fire on events like file saves or task completion within a CLI session. Teams using Claude Desktop App must manually run whatever the hook would have done (e.g., running an audit script) after the session ends.</p>
-  <p>Let's look at a concrete accident this difference can cause. Suppose a team has set up a <code>PostToolUse</code> hook in the CLI so that "every time a file is saved, <code>bun scripts/audit.ts</code> runs automatically to catch secret leaks or rule violations." When the same team member makes the identical edit in Claude Desktop App, the hook never fires at all — yet on screen it looks exactly like the CLI: "the file was saved," with no visible sign the hook didn't run. If that state carries through to a commit, an issue the hook was supposed to catch quietly slips through. The real danger isn't "we forgot to run the audit" — it's "we thought the audit ran, but it didn't."</p>
+  <p>Role definitions in <code>.claude/agents/*.md</code> and Agent/Task invocation may be available when supported by the environment, version, and configuration. Verify recognition and permissions.</p>
+  <p>Claude Desktop hooks have been observed to fire intermittently. Verify event support, configuration, execution logs, and validation results in your environment. CLI execution also depends on installation and event configuration.</p>
 
   <h3><code>teammateMode</code> — Claude Desktop App Supports Only <code>in-process</code>, Claude Code Also Supports <code>tmux</code></h3>
   <p>Agent Teams, an experimental feature, launches multiple Claude instances in parallel. Claude Desktop App can only use the <code>in-process</code> mode, which parallelizes within the same process, and some keyboard navigation (e.g., Shift+Down) is restricted. The <code>tmux</code> mode, which uses a terminal split-pane, is additionally supported only in Claude Code (CLI).</p>
@@ -98,7 +98,7 @@ OpenAI family
       </tr>
       <tr>
         <td>PostToolUse / TeammateIdle / TaskCompleted hooks</td>
-        <td>Unsupported (manual execution required)</td>
+        <td>Intermittent execution observed; check configuration and logs</td>
         <td>Supported (fires automatically)</td>
       </tr>
       <tr>
@@ -224,7 +224,7 @@ OpenAI family
       </tr>
       <tr>
         <td>Automation hooks</td>
-        <td>Unsupported</td>
+        <td>Intermittent execution observed; check configuration and logs</td>
         <td>(Not applicable)</td>
         <td>Supported</td>
         <td>(Instead of hooks, check per-subagent execution logs via <code>agy inspect</code>)</td>

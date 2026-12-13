@@ -133,13 +133,7 @@
   <p>初期の <code>status</code> フィールド値は <code>draft</code> に設定します。この状態では、エージェントは運用セッションで自動的に選択されません。</p>
 
   <h3 id="s2-agent-verify">Verify — エージェントの検証</h3>
-  <p>生成されたエージェントファイルがワークスペースの規格に適合しているかを <code>bun run agent:verify</code> で検証します。このコマンドは次の点を確認します。</p>
-  <ul>
-    <li>フロントマターフィールドの欠落や型の不一致がないか</li>
-    <li><code>AGENTS.md</code> に当該エージェントが正しく登録されているか</li>
-    <li>参照しているスキルやスクリプトが実際に存在するか</li>
-    <li>他のエージェントと役割が重複していないか</li>
-  </ul>
+  <p>この workspace の <code>bun run agent:verify</code> は <code>agents/*.md</code> のファイル名と AGENTS.md・CONSTITUTION.md の参照、PM 共有ブロックを確認します。frontmatter・handoff・役割の適切性は別の lifecycle 検査とレビューで確認してください。</p>
   <p>検証に合格すると、<code>status</code> を <code>active</code> に変更します。合格しない場合は <code>draft</code> の状態を維持し、エラーメッセージをもとに修正して再検証します。</p>
 
   <h3 id="s2-agent-operate">Operate — エージェントの運用</h3>

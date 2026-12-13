@@ -664,49 +664,17 @@ EOF</pre>
       </div>
 
       <div class="platform-block codexcli">
-        <div class="platform-block-title"><span class="badge">Codex CLI</span> — Two Terminals, Two Sessions</div>
-        <p class="text-dim" style="margin-bottom:10px;">Open two terminal windows targeting the same <code>harness-lab/</code> folder (or use a split window via tmux or similar — Codex CLI itself has no built-in support like Claude Code's <code>teammateMode: "tmux"</code>, so you set up the terminal multiplexer yourself).</p>
-        <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① First Terminal — Draft topic-a.txt as the writer Role</strong>
-              <p>In the first terminal, move into <code>harness-lab/</code>, run <code>codex</code>, and paste the sentence below.</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">As the writer role defined in agents/writer.md, write a draft on 'remote work' into topic-a.txt. Once done, switch to the reviewer role in agents/reviewer.md and review it too.</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② Second Terminal — Draft topic-b.txt as the writer Role, at the Same Time</strong>
-              <p>Open a second terminal separate from ①, move into the same <code>harness-lab/</code>, and run <code>codex</code> again. This session is completely independent from ①'s — it merely looks at the same workspace, sharing neither conversation context nor progress state.</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">As the writer role defined in agents/writer.md, write a draft on 'the four-day workweek' into topic-b.txt. Once done, switch to the reviewer role in agents/reviewer.md and review it too.</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div class="flow-box">
-          Because the two sessions run as separate processes, they genuinely proceed at the same time — but this is different in nature from Claude Agent Teams' parallelism, where a single orchestrator coordinates two teammates through a shared task list. Codex's two sessions have no awareness of each other, no shared task list, and no direct session-to-session communication channel like <code>SendMessage</code>. If both sessions touch the same file at once (for example, both trying to edit <code>AGENTS.md</code>), a plain filesystem-level conflict can occur — assigning <strong>completely separate target files</strong> is just as important a safety practice here as it is for Claude/Antigravity.
-        </div>
-        <div class="tip-box">
-          If you want to watch both sessions' progress at a glance, splitting the windows side by side with a terminal multiplexer like WezTerm or tmux helps — this is a matter of terminal-environment setup, not a Codex feature itself.
-        </div>
-        <div class="warning-box">
-          <strong>Common Failure</strong> — if both sessions try to modify <code>agents/writer.md</code> itself (for example, sending "change the tier" requests from both at once), a write race can occur and one side's change may get overwritten. When running in parallel, have each session touch only its own target file (topic-a.txt/topic-b.txt), and avoid requests that change the role definition file itself in a parallel session.
-        </div>
+        <p>Start at the root of a separate practice Git repository. If it has no committed HEAD or the practice files are not included in HEAD, stop and consult the official Git worktree documentation. Do not commit existing user files without authorization. <a href="https://git-scm.com/docs/git-worktree">git worktree</a></p>
+        <p>First verify that these commands succeed and the working tree is clean. Uncommitted files are not copied into new worktrees.</p>
+        <div style="position:relative"><pre class="code-block">git rev-parse --show-toplevel
+git rev-parse --verify HEAD
+git status --short
+git branch --list practice-a practice-b
+git worktree list</pre><button class="copy-btn">Copy</button></div>
+        <p>If either path or branch name already exists, stop and choose different names. Verify the first command succeeds before running the second.</p>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-a ../harness-lab-a HEAD</pre><button class="copy-btn">Copy</button></div>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-b ../harness-lab-b HEAD</pre><button class="copy-btn">Copy</button></div>
+        <p>In each terminal enter its worktree and start Codex. Draft and review topic-a.txt about remote work in one session and topic-b.txt about the four-day workweek in the other. Verify any required role files are in the baseline commit first. Shared branches, indexes, or generated files can conflict even with different filenames.</p>
       </div>
 
       <div class="related-cmds">
@@ -724,119 +692,20 @@ codex</pre>
     </div>
     <div class="card-body">
 
-      <div class="situation">
-        This scenario lets you feel, firsthand and before being told the numbers, what real difference the model tiers (high/medium/low) covered in detail in Chapter 10 make on Codex. Reference the same reviewer role three times, changing only the model, and visually compare response speed and result quality. Note that Codex's model tier names differ from the Claude family's (haiku/sonnet/opus). <strong>Update (2026-11):</strong> the example IDs in this exercise follow the current registry — the codex column was rebased to the GPT-6.x generation (<code>gpt-5.6-sol/terra/luna</code> became <code>gpt-6.1-sol</code>/<code>gpt-6.1-terra</code>/<code>gpt-6-luna</code>; note Low lands on <code>gpt-6-luna</code>, not 6.1).
-      </div>
-
-      <div class="cmd-list">
-        <div class="cmd-list-title">Elements Used</div>
-        <div class="cmd-chips">
-          <a class="cmd-chip" href="../intro/05_Intro_Chapter_en.html#s3">Model Tiers (Ch.7)</a>
-        </div>
-      </div>
-
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
-        <div >Codex Model Tier Comparison Chart</div>
-        <svg role="img" aria-label="Practice example C result diagram" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
-          <rect x="0" y="0" width="520" height="30" rx="6" fill="var(--bg3)"/>
-          <text x="72" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Model</text>
-          <text x="198" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Speed</text>
-          <text x="338" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Cost</text>
-          <text x="465" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Quality</text>
-
-          <!-- Row 1: gpt-6-luna (low) -->
-          <rect x="0" y="34" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="63" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent)">gpt-6-luna</text>
-          <rect x="110" y="46" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="178" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">fast</text>
-          <rect x="270" y="46" width="68" height="16" rx="4" fill="var(--accent-green)" opacity="0.6"/>
-          <text x="304" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">low</text>
-          <rect x="400" y="46" width="65" height="16" rx="4" fill="var(--accent-amber)" opacity="0.6"/>
-          <text x="433" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">basic</text>
-          <text x="490" y="53" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">routine tasks</text>
-          <text x="490" y="65" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">typo review</text>
-
-          <!-- Row 2: gpt-6.1-terra (medium) -->
-          <rect x="0" y="88" width="520" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="117" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-purple)">gpt-6.1-terra</text>
-          <rect x="110" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="155" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">medium</text>
-          <rect x="270" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="315" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">medium</text>
-          <rect x="400" y="100" width="100" height="16" rx="4" fill="var(--accent-purple)" opacity="0.6"/>
-          <text x="450" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">good</text>
-          <text x="490" y="107" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">general review</text>
-          <text x="490" y="119" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">code review</text>
-
-          <!-- Row 3: gpt-6.1-sol (high) -->
-          <rect x="0" y="142" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="171" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-red)">gpt-6.1-sol</text>
-          <rect x="110" y="154" width="45" height="16" rx="4" fill="var(--accent-red)" opacity="0.7"/>
-          <text x="133" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">slow</text>
-          <rect x="270" y="154" width="135" height="16" rx="4" fill="var(--accent-red)" opacity="0.6"/>
-          <text x="338" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">high</text>
-          <rect x="400" y="154" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="468" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">excellent</text>
-          <text x="490" y="161" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">complex logic</text>
-          <text x="490" y="173" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">architecture</text>
-
-          <text x="260" y="212" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ Light role = low tier, heavy judgment = high tier — assign the right tool for the job</text>
-        </svg>
-      </div>
-
+      <div class="situation"><strong>Compare models using explicit selection</strong><p>Review the same argument.txt with two or three models and record the results and elapsed time. Availability and cost depend on the account and environment.</p></div>
       <div class="platform-block codexapp">
-        <div class="platform-block-title"><span class="badge">Codex Desktop App</span> — Same File, Requesting a Review at Three Model Tiers</div>
-        <p class="text-dim" style="margin-bottom:10px;">Prepare a passage with a logical gap, slightly more complex than G-1's <code>notes.txt</code>. Paste the text below into the chat as-is.</p>
         <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① Prepare the File to Review</strong>
-              <div style="position:relative">
-                <pre class="code-block">Create argument.txt with the following text: "Remote work is always more productive than office work. This is because people who work remotely say remote work is good. Therefore, every company should be fully remote."</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② Review at the low Tier (gpt-6-luna)</strong>
-              <p>Paste the text below into the chat as-is. The PM changes the <code>tier.codex</code> field in <code>agents/reviewer.md</code> to <code>low</code> and then reviews in that role.</p>
-              <div style="position:relative">
-                <pre class="code-block">Change the tier.codex field in agents/reviewer.md to low. Then review argument.txt in that reviewer role.</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>③ Repeat the Same Request at the medium Tier (gpt-6.1-terra)</strong>
-              <p>Change <code>tier.codex</code> to <code>medium</code> the same way and review again. Compare against the low result to see whether it pinpoints a logical gap like circular reasoning accurately.</p>
-              <div style="position:relative">
-                <pre class="code-block">Change the tier.codex field in agents/reviewer.md to medium. Then review argument.txt in that reviewer role.</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>④ Repeat the Same Request at the high Tier (gpt-6.1-sol)</strong>
-              <p>Change <code>tier.codex</code> to <code>high</code> the same way and review again. Note how response time and depth of critique differ from ②③.</p>
-              <div style="position:relative">
-                <pre class="code-block">Change the tier.codex field in agents/reviewer.md to high. Then review argument.txt in that reviewer role.</pre>
-                <button class="copy-btn">Copy</button>
-              </div>
-            </div>
-          </li>
+          <li>1. Prepare argument.txt with a logical gap.</li>
+          <li>Example gap: claiming remote work is always more productive because remote workers say they like it.</li>
+          <li>2. Select an available model in the Codex model selector or through the environment’s explicit dispatch mechanism, and verify the model actually used.</li>
+          <li>3. Repeat the same review request and record the selected model, date, and result. This comparison is illustrative and does not guarantee speed, quality, or cost.</li>
         </ol>
-        <div class="flow-box">
-          For a simple typo check the three tiers barely differ, but for work like this — "spotting a flaw in an argument's structure" — the lower the tier, the more clearly it tends to miss calling out circular reasoning as circular reasoning and instead comment only on surface-level wording. Conversely, <code>gpt-6-luna</code> responds fastest of the three — going through the speed-versus-depth trade-off yourself makes much clearer why Chapter 7's principle exists: "heavier judgment calls for a higher tier, more routine tasks call for a lower one."
-        </div>
-        <div class="tip-box">
-          You can simply tell the Codex Desktop App "change the tier.codex field" each time — no need to open the definition file yourself; the PM edits <code>agents/reviewer.md</code> on its own, then reviews in that role.
-        </div>
-        <div class="warning-box">
-          <strong>Common Failure</strong> — if the <code>tier.codex</code> field gets a value that doesn't exist (a mistake like using Claude-family names such as <code>haiku</code>/<code>sonnet</code>/<code>opus</code>, for example), the PM may silently ignore it and fall back to a default tier. After finishing ②③④, open <code>agents/reviewer.md</code> yourself and confirm the <code>tier.codex</code> value exactly matches the intended one — <code>low</code>/<code>medium</code>/<code>high</code>.
-        </div>
+        <div style="position:relative"><pre class="code-block">Create argument.txt containing: “Remote work is always more productive because remote workers say they like it.”</pre><button class="copy-btn">Copy</button></div>
+        <div style="position:relative"><pre class="code-block">Review argument.txt for logical gaps.</pre><button class="copy-btn">Copy</button></div>
+        <p>If only one model is available, repeat with that model and omit cross-model comparison. Do not assume a model is available.</p>
+
+        <p>For each response check whether it identifies the hasty generalization, the relevance of preference as evidence of productivity, and alternative explanations; record the selected model, start and finish times, and response before comparing.</p>
+        <div class="warning-box">Tier is dispatch metadata. Editing an agent definition does not change the current PM session model. The user selects the session model; check model availability and repository policy.</div>
       </div>
 
       <div class="related-cmds">

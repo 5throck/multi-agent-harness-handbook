@@ -76,8 +76,8 @@ OpenAI family
   <p>本ハンドブックでは<strong>Claude Desktop App</strong>をデフォルトの実習ツールとして扱います。GUIでサブエージェントを作成・呼び出す流れは同じなので、Claude Code (CLI)を使っても以下の内容をそのまま追体験できます。両ツールは同じClaudeエンジン上で動作しますが、実行環境が異なるため、マルチエージェントハーネスを構成する一部のメカニズムはCLIでのみ機能します。最も大きな違いは<strong>自動化フック</strong>と<strong>Agent Teamsの実行モード</strong>にあります。</p>
 
   <h3>Claude Desktop App（またはClaude Code）— <code>.claude/agents/*.md</code> サブエージェント</h3>
-  <p>Claude Desktop Appは<code>.claude/agents/*.md</code>ファイルでカスタムサブエージェントを定義し、<code>Agent</code>/<code>Task</code>ツールで呼び出します。これはClaude Codeと全く同じです。ただし、<code>.claude/settings.json</code>で定義した<code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code>フックはClaude Desktop Appでは発火しません。これらはCLIセッション内でのファイル保存やタスク完了などのイベントでのみ自動発火します。Claude Desktop Appを使用するチームは、セッション終了後にフックが実行するはずだった処理（監査スクリプトの実行など）を手動で行う必要があります。</p>
-  <p>この違いが引き起こす具体的な事故を考えてみましょう。チームがCLIに<code>PostToolUse</code>フックを設定し、「ファイルが保存されるたびに<code>bun scripts/audit.ts</code>が自動実行され、シークレット漏洩やルール違反を検知する」ようにしたとします。同じメンバーがClaude Desktop Appで全く同じ編集を行った場合、フックは一切発火しません。画面上ではCLIと全く同じ「ファイルが保存されました」と表示され、フックが実行されなかった兆候は見えません。その状態がコミットまで持ち込まれると、フックが検知するはずだった問題が静かにすり抜けてしまいます。本当の危険は「監査を実行し忘れた」ことではなく、「監査が実行されたと思い込んだ」ことなのです。</p>
+  <p><code>.claude/agents/*.md</code> の役割定義と Agent/Task 呼び出しは、環境・バージョン・設定が対応する場合に利用できます。実際の認識と権限を確認してください。</p>
+  <p>Claude Desktop のフックは断続的な実行が観察されています。環境でイベント対応、設定、実行ログ、検証結果を確認してください。CLI もインストールとイベント設定に依存します。</p>
 
   <h3><code>teammateMode</code> — Claude Desktop Appは<code>in-process</code>のみ対応、Claude Codeは<code>tmux</code>にも対応</h3>
   <p>Agent Teamsは実験的機能で、複数のClaudeインスタンスを並列起動します。Claude Desktop Appは<code>in-process</code>モードしか使用できません。これは同じプロセス内で並列化するもので、一部のキーボードナビゲーション（Shift+Downなど）が制限されます。ターミナル分割ペインを使用する<code>tmux</code>モードは、Claude Code (CLI)でのみ追加サポートされています。</p>
@@ -98,7 +98,7 @@ OpenAI family
       </tr>
       <tr>
         <td>PostToolUse / TeammateIdle / TaskCompleted フック</td>
-        <td>非対応（手動実行が必要）</td>
+        <td>断続的な実行を観察。設定とログを確認</td>
         <td>対応（自動発火）</td>
       </tr>
       <tr>
@@ -224,7 +224,7 @@ OpenAI family
       </tr>
       <tr>
         <td>自動化フック</td>
-        <td>非対応</td>
+        <td>断続的な実行を観察。設定とログを確認</td>
         <td>（該当なし）</td>
         <td>対応</td>
         <td>（フックの代わりに<code>agy inspect</code>でサブエージェントごとの実行ログを確認）</td>

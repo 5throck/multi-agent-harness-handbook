@@ -664,49 +664,17 @@ EOF</pre>
       </div>
 
       <div class="platform-block codexcli">
-        <div class="platform-block-title"><span class="badge">Codex CLI</span> — ターミナル2つ、セッション2つ</div>
-        <p class="text-dim" style="margin-bottom:10px;">同じ<code>harness-lab/</code>フォルダを対象にターミナルウィンドウを2つ開く(tmuxなどの分割ウィンドウを使ってもよい — Codex CLI自体にはClaude Codeの<code>teammateMode: "tmux"</code>のような組み込みサポートがないため、ターミナルマルチプレクサはユーザーが自分で構成する)。</p>
-        <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① 1つ目のターミナル — writer役割でtopic-a.txtを作成</strong>
-              <p>1つ目のターミナルで<code>harness-lab/</code>に移動し<code>codex</code>を実行して、以下の文章を貼り付ける。</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">agents/writer.mdに定義されたwriter役割でtopic-a.txtに「リモートワーク」というテーマの下書きを書いて。完了したらagents/reviewer.mdのreviewer役割に切り替えて検討もして。</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② 2つ目のターミナル — 同時にwriter役割でtopic-b.txtを作成</strong>
-              <p>①とは別の2つ目のターミナルを新しく開き、同じ<code>harness-lab/</code>に移動して<code>codex</code>をもう一度実行する。このセッションは①のセッションと完全に独立している — 同じワークスペースを見ているだけで、会話の文脈も進行状態も共有しない。</p>
-              <div style="position:relative">
-                <pre class="code-block">cd harness-lab
-codex</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-              <div style="position:relative">
-                <pre class="code-block">agents/writer.mdに定義されたwriter役割でtopic-b.txtに「週4日勤務制」というテーマの下書きを書いて。完了したらagents/reviewer.mdのreviewer役割に切り替えて検討もして。</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-            </div>
-          </li>
-        </ol>
-        <div class="flow-box">
-          2つのセッションは別々のプロセスとして実行されるため、実際に同時に進行する — ただしこれは「一つのオーケストレーターが2人のチームメイトを共有タスクリストで調整する」Claude Agent Teamsの並列とは性格が異なる。Codexの2つのセッションは互いの存在を知らず、共有タスクリストもなく、<code>SendMessage</code>のようなセッション間の直接通信手段もない。2つのセッションが同じファイル(例えば両方が<code>AGENTS.md</code>を修正しようとする)を同時に触ると、ファイルシステムレベルの競合がそのまま発生しうるため、<strong>完全に分離された対象ファイル</strong>を割り当てるのが安全だという点はClaude/Antigravityと同じである。
-        </div>
-        <div class="tip-box">
-          2つのセッションの進行状況を一目で見たい場合は、WezTermやtmuxのようなターミナルマルチプレクサでウィンドウを並べて分割しておくと便利 — これはCodex自体の機能ではなく、ターミナル環境設定の領域である。
-        </div>
-        <div class="warning-box">
-          <strong>よくある失敗</strong> — 2つのセッションが<code>agents/writer.md</code>自体を修正しようとすると(例えば「ティアを変えて」のような要求を両方から同時に送ると)ファイル書き込みの競合が発生し、片方の変更が上書きされることがある。並列で実行するときは「対象ファイル(topic-a.txt/topic-b.txt)」だけをそれぞれ触らせ、役割定義ファイル自体を変更する要求は並列セッションでは避ける。
-        </div>
+        <p>別の練習用 Git リポジトリのルートから始めます。コミット済み HEAD がない、または必要な練習ファイルが HEAD に含まれない場合は中止し、Git worktree の公式文書を確認してください。既存のユーザーファイルを無断でコミットしないでください。 <a href="https://git-scm.com/docs/git-worktree">git worktree</a></p>
+        <p>まず次のコマンドが成功し、作業ツリーがクリーンであることを確認します。未コミットのファイルは新しい worktree に自動コピーされません。</p>
+        <div style="position:relative"><pre class="code-block">git rev-parse --show-toplevel
+git rev-parse --verify HEAD
+git status --short
+git branch --list practice-a practice-b
+git worktree list</pre><button class="copy-btn">コピー</button></div>
+        <p>パスまたは branch 名が存在する場合は中止し、別名を選びます。1つ目の成功を確認してから2つ目を実行します。</p>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-a ../harness-lab-a HEAD</pre><button class="copy-btn">コピー</button></div>
+        <div style="position:relative"><pre class="code-block">git worktree add -b practice-b ../harness-lab-b HEAD</pre><button class="copy-btn">コピー</button></div>
+        <p>各端末で worktree に入り Codex を起動します。一方でリモートワークの topic-a.txt、他方で週4日勤務の topic-b.txt を作成・レビューします。必要な役割ファイルが基準コミットに含まれることを先に確認します。branch・index・生成物の共有は異なるファイルでも競合します。</p>
       </div>
 
       <div class="related-cmds">
@@ -724,119 +692,20 @@ codex</pre>
     </div>
     <div class="card-body">
 
-      <div class="situation">
-        第10章で詳しく扱うモデルティア(high/medium/low)がCodexで実際にどのような体感差を生むか、数字で説明を聞く前に直接体験するシナリオである。同じreviewer役割をモデルだけ変えながら3回参照し、応答速度と結果の品質を目で比較する。Codexのモデルティア名はClaude系(haiku/sonnet/opus)とは異なる点に注意する。<strong>更新（2026-11）：</strong>この演習の例示IDは現在のレジストリに従う — codex列はGPT-6.x世代へリベースされた(<code>gpt-5.6-sol/terra/luna</code> が <code>gpt-6.1-sol</code>/<code>gpt-6.1-terra</code>/<code>gpt-6-luna</code> に。Lowは6.1ではなく<code>gpt-6-luna</code>に位置する点に注意)。
-      </div>
-
-      <div class="cmd-list">
-        <div class="cmd-list-title">使用する要素</div>
-        <div class="cmd-chips">
-          <a class="cmd-chip" href="../intro/05_Intro_Chapter_ja.html#s3">モデルティア (第7章)</a>
-        </div>
-      </div>
-
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
-        <div >Codexモデルティア比較チャート</div>
-        <svg role="img" aria-label="Practice example C result diagram" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
-          <rect x="0" y="0" width="520" height="30" rx="6" fill="var(--bg3)"/>
-          <text x="72" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">モデル</text>
-          <text x="198" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">速度</text>
-          <text x="338" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">コスト</text>
-          <text x="465" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">品質</text>
-
-          <!-- Row 1: gpt-6-luna (low) -->
-          <rect x="0" y="34" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="63" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent)">gpt-6-luna</text>
-          <rect x="110" y="46" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="178" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">速い</text>
-          <rect x="270" y="46" width="68" height="16" rx="4" fill="var(--accent-green)" opacity="0.6"/>
-          <text x="304" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">低い</text>
-          <rect x="400" y="46" width="65" height="16" rx="4" fill="var(--accent-amber)" opacity="0.6"/>
-          <text x="433" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">基本</text>
-          <text x="490" y="53" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">定型作業</text>
-          <text x="490" y="65" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">誤字検討</text>
-
-          <!-- Row 2: gpt-6.1-terra (medium) -->
-          <rect x="0" y="88" width="520" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="117" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-purple)">gpt-6.1-terra</text>
-          <rect x="110" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="155" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">中程度</text>
-          <rect x="270" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="315" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">中程度</text>
-          <rect x="400" y="100" width="100" height="16" rx="4" fill="var(--accent-purple)" opacity="0.6"/>
-          <text x="450" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">良好</text>
-          <text x="490" y="107" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">一般検討</text>
-          <text x="490" y="119" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">コードレビュー</text>
-
-          <!-- Row 3: gpt-6.1-sol (high) -->
-          <rect x="0" y="142" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="72" y="171" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="13" font-weight="700" fill="var(--accent-red)">gpt-6.1-sol</text>
-          <rect x="110" y="154" width="45" height="16" rx="4" fill="var(--accent-red)" opacity="0.7"/>
-          <text x="133" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">遅い</text>
-          <rect x="270" y="154" width="135" height="16" rx="4" fill="var(--accent-red)" opacity="0.6"/>
-          <text x="338" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">高い</text>
-          <rect x="400" y="154" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="468" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">優秀</text>
-          <text x="490" y="161" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">複雑な論理</text>
-          <text x="490" y="173" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">アーキテクチャ</text>
-
-          <text x="260" y="212" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ 軽い役割=低いティア、重い判断=高いティア — 適材適所に配置</text>
-        </svg>
-      </div>
-
+      <div class="situation"><strong>明示的にモデルを選んで比較</strong><p>同じ argument.txt を2〜3モデルでレビューし、結果と所要時間を記録します。利用可否と料金はアカウントと環境によって異なります。</p></div>
       <div class="platform-block codexapp">
-        <div class="platform-block-title"><span class="badge">Codex Desktop App</span> — 同じファイル、3つのモデルティアで検討依頼</div>
-        <p class="text-dim" style="margin-bottom:10px;">G-1の<code>notes.txt</code>より少し複雑で、論理的な穴のある文章を準備する。チャット欄に以下の文章をそのまま貼り付ける。</p>
         <ol class="step-list">
-          <li>
-            <div class="step-content">
-              <strong>① 検討対象ファイルの準備</strong>
-              <div style="position:relative">
-                <pre class="code-block">argument.txtファイルを作り、次の内容を書いて: 「リモートワークは常にオフィス勤務より生産的だ。なぜならリモートワークをしている人々がリモートワークは良いと言っているからだ。したがってすべての会社はリモートワークのみにすべきだ。」</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>② lowティア(gpt-6-luna)で検討</strong>
-              <p>チャット欄に以下の文章をそのまま貼り付ける。PMが<code>agents/reviewer.md</code>の<code>tier.codex</code>フィールドを<code>low</code>に変えた後、その役割で検討を遂行する。</p>
-              <div style="position:relative">
-                <pre class="code-block">agents/reviewer.mdのtier.codexフィールドをlowに変えて。そしてそのreviewer役割でargument.txtを検討して。</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>③ mediumティア(gpt-6.1-terra)で同じ要求を繰り返す</strong>
-              <p>同じ方式で<code>tier.codex</code>を<code>medium</code>に変えてから検討する。循環論法のような論理的な穴を正確に指摘できるか、low結果と比較する。</p>
-              <div style="position:relative">
-                <pre class="code-block">agents/reviewer.mdのtier.codexフィールドをmediumに変えて。そしてそのreviewer役割でargument.txtを検討して。</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="step-content">
-              <strong>④ highティア(gpt-6.1-sol)で同じ要求を繰り返す</strong>
-              <p>同じ方式で<code>tier.codex</code>を<code>high</code>に変えてから検討する。応答時間と指摘の深さが②③とどう違うか記録する。</p>
-              <div style="position:relative">
-                <pre class="code-block">agents/reviewer.mdのtier.codexフィールドをhighに変えて。そしてそのreviewer役割でargument.txtを検討して。</pre>
-                <button class="copy-btn">コピー</button>
-              </div>
-            </div>
-          </li>
+          <li>1. 論理的な欠陥を含む argument.txt を用意します。</li>
+          <li>論理の穴の例: リモート勤務者が好むという理由だけで常に生産性が高いと主張します。</li>
+          <li>2. Codex のモデル選択画面、または環境の明示的な dispatch で利用可能なモデルを選び、実際に使用したモデルを確認します。</li>
+          <li>3. 同じレビュー依頼を繰り返し、モデル・日時・結果を記録します。比較は例示であり、速度・品質・料金を保証しません。</li>
         </ol>
-        <div class="flow-box">
-          単純な誤字検討であれば3つのティアの結果の差はほとんどないが、今回のような「論証構造の穴を指摘すべき」作業では、ティアが低いほど循環論法を循環論法だと正確に指摘できず、表面的な文章だけを指摘する傾向がはっきりする。逆に<code>gpt-6-luna</code>は3つの中で最も速く応答する — 第7章で説明する「判断が重い役割ほど高いティア、定型化された作業ほど低いティア」という原則がなぜ存在するのか、速度と深さのトレードオフを直接体験するとずっと明確になる。
-        </div>
-        <div class="tip-box">
-          毎回Codex Desktop Appに「tier.codexフィールドを変えて」と依頼すればよい — 定義ファイルを直接開く必要はなく、PMが自ら<code>agents/reviewer.md</code>を修正した後、その役割で検討を遂行する。
-        </div>
-        <div class="warning-box">
-          <strong>よくある失敗</strong> — <code>tier.codex</code>フィールドに存在しない値(<code>haiku</code>/<code>sonnet</code>/<code>opus</code>のようなClaude系の名前をそのまま使う間違いなど)が入ると、PMがその値を無視してデフォルトティアに黙って置き換えることがある。②③④が終わったら<code>agents/reviewer.md</code>を直接開いて、<code>tier.codex</code>の値が<code>low</code>/<code>medium</code>/<code>high</code>のうち意図した値と正確に一致しているか確認する。
-        </div>
+        <div style="position:relative"><pre class="code-block">argument.txt に「リモート勤務者が好むのでリモート勤務は常に生産性が高い」と書いてください。</pre><button class="copy-btn">コピー</button></div>
+        <div style="position:relative"><pre class="code-block">argument.txt の論理的な穴をレビューしてください。</pre><button class="copy-btn">コピー</button></div>
+        <p>利用可能なモデルが1つだけなら同じモデルで繰り返し、モデル間比較は省略します。利用可否を推測しないでください。</p>
+
+        <p>各回答が早まった一般化、好みが生産性の根拠として適切か、他の説明を検討しているか確認し、使用モデル・開始と完了時刻・回答を記録して比較します。</p>
+        <div class="warning-box">tier は dispatch 用メタデータです。定義ファイルの編集では現在の PM セッションのモデルは変わりません。セッションモデルはユーザーが選び、利用可能なモデルとリポジトリのポリシーを確認します。</div>
       </div>
 
       <div class="related-cmds">

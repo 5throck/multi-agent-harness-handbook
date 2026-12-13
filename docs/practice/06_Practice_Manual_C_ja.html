@@ -163,12 +163,12 @@ PMの内部進行（1つのセッション内で順次）:
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — 複数ウィンドウによるセッション間並列</h3>
-    <p>Codex Desktop Appで異なる作業を同時に進めるには、アプリのウィンドウ（またはタブ）を複数開き、それぞれ別のセッションとして作業する。複数のセッションが同じファイルを同時に触らない限り競合しない。<strong>Codex CLIでも同じ原理で、ターミナルを複数開いてセッション間並列を実現する。</strong></p>
+    <p>異なるファイルを編集しても branch・index・生成物の共有により競合することがあります。並行書き込みには別の worktree と branch を使用してください。</p>
   </div>
 
   <div class="platform-block codexcli">
     <h3><span class="badge">Codex CLI</span> — 複数ターミナルによるセッション間並列</h3>
-    <p>Codex Desktop Appと全く同じ原理だ。1つの<code>codex</code>セッションがAPI層をリファクタリングしている間に別のセッションがテストを書いても、同じファイルに触れない限り競合しない。</p>
+    <p>異なるファイルを編集しても branch・index・生成物の共有により競合することがあります。並行書き込みには別の worktree と branch を使用してください。</p>
   </div>
 
   <div class="table-compare">

@@ -167,7 +167,7 @@
     <li>Remove dependencies from any variants or scripts that referenced the agent</li>
     <li>Preserve the file itself (rather than deleting it) with <code>status: deprecated</code>, so it can be restored if needed</li>
   </ul>
-  <p>After a set period (e.g. 30 days), once it is confirmed there are no remaining references, move the file to an archive directory or delete it permanently.</p>
+  <p>Keep the agent deprecated by default. Permanently delete it only on the user’s explicit request, after checking references and impact.</p>
 
   <div class="note">
     <code>bun run agent:verify</code> is the core tool of the Verify stage in the agent lifecycle. This command goes beyond simple syntax checking — it confirms that the agent is consistently connected to other components in the workspace. Including this check in a CI/CD pipeline systematically prevents unverified agents from entering production.

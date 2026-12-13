@@ -46,7 +46,7 @@
   <span class="see">詳細: <a href="../practice/06_Practice_Examples_A_ja.html#scenario-2">4章§2-A D-1</a></span>
 
   <div class="q">Claude Desktop Appでファイルを保存した後、監査スクリプトが自動的に実行されません。</div>
-  <p class="faq-answer">これは正常な動作です。<code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code>のようなフックはClaude Desktop Appでは発火せず、Claude Code(CLI)セッションでのみ自動実行されます。Desktop Appを使用するチームは、フックが行うはずだった処理をセッション終了後に手動で実行する必要があります。Codexはフック機構そのものがないため、CODEX.mdの指示をPMが自ら実行する方式で代用します(第6章 §1-C参照)。これを知らずにいると、「監査が実行されたと思っていたが実際は実行されていなかった」という事故につながる可能性があります。</p>
+  <p class="faq-answer">Claude Desktop App のフックは実行が断続的に観察されているため、実際のセッションで各イベントと監査結果を確認してください。この workspace の Codex は信頼済み設定で <code>SessionStart</code> と <code>UserPromptSubmit</code> フックをサポートします。他のゲートはプラットフォームと設定によって異なるため、CODEX.md と実行ログを確認し、未実行の必須検査を実行してください。</p>
   <span class="see">詳細: <a href="../tools/00_Tools_Manual_ja.html#section-1">共通リファレンス§1</a>、<a href="../guardrails/03_Guardrails_Chapter_ja.html#s6">3章§監査ログと観測性</a></span>
 
   <div class="q">reviewerにレビューだけを依頼したのに、ファイルを修正してしまいました。</div>

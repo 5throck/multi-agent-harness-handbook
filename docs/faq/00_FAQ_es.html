@@ -46,7 +46,7 @@
   <span class="see">Detalles: <a href="../practice/06_Practice_Examples_A_es.html#scenario-2">Capítulo 6 §2-A D-1</a></span>
 
   <div class="q">Después de guardar un archivo en Claude Desktop App, el script de auditoría no se ejecuta automáticamente.</div>
-  <p class="faq-answer">Esto es esperado. Hooks como <code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code> no se activan en Claude Desktop App (Escritorio) — solo se ejecutan automáticamente en sesiones de Claude Code (CLI). Los equipos que usan la Aplicación de Escritorio deben ejecutar manualmente lo que el hook habría hecho después de que termine la sesión. Codex no tiene mecanismo de hooks en absoluto, por lo que lo sustituye con instrucciones de CODEX.md que el PM ejecuta por sí mismo (véase el Capítulo 6 §1-C). Pasar esto por alto puede llevar a incidentes donde se asume "la auditoría se ejecutó" cuando en realidad no lo hizo.</p>
+  <p class="faq-answer">La ejecución de hooks en Claude Desktop App se ha observado de forma intermitente; verifique cada evento y resultado de auditoría en la sesión real. En este workspace, Codex admite los hooks <code>SessionStart</code> y <code>UserPromptSubmit</code> con configuración de confianza. Las demás puertas dependen de la plataforma y configuración: revise CODEX.md y los registros, y ejecute las comprobaciones requeridas que no se hayan ejecutado.</p>
   <span class="see">Detalles: <a href="../tools/00_Tools_Manual_es.html#section-1">Referencia Común §1</a>, <a href="../guardrails/03_Guardrails_Chapter_es.html#s6">Capítulo 3 §Registro de Auditoría y Observabilidad</a></span>
 
   <div class="q">Le pedí al revisor que solo revisara, pero modificó el archivo de todos modos.</div>

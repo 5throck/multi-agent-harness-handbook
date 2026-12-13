@@ -64,18 +64,18 @@
     <div class="version-row"><span class="vlabel">バージョン確認方法</span><span class="vvalue">Codex CLI: <code>codex --version</code> · Codex Desktop App: アプリの「バージョン情報」画面</span></div>
   </div>
 
-  <div class="warning-box">Codexには<strong>ネイティブなサブエージェントツールがない。</strong>本ドキュメント全体で「サブエージェント」という用語をそのまま使わず<strong>「役割（role）」</strong>という表現を使う理由がここにある — Claude/Antigravityのドキュメントで言うサブエージェントは、独立したプロセス・独立したコンテキストウィンドウを持つ独立した存在だが、Codexで PM が「担う」役割は、同じセッション内で続く思考の切り替えに過ぎない。詳しい背景は<a href="../tools/00_Tools_Manual_ja.html#section-3">ツール比較 §3</a>を参照。</div>
+  <div class="warning-box">Codex は独立したコンテキストを持つサブエージェントに対応する。この演習では代替手段として順次の役割切り替えも示す。利用可能な機能とリポジトリの方針を確認する。</div>
 
   <hr>
 
   <!-- ── セクション1 ── -->
   <h2 id="section-1">1. 役割を定義する</h2>
 
-  <p>Codex CLIとCodex Desktop Appは<strong>事前に定義ファイルを作成する必要がない</strong>。代わりに、ワークスペースルートの<code>agents/&lt;name&gt;.md</code>にすでにある各専門エージェントの定義ファイルを、PMがセッション開始時に読み込み、役割コンテキストとして使う。Claude系列の<code>.claude/agents/*.md</code>と形式は似ているが用途が異なる — Claudeでは呼び出し時に<code>subagent_type</code>で参照される「実行可能な定義」だが、Codexでは PM が<strong>参考資料として読み込み、その役割のように考えるための素材</strong>だ。</p>
+  <p>役割定義は責務、入力、出力、権限を記述する。PM は指示と環境に応じて直接読むか、適切なサブエージェントに渡すことができる。</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> agents/&lt;name&gt;.md — 読み取り専用の役割コンテキスト</h3>
-    <p>Codex Desktop AppでPMは、ワークスペースの<code>agents/reviewer.md</code>のようなファイルを会話中に直接読み込み、「この役割が定義した通りに作業する」と宣言する。ファイル自体はClaude系列と同じfrontmatter形式を共有できるが、Codexがこれを実行可能なサブエージェントとしてスポーンすることはない — あくまで参照される文書だ。<strong>Codex CLIでも全く同じファイルが全く同じ方法で使われる</strong> — 両者の間で役割定義方法に違いはない。</p>
+    <p>役割定義は責務、入力、出力、権限を記述する。PM は指示と環境に応じて直接読むか、適切なサブエージェントに渡すことができる。</p>
     <div style="position:relative">
   <pre class="code-block">agents/reviewer.md の内容（Claude用と
 同じ形式でもよい）:
@@ -125,7 +125,7 @@ description: テキストファイルの誤字と
   <!-- ── セクション2 ── -->
   <h2 id="section-2">2. 役割を遂行/切り替える</h2>
 
-  <p>Codex CLIとCodex Desktop Appはどちらも、独立したコンテキストを持つサブエージェントをスポーンする代わりに、<strong>PMが同じセッション内で役割を着替える</strong>。「今は設計者の役割でこのファイルを分析し、次は実装者の役割でコードを書く」という具合に、段階を順番に踏んでいく。</p>
+  <p>順次の役割切り替えは 1 セッションで作業する方法の一つ。現在の Codex は環境と方針が許す場合、独立したコンテキストのサブエージェントも利用できる。</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — PMの順次役割切り替え</h3>
@@ -150,16 +150,16 @@ PMの内部進行（1つのセッション内で順次）:
     <p>Codex Desktop Appと全く同じ順次役割切り替え方式だ。ターミナルで自然言語で依頼すれば、同じ方法でPMが役割を着替えながら作業する。</p>
   </div>
 
-  <div class="warning-box">この実習でClaude/Antigravityの例をそのまま真似て「Codexでreviewerサブエージェントを呼び出す」という表現を使うと事実と異なる。Codexの「入門実習」はサブエージェントを呼び出すことではなく、<strong>PMに複数の役割が必要な作業を任せ、順次役割が切り替わる過程を観察すること</strong>だ。</div>
+  <div class="warning-box">順次の役割切り替えは 1 セッションで作業する方法の一つ。現在の Codex は環境と方針が許す場合、独立したコンテキストのサブエージェントも利用できる。</div>
 
   <hr>
 
   <!-- ── セクション3 ── -->
   <h2 id="section-3">3. 並列実行</h2>
 
-  <p>Codex系列は<strong>セッション内並列実行をサポートしていない。</strong>すべての役割切り替えは1つの線形セッション内で順番に起こる。</p>
+  <p>環境とツールが対応する場合、並列委任を利用できる。書き込み範囲と共有状態を分離し、プロジェクトの方針に従う。</p>
 
-  <div class="warning-box">Claude系列のAgent TeamsやAntigravity系列のAgent Manager/動的サブエージェントに相当する「セッション内並列」はCodexにない。複数の作業を同時に進めたい場合は<strong>ターミナル（またはウィンドウ）を複数開いてセッション自体を分離</strong>する必要がある — これは並列実行というより、複数の独立したセッションを並べて置くことに近い。</div>
+  <div class="warning-box">環境とツールが対応する場合、並列委任を利用できる。書き込み範囲と共有状態を分離し、プロジェクトの方針に従う。</div>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — 複数ウィンドウによるセッション間並列</h3>
@@ -189,16 +189,16 @@ PMの内部進行（1つのセッション内で順次）:
   <!-- ── セクション4 ── -->
   <h2 id="section-4">4. 自動化/フック</h2>
 
-  <p>Codex系列では自動化・フックはDesktop AppとCLIの間に違いがない — <strong>どちらもワークスペースのフックスイートを一切実行しない。</strong></p>
+  <p>この workspace の Codex は信頼済み設定で SessionStart と UserPromptSubmit フックに対応する。他のゲートはプラットフォームと設定に依存するため、実際の実行を確認する。</p>
 
   <div class="platform-block codexapp">
-    <h3><span class="badge">Codex Desktop App</span> — フック未実行、プロンプトで自己強制</h3>
-    <p>Claude Codeの<code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code>のような自動発火イベントに対応する仕組みがCodex Desktop Appにはない。監査スクリプトの実行やゲートルールといったガバナンスは、<code>CODEX.md</code>に明記された指針をPMが<strong>毎セッション自ら認識して実行する</strong>方式（プロンプト自己強制）で代替する。<strong>Codex CLIも全く同じだ</strong> — フックの仕組み自体がない。</p>
+    <h3>Codex Desktop App — 設定と実行を確認</h3>
+    <p>この workspace の Codex は信頼済み設定で SessionStart と UserPromptSubmit フックに対応する。他のゲートはプラットフォームと設定に依存するため、実際の実行を確認する。</p>
   </div>
 
   <div class="platform-block codexcli">
-    <h3><span class="badge">Codex CLI</span> — Codex Desktop Appと同様にフックなし</h3>
-    <p>Codex Desktop Appと全く同じだ。<code>CODEX.md</code>に書かれた指針（例：「ファイルを変更した後は必ず<code>bun scripts/audit.ts</code>を実行する」）をPMがセッション内で自ら認識し実行する必要がある — イベントに反応して自動実行される仕組みはない。</p>
+    <h3>Codex CLI — 設定と実行を確認</h3>
+    <p>この workspace の Codex は信頼済み設定で SessionStart と UserPromptSubmit フックに対応する。他のゲートはプラットフォームと設定に依存するため、実際の実行を確認する。</p>
     <div style="position:relative">
   <pre class="code-block"># CODEX.mdに書かれた指針の例
 # （自動発火ではなく、PMが直接認識・実行）:
@@ -210,7 +210,7 @@ bun scripts/audit.ts</pre>
 </div>
   </div>
 
-  <div class="warning-box">Codexでこのハンドブックのマルチエージェント実習に取り組む際は、常に「サブエージェントを呼び出す」を<strong>「PMが該当する役割の定義ファイルを読み込み、その役割を遂行する」</strong>に、「フックが自動発火する」を<strong>「PMがCODEX.mdの指針を自ら認識し実行する」</strong>に読み替える。</div>
+  <div class="warning-box">この workspace の Codex は信頼済み設定で SessionStart と UserPromptSubmit フックに対応する。他のゲートはプラットフォームと設定に依存するため、実際の実行を確認する。</div>
 
   <hr>
 

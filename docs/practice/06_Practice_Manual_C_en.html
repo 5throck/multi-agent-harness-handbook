@@ -64,18 +64,18 @@
     <div class="version-row"><span class="vlabel">How to check version</span><span class="vvalue">Codex CLI: <code>codex --version</code> · Codex Desktop App: the app's About screen</span></div>
   </div>
 
-  <div class="warning-box">Codex has <strong>no native subagent tool.</strong> That's why this document uses the term <strong>"role"</strong> throughout instead of "subagent" — a subagent as described in the Claude/Antigravity documents is an independent entity with its own process and context window, but a role the PM "takes on" in Codex is just a shift in thinking that continues within the same session. See <a href="../tools/00_Tools_Manual_en.html#section-3">Tool Comparison §3</a> for the full background.</div>
+  <div class="warning-box">Codex supports subagents with separate contexts. This exercise also shows sequential role switching as an alternative. Check available features and repository policy in the current environment.</div>
 
   <hr>
 
   <!-- ── Section 1 ── -->
   <h2 id="section-1">1. Defining Roles</h2>
 
-  <p>Codex CLI and Codex Desktop App <strong>require no definition file to be created in advance</strong>. Instead, the PM reads the existing definition file for each specialist agent from <code>agents/&lt;name&gt;.md</code> at the workspace root when the session starts, and uses it as role context. The format resembles the Claude family's <code>.claude/agents/*.md</code>, but the purpose differs — in Claude it's an "executable definition" referenced by <code>subagent_type</code> at invocation time, whereas in Codex it's <strong>material the PM loads for reference, to think like that role</strong>.</p>
+  <p>Role definitions describe responsibilities, inputs, outputs, and permissions. Depending on the instructions and environment, the PM can read them directly or pass them to an appropriate subagent.</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> agents/&lt;name&gt;.md — Read-Only Role Context</h3>
-    <p>In Codex Desktop App, the PM loads a file like the workspace's <code>agents/reviewer.md</code> directly mid-conversation and declares "I will work the way this role defines." The file itself may share the same frontmatter format as the Claude family, but Codex does not spawn it as an executable subagent — it's just a referenced document. <strong>Codex CLI uses the exact same file in the exact same way</strong> — there is no difference in how roles are defined between the two.</p>
+    <p>Role definitions describe responsibilities, inputs, outputs, and permissions. Depending on the instructions and environment, the PM can read them directly or pass them to an appropriate subagent.</p>
     <div style="position:relative">
   <pre class="code-block">Contents of agents/reviewer.md (may share
 the same format as the Claude version):
@@ -124,7 +124,7 @@ given file and report a list of improvements.</pre>
   <!-- ── Section 2 ── -->
   <h2 id="section-2">2. Performing/Switching Roles</h2>
 
-  <p>Neither Codex CLI nor Codex Desktop App spawns a subagent with its own context. Instead, <strong>the PM changes roles within the same session</strong> — stepping through work in order, e.g. "analyze this file as the designer role now, then write the code as the implementer role next."</p>
+  <p>Sequential role switching is one way to perform work in a single session. Current Codex can also use subagents with separate contexts where the environment and policy permit.</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — Sequential Role-Switching by the PM</h3>
@@ -149,16 +149,16 @@ within one session):
     <p>The exact same sequential role-switching approach as Codex Desktop App. Making the same natural-language request in a terminal is handled the same way, with the PM changing roles as it works.</p>
   </div>
 
-  <div class="warning-box">Copying the Claude/Antigravity examples verbatim and saying "Codex invokes the reviewer subagent" for this exercise would be inaccurate. The Codex "intro exercise" isn't about invoking a subagent — it's about <strong>giving the PM work that needs several roles and observing it switch roles sequentially</strong>.</div>
+  <div class="warning-box">Sequential role switching is one way to perform work in a single session. Current Codex can also use subagents with separate contexts where the environment and policy permit.</div>
 
   <hr>
 
   <!-- ── Section 3 ── -->
   <h2 id="section-3">3. Parallel Execution</h2>
 
-  <p>The Codex family <strong>does not support within-session parallel execution.</strong> Every role switch happens in order, inside a single linear session.</p>
+  <p>Parallel delegation is available when the environment and tools support it. Isolate write scopes and shared state, and follow project policy.</p>
 
-  <div class="warning-box">Codex has nothing corresponding to Claude's Agent Teams or Antigravity's Agent Manager/dynamic subagents — no "within-session parallelism." To run multiple things at once, you have to <strong>open several terminals (or windows) and separate the sessions themselves</strong> — this is closer to placing several independent sessions side by side than to parallel execution proper.</div>
+  <div class="warning-box">Parallel delegation is available when the environment and tools support it. Isolate write scopes and shared state, and follow project policy.</div>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — Cross-Session Parallelism via Multiple Windows</h3>
@@ -188,16 +188,16 @@ within one session):
   <!-- ── Section 4 ── -->
   <h2 id="section-4">4. Automation/Hooks</h2>
 
-  <p>In the Codex family, automation and hooks show no difference between the Desktop App and CLI — <strong>neither runs the workspace hook suite at all.</strong></p>
+  <p>In this workspace, Codex supports SessionStart and UserPromptSubmit hooks in trusted configurations. Other gates depend on the platform and settings, so verify actual execution.</p>
 
   <div class="platform-block codexapp">
-    <h3><span class="badge">Codex Desktop App</span> — No Hooks, Self-Enforced via the Prompt</h3>
-    <p>Codex Desktop App has nothing corresponding to Claude Code's auto-firing events like <code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code>. Governance — running audit scripts, enforcing gate rules — instead relies on the PM <strong>recognizing and carrying out the instructions in <code>CODEX.md</code> itself, every session</strong> (prompt self-enforcement). <strong>Codex CLI is identical</strong> — there's no hook mechanism at all.</p>
+    <h3>Codex Desktop App — verify settings and execution</h3>
+    <p>In this workspace, Codex supports SessionStart and UserPromptSubmit hooks in trusted configurations. Other gates depend on the platform and settings, so verify actual execution.</p>
   </div>
 
   <div class="platform-block codexcli">
-    <h3><span class="badge">Codex CLI</span> — Same Lack of Hooks as Codex Desktop App</h3>
-    <p>Exactly the same as Codex Desktop App. The PM must recognize and carry out instructions written in <code>CODEX.md</code> itself within the session (e.g., "always run <code>bun scripts/audit.ts</code> after modifying a file") — there's no mechanism that fires automatically in response to an event.</p>
+    <h3>Codex CLI — verify settings and execution</h3>
+    <p>In this workspace, Codex supports SessionStart and UserPromptSubmit hooks in trusted configurations. Other gates depend on the platform and settings, so verify actual execution.</p>
     <div style="position:relative">
   <pre class="code-block"># Example instruction in CODEX.md (not
 # auto-fired — the PM recognizes and runs
@@ -210,7 +210,7 @@ bun scripts/audit.ts</pre>
 </div>
   </div>
 
-  <div class="warning-box">When following this handbook's multi-agent exercises with Codex, always read "invoke a subagent" as <strong>"the PM loads that role's definition file and performs the role,"</strong> and "the hook fires automatically" as <strong>"the PM recognizes and carries out the CODEX.md instructions itself."</strong></div>
+  <div class="warning-box">In this workspace, Codex supports SessionStart and UserPromptSubmit hooks in trusted configurations. Other gates depend on the platform and settings, so verify actual execution.</div>
 
   <hr>
 

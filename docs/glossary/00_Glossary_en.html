@@ -80,8 +80,7 @@
       <span class="see">Details: <a href="../guardrails/03_Guardrails_Chapter_en.html#s1">Chapter 3 §1</a></span></dd>
 
     <dt>Hook <span class="en">Hook</span></dt>
-    <dd>A script that runs automatically before or after an agent calls a particular tool. Example: a <code>PostToolUse</code> hook that runs an automated audit check after a file edit. In Claude Code (CLI), hooks in <code>scripts/hooks/</code>, wired via <code>.claude/settings.json</code>, fire as expected, but they do not fire in Claude Desktop App — so it's important to be aware of these per-tool behavioral differences. Codex does not support hooks — it substitutes CODEX.md instructions that the session executes on its own.
-      <span class="see">Details: <a href="../guardrails/03_Guardrails_Chapter_en.html#s6">Chapter 3 §Audit Logs and Observability</a></span></dd>
+    <dd>A hook is a script triggered by a configured event, such as <code>PostToolUse</code>. Claude Desktop App hook execution has been observed to be intermittent. In this workspace Codex supports <code>SessionStart</code> and <code>UserPromptSubmit</code> in trusted configurations. Verify actual execution logs.</dd>
 
     <dt>Kanban / WIP Limit <span class="en">Kanban / WIP Limit</span></dt>
     <dd>A concurrency-control method that caps the number of tasks in progress (Work In Progress) at any one time. When fanning out to run many agents simultaneously, setting a WIP limit prevents the resource contention and dropped context that arise from too much concurrent execution.
@@ -173,10 +172,10 @@
       <span class="see">Details: <a href="../concepts/02_Concepts_Chapter_en.html#s5">Chapter 2 §AGENTS.md, the Harness That Crosses Tools</a></span></dd>
 
     <dt>CODEX.md</dt>
-    <dd>The behavioral instruction file for the Codex family (CLI · Desktop App). In Codex, which has no hooks, this file is the basis of <strong>prompt self-enforcement</strong> — the PM perceives and executes the rules written here each session.</dd>
+    <dd>A behavioral instruction file for Codex. It works alongside trusted lifecycle hooks; verify other gates according to platform configuration and instructions.</dd>
 
     <dt>Role Context <span class="en">Role Context</span></dt>
-    <dd>Codex's approach to implementing subagents. Without separate definition files, the PM reads the role definitions in AGENTS.md and CODEX.md and sequentially switches to the next role as each step completes. See <a href="../practice/06_Practice_Manual_C_en.html">Chapter 6 §1-C</a>.</dd>
+    <dd>A way to perform roles sequentially in one session. Current Codex also supports subagents with separate contexts; availability depends on the environment and policy.</dd>
 
     <dt>teammateMode</dt>
     <dd>The parallel execution mode for Agent Teams (an experimental feature). Claude Desktop App only supports <code>in-process</code>, while Claude Code (CLI) additionally supports <code>tmux</code> split-pane mode.

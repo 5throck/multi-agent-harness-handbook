@@ -30,7 +30,7 @@
   <div class="chapter-eyebrow">第4章</div>
   <h1>Design Foundationと標準UIパターン</h1>
   <p class="lead">AIが生成した画面を、再利用可能で検証できるプロダクト体験へ変える方法を学ぶ。</p>
-  <div class="keypoints"><div class="kp-title">この章で扱うこと</div><ul><li>Why design needs a system</li><li>Principles, tokens, and recorded decisions</li><li>Standard components and screen states</li><li>Reviewing and improving AI output</li><li>カラーシステムとアクセシビリティ</li></ul></div>
+  <div class="keypoints"><div class="kp-title">この章で扱うこと</div><ul><li>デザインにシステムが必要な理由</li><li>原則・トークン・決定の記録</li><li>標準コンポーネントと画面の状態</li><li>AIの出力のレビューと改善</li><li>カラーシステムとアクセシビリティ</li></ul></div>
   <h2 id="system">デザイン哲学: 画面は利用者の仕事を支える契約である</h2><p>デザイン規則は、人とAIが共有する契約である。画面ごとに色、余白、文字、情報の優先順位を決め直すと、機能が同じでも体験は揺らぐ。デザインシステムは建築図面のように材料と寸法を先に決め、再現可能な結果を作る。</p><p>最初に利用者の目的、成功状態、失敗状態、確認する証拠を記録する。美しさより、利用者が次の行動を迷わず見つけられるかを確認する。</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="デザイン哲学: 画面は利用者の仕事を支える契約である">
     <title>デザイン哲学: 画面は利用者の仕事を支える契約である</title>
@@ -56,11 +56,11 @@ components:
 acceptance:
   - one-primary-action
   - keyboard-reachable
-  - semantic-tokens-only</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+  - semantic-tokens-only</code></pre><button class="copy-btn" aria-label="コードをコピー">コピー</button></div>
 <h2 id="design-guides">デザインガイド: 余白・階層・文言・レスポンシブ</h2><p>デザインガイドは好みを抑えるためではなく、複数の人と画面が同じ仕事を一貫して完了するための作業言語である。余白は関係を示し、見出し・本文・補助文は読む順序を作る。</p><p>新しい画面は既存規則を複製し、必要な差だけを記録する。根拠のない余白、固定幅、曖昧なボタン文言を増やさない。</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="デザインガイド: 余白・階層・文言・レスポンシブ"><title>デザインガイド: 余白・階層・文言・レスポンシブ</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">利用者タスク → 情報階層 → 余白・文言規則 → 画面確認</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>
-<text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">デザインガイド: 余白・階層・文言・レスポンシブ</text></svg></div><table><thead><tr><th>Element</th><th>Rule</th></tr></thead><tbody><tr><td>余白</td><td>近い関係には小さい余白を使う。</td></tr><tr><td>階層</td><td>役割別のサイズと太さを使う。</td></tr><tr><td>文言</td><td>行動と結果を先に伝える。</td></tr><tr><td>レスポンシブ</td><td>柔軟な幅と優先順位の再配置を使う。</td></tr></tbody></table><div class="flow-box"><strong>Guide:</strong> 利用者タスク → 情報階層 → 余白・文言規則 → 画面確認</div>
+<text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">デザインガイド: 余白・階層・文言・レスポンシブ</text></svg></div><table><thead><tr><th>要素</th><th>規則</th></tr></thead><tbody><tr><td>余白</td><td>近い関係には小さい余白を使う。</td></tr><tr><td>階層</td><td>役割別のサイズと太さを使う。</td></tr><tr><td>文言</td><td>行動と結果を先に伝える。</td></tr><tr><td>レスポンシブ</td><td>柔軟な幅と優先順位の再配置を使う。</td></tr></tbody></table><div class="flow-box"><strong>ガイド:</strong> 利用者タスク → 情報階層 → 余白・文言規則 → 画面確認</div>
 <h2 id="color-system">カラーシステムとアクセシビリティ</h2>
 <p>カラーシステムはパレット集ではなく、意味を伝える契約である。原始パレットは色の段階だけを提供し、画面では<code>text</code>、<code>surface</code>、<code>border</code>、<code>action</code>、<code>success</code>、<code>warning</code>、<code>error</code>のような意味トークンを使う。これによりブランド色やダークモードが変わっても、画面ごとに失敗・警告・完了の意味を作り直さない。</p><p>アクセシビリティはカラーシステムの検証条件である。成功、エラー、選択を色だけで伝えず、文章、アイコン、枠線、パターンを組み合わせる。文字、アイコン、フォーカスリング、入力エラー境界をライト・ダーク両方で確認する。</p>
 <div class="diagram-frame"><svg viewBox="0 0 640 170" width="100%" role="img" aria-label="カラートークンとアクセシビリティ確認の流れ">
@@ -75,7 +75,7 @@ acceptance:
 <text x="20" y="32" font-size="13" font-weight="700" fill="var(--text)">カラートークンとアクセシビリティ確認の流れ</text>
 <defs><marker id="color-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
 </svg></div>
-<table><thead><tr><th>Layer</th><th>Purpose</th></tr></thead><tbody><tr><td>原始パレット</td><td>色の段階だけを定義する。</td></tr><tr><td>意味トークン</td><td>文字、面、境界、行動、状態の役割を表す。</td></tr><tr><td>部品トークン</td><td>ボタン、入力欄、通知の状態を定義する。</td></tr><tr><td>アクセシビリティ確認</td><td>色以外の手掛かり、対比、フォーカスを確認する。</td></tr></tbody></table>
+<table><thead><tr><th>階層</th><th>目的</th></tr></thead><tbody><tr><td>原始パレット</td><td>色の段階だけを定義する。</td></tr><tr><td>意味トークン</td><td>文字、面、境界、行動、状態の役割を表す。</td></tr><tr><td>部品トークン</td><td>ボタン、入力欄、通知の状態を定義する。</td></tr><tr><td>アクセシビリティ確認</td><td>色以外の手掛かり、対比、フォーカスを確認する。</td></tr></tbody></table>
 <div class="flow-box"><strong>Standard:</strong> 原始パレット → 意味トークン → 部品状態 → ライト・ダーク確認</div>
 <h3>状態色の確認演習</h3><p>AIには生の色値ではなく意味トークンだけを使うよう依頼する。一画面で通常、hover、focus、disabled、errorを確認し、色を除いても状態と次の行動が分かるかを確認する。</p>
 <div class="code-block"><pre><code>{
@@ -85,11 +85,11 @@ acceptance:
     "status-error": { "$value": "#cf222e", "$type": "color" },
     "focus-ring": { "$value": "{color.action-primary}", "$type": "color" }
   }
-}</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div>
+}</code></pre><button class="copy-btn" aria-label="コードをコピー">コピー</button></div>
 <h2 id="typography">タイポグラフィとフォントシステム</h2><p>フォントは装飾ではなく、読む速度と情報階層を作るインターフェースである。本文、見出し、補助文、コードの役割を分け、family、weight、size、line-height、letter-spacingをトークンで管理する。</p><p>Webフォントが遅延・失敗しても読めなければならない。fallback、コード用等幅書体、長い翻訳の折返し、表とボタンの可読性を確認する。</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="タイポグラフィとフォントシステム"><title>タイポグラフィとフォントシステム</title>
 <text x="20" y="26" font-size="13" font-weight="700" fill="var(--text)">フォント役割 → タイプトークン → 多言語fallback → 可読性確認</text>
 <rect x="20" y="48" width="600" height="38" rx="10" fill="var(--bg-info)" stroke="var(--border)"/>
-<text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">タイポグラフィとフォントシステム</text></svg></div><table><thead><tr><th>Element</th><th>Rule</th></tr></thead><tbody><tr><td>本文</td><td>読みやすいサイズと行間を保つ。</td></tr><tr><td>見出し</td><td>サイズと太さで構造を示す。</td></tr><tr><td>コード</td><td>等幅書体と折返し規則を使う。</td></tr><tr><td>fallback</td><td>文字対応と読込失敗を考慮する。</td></tr></tbody></table><div class="flow-box"><strong>Guide:</strong> フォント役割 → タイプトークン → 多言語fallback → 可読性確認</div>
+<text x="320" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">タイポグラフィとフォントシステム</text></svg></div><table><thead><tr><th>要素</th><th>規則</th></tr></thead><tbody><tr><td>本文</td><td>読みやすいサイズと行間を保つ。</td></tr><tr><td>見出し</td><td>サイズと太さで構造を示す。</td></tr><tr><td>コード</td><td>等幅書体と折返し規則を使う。</td></tr><tr><td>fallback</td><td>文字対応と読込失敗を考慮する。</td></tr></tbody></table><div class="flow-box"><strong>ガイド:</strong> フォント役割 → タイプトークン → 多言語fallback → 可読性確認</div>
 <h2 id="components">標準コンポーネントと標準画面</h2><p>ボタン、入力欄、カード、表、通知は部品である。リスト、詳細、作成、確認、エラー、空状態は部品を組み合わせた画面パターンである。部品だけを標準化すると、読み込み、空、権限なし、保存失敗が不統一になる。</p><p>各部品には目的、変形、状態、アクセシブルな名前を記録する。各画面には開始条件、次の行動、成功・失敗・待機状態、証拠を記録する。</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="標準コンポーネントと標準画面">
     <title>標準コンポーネントと標準画面</title>

@@ -149,32 +149,63 @@
     ④ Haga clic en <strong>"Sí"</strong> cuando aparezca el aviso de Control de Cuentas de Usuario (UAC).<br>
     Si la barra de título muestra algo como <code>Administrador: Windows PowerShell</code>, lo abriste correctamente. Algunos pasos, como las instalaciones de winget, pueden fallar o saltarse silenciosamente sin privilegios de administrador.
   </div>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-cd ./setup
-powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
-# Flags opcionales: -WSL2, -WezTerm, -Docker, -Force (reinstalar herramientas aunque ya estén presentes)</pre>
+  <p>Primero clone desde el directorio de trabajo padre. Si <code>setup</code> ya existe o falla el clon, deténgase e inspeccione la ruta y los archivos existentes. No sobrescriba ni ejecute scripts existentes.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Compruebe el remoto y el estado con estos comandos. Continúe solo después de confirmar que es el repositorio confiable 5throck/setup y revisar si hay cambios inesperados.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Entre en el repositorio verificado.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Ejecute el instalador.</p>
+<div style="position:relative">
+  <pre class="code-block">powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</pre>
   <button class="copy-btn">Copiar</button>
 </div>
   <p>Después de que el script termine, cierra completamente y vuelve a abrir su terminal para que los cambios de PATH surtan efecto.</p>
 
   <h3>Instalación en macOS / Linux</h3>
   <p>Clona el repositorio <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> con el comando de abajo. Ejecuta setup-mac.sh en macOS y setup-linux.sh en Linux; ambos soportan los flags opcionales <code>--wezterm</code> y <code>--docker</code>.</p>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-
-# macOS
-cd ./setup && bash setup-mac.sh
-
-# Linux
-cd ./setup && bash setup-linux.sh</pre>
+  <p>Primero clone desde el directorio de trabajo padre. Si <code>setup</code> ya existe o falla el clon, deténgase e inspeccione la ruta y los archivos existentes. No sobrescriba ni ejecute scripts existentes.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Compruebe el remoto y el estado con estos comandos. Continúe solo después de confirmar que es el repositorio confiable 5throck/setup y revisar si hay cambios inesperados.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Entre en el repositorio verificado.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Ejecute el instalador. macOS:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-mac.sh</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+<p>Ejecute el instalador. Linux:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-linux.sh</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 
   <h3>Verificar la Instalación</h3>
   <p>Independientemente del sistema operativo, ejecutar setup-common.ts con <code>bun</code> imprime una tabla de verificación que muestra el estado de la instalación. Una vez que cada elemento muestre ✅, estás listo para comenzar la práctica de abajo.</p>
   <div style="position:relative">
-  <pre class="code-block">cd ./setup && bun setup-common.ts</pre>
+  <p>Si ha reabierto la terminal, primero cambie al directorio <code>setup</code> clonado.</p>
+  <pre class="code-block">bun setup-common.ts</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 

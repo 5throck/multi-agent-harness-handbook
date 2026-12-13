@@ -166,7 +166,7 @@ bun scripts/list-template-versions.ts</pre>
             <strong>スキャフォールドされたプロジェクト構造を探索する</strong>
             <p>生成されたプロジェクトディレクトリの全体構造を確認します。エージェント定義ファイル、<code>docs/context.md</code>のPhase設定、<code>AGENTS.md</code>のロスターに注目して、co-consultがどのようにPhase 0〜6のコンサルティングワークフローを構築しているかを理解します。</p>
             <div style="position:relative">
-              <pre class="code-block">cd physical-ai-market-research
+              <pre class="code-block">cd Projects/physical-ai-market-research
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">Copy</button>
             </div>
@@ -307,6 +307,11 @@ cat docs/reports/*.md   # Review the generated report</pre>
             <strong>co-deckで韓国料理グローバル化デッキプロジェクトをスキャフォールドする</strong>
             <p>G-1で使用した同じワークスペースで、今度は<code>co-deck</code>Variantでプレゼンプロジェクトを作成します。</p>
             <div style="position:relative">
+              <p>G-1プロジェクトルートにいる場合に実行してworkspaceルートに戻る。すでにworkspaceルートなら省略する。</p>
+              <pre class="code-block">cd ../..</pre>
+              <button class="copy-btn">Copy</button>
+            </div>
+            <div style="position:relative">
               <pre class="code-block">bun scripts/new-project.ts "korean-cuisine-globalization" --variant co-deck</pre>
               <button class="copy-btn">Copy</button>
             </div>
@@ -317,7 +322,7 @@ cat docs/reports/*.md   # Review the generated report</pre>
             <strong>スキャフォールドされたプロジェクト構造を探索する</strong>
             <p>co-consultプロジェクト（<code>physical-ai-market-research/</code>）と並べて開き、構造を比較します。エージェント数、Phase（Stage）構成、専門スキルリストがどのように異なるかを確認します。</p>
             <div style="position:relative">
-              <pre class="code-block">cd korean-cuisine-globalization
+              <pre class="code-block">cd Projects/korean-cuisine-globalization
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">Copy</button>
             </div>

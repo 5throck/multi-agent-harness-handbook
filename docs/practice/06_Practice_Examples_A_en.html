@@ -145,32 +145,63 @@
     ④ When the User Account Control (UAC) prompt appears, click <strong>"Yes"</strong> to approve.<br>
     If the title bar shows something like <code>Administrator: Windows PowerShell</code>, you've opened it correctly. Some steps, like winget installs, may error out or silently skip without administrator privileges.
   </div>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-cd ./setup
-powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
-# Optional flags: -WSL2, -WezTerm, -Docker, -Force (reinstall tools even if already installed)</pre>
+  <p>First clone from the parent working directory. If <code>setup</code> already exists or cloning fails, stop and inspect the path and existing files. Do not overwrite or run an existing script.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Use these commands to inspect the remote and status. Continue only after confirming it is the trusted 5throck/setup repository and checking for unexpected changes.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Enter the verified repository.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Run the installer.</p>
+<div style="position:relative">
+  <pre class="code-block">powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</pre>
   <button class="copy-btn">Copy</button>
 </div>
   <p>After the script finishes, you must fully close and reopen your terminal for the PATH changes to take effect.</p>
 
   <h3>Installing on macOS / Linux</h3>
   <p>Clone the <a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a> repository with the command below. On macOS, run setup-mac.sh; on Linux, run setup-linux.sh. Both support the optional <code>--wezterm</code> and <code>--docker</code> flags.</p>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-
-# macOS
-cd ./setup && bash setup-mac.sh
-
-# Linux
-cd ./setup && bash setup-linux.sh</pre>
+  <p>First clone from the parent working directory. If <code>setup</code> already exists or cloning fails, stop and inspect the path and existing files. Do not overwrite or run an existing script.</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Use these commands to inspect the remote and status. Continue only after confirming it is the trusted 5throck/setup repository and checking for unexpected changes.</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Enter the verified repository.</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Run the installer. macOS:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-mac.sh</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+<p>Run the installer. Linux:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-linux.sh</pre>
   <button class="copy-btn">Copy</button>
 </div>
 
   <h3>Verifying the Installation</h3>
   <p>Regardless of your OS, running setup-common.ts with <code>bun</code> prints a checklist table showing your installation status. If every item shows ✅, you're ready to proceed with the exercises below.</p>
   <div style="position:relative">
-  <pre class="code-block">cd ./setup && bun setup-common.ts</pre>
+  <p>If you reopened the terminal, first change to the cloned <code>setup</code> directory.</p>
+  <pre class="code-block">bun setup-common.ts</pre>
   <button class="copy-btn">Copy</button>
 </div>
 

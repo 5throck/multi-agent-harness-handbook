@@ -166,7 +166,7 @@ bun scripts/list-template-versions.ts</pre>
             <strong>스캐폴딩된 프로젝트 구조 살펴보기</strong>
             <p>생성된 프로젝트 디렉토리의 전체 구조를 확인한다. 에이전트 정의 파일, <code>docs/context.md</code>의 Phase 구성, <code>AGENTS.md</code>의 로스터를 중심으로 co-consult가 어떻게 Phase 0~6 컨설팅 워크플로우를 구성하는지 파악한다.</p>
             <div style="position:relative">
-              <pre class="code-block">cd physical-ai-market-research
+              <pre class="code-block">cd Projects/physical-ai-market-research
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">복사</button>
             </div>
@@ -307,6 +307,11 @@ cat docs/reports/*.md   # 산출된 보고서 확인</pre>
             <strong>co-deck로 한식 세계화 발표자료 프로젝트 스캐폴딩</strong>
             <p>G-1에서 사용한 것과 동일한 워크스페이스에서, 이번에는 <code>co-deck</code> 베리언트(variant)로 발표자료 프로젝트를 생성한다.</p>
             <div style="position:relative">
+              <p>G-1 프로젝트 루트에 있다면 이 명령으로 workspace root로 돌아간다. 이미 workspace root에 있다면 이 명령을 건너뛴다.</p>
+              <pre class="code-block">cd ../..</pre>
+              <button class="copy-btn">복사</button>
+            </div>
+            <div style="position:relative">
               <pre class="code-block">bun scripts/new-project.ts "korean-cuisine-globalization" --variant co-deck</pre>
               <button class="copy-btn">복사</button>
             </div>
@@ -317,7 +322,7 @@ cat docs/reports/*.md   # 산출된 보고서 확인</pre>
             <strong>스캐폴딩된 프로젝트 구조 살펴보기</strong>
             <p>co-consult 프로젝트(<code>physical-ai-market-research/</code>)와 나란히 열어 구조를 비교한다. 에이전트 수, Phase(Stage) 구성, 전문 스킬 목록이 어떻게 다른지 확인한다.</p>
             <div style="position:relative">
-              <pre class="code-block">cd korean-cuisine-globalization
+              <pre class="code-block">cd Projects/korean-cuisine-globalization
 find . -maxdepth 3 -type f | head -40</pre>
               <button class="copy-btn">복사</button>
             </div>

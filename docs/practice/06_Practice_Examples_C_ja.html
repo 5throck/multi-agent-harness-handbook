@@ -149,32 +149,63 @@
     ④ ユーザーアカウント制御(UAC)のウィンドウが表示されたら<strong>「はい」</strong>を押して承認する。<br>
     ウィンドウのタイトルバーに<code>管理者: Windows PowerShell</code>のように「管理者」が付いていれば正しく開けている。wingetインストールなど一部の手順は管理者権限なしで実行するとエラーになったり、静かにスキップされたりすることがある。
   </div>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-cd ./setup
-powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1
-# オプション: -WSL2, -WezTerm, -Docker, -Force (インストール済みツールも再インストール)</pre>
+  <p>まず親作業ディレクトリでクローンする。<code>setup</code>が既にある場合やクローンに失敗した場合は中止し、パスと既存ファイルを確認する。上書きや既存スクリプトの実行はしない。</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>次のコマンドでremoteと状態を確認する。信頼する5throck/setupリポジトリで、予期しない変更がないと確認してから続行する。</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>確認したリポジトリに移動する。</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>インストーラーを実行する。</p>
+<div style="position:relative">
+  <pre class="code-block">powershell -ExecutionPolicy Bypass -File .\setup-windows.ps1</pre>
   <button class="copy-btn">コピー</button>
 </div>
   <p>スクリプトが終わったらターミナルを完全に閉じてから開き直さないと、PATHの変更が反映されない。</p>
 
   <h3>macOS / Linuxでのインストール</h3>
   <p>以下のコマンドで<a href="https://github.com/5throck/setup" target="_blank">5throck/setup</a>リポジトリをクローンして使う。macOSはsetup-mac.sh、Linuxはsetup-linux.shを実行し、両方とも<code>--wezterm</code>、<code>--docker</code>の任意フラグをサポートする。</p>
-  <div style="position:relative">
-  <pre class="code-block">git clone https://github.com/5throck/setup.git
-
-# macOS
-cd ./setup && bash setup-mac.sh
-
-# Linux
-cd ./setup && bash setup-linux.sh</pre>
+  <p>まず親作業ディレクトリでクローンする。<code>setup</code>が既にある場合やクローンに失敗した場合は中止し、パスと既存ファイルを確認する。上書きや既存スクリプトの実行はしない。</p>
+<div style="position:relative">
+  <pre class="code-block">git clone https://github.com/5throck/setup.git</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>次のコマンドでremoteと状態を確認する。信頼する5throck/setupリポジトリで、予期しない変更がないと確認してから続行する。</p>
+<div style="position:relative">
+  <pre class="code-block">git -C ./setup remote -v
+git -C ./setup status --short</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>確認したリポジトリに移動する。</p>
+<div style="position:relative">
+  <pre class="code-block">cd ./setup</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>インストーラーを実行する。 macOS:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-mac.sh</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+<p>インストーラーを実行する。 Linux:</p>
+<div style="position:relative">
+  <pre class="code-block">bash setup-linux.sh</pre>
   <button class="copy-btn">コピー</button>
 </div>
 
   <h3>インストールの検証</h3>
   <p>OSに関係なくsetup-common.tsを<code>bun</code>で実行すると、インストール状況を点検するチェックリスト表が出力される。すべての項目が✅で表示されれば、以下の実習を進める準備が整ったということ。</p>
   <div style="position:relative">
-  <pre class="code-block">cd ./setup && bun setup-common.ts</pre>
+  <p>ターミナルを開き直した場合は、まずクローンした<code>setup</code>ディレクトリへ移動する。</p>
+  <pre class="code-block">bun setup-common.ts</pre>
   <button class="copy-btn">コピー</button>
 </div>
 

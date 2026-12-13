@@ -581,21 +581,21 @@ EOF</pre>
             <div class="step-content">
               <strong>② 複合的な要求 — writer役割とreviewer役割を2つの観点で順次組み合わせる</strong>
               <div style="position:relative">
-                <pre class="code-block">draft2.txtに「週4日勤務制」というテーマで新しい下書きを書いて。下書きが完了したら、その下書きを文法の観点と論理の観点の2つでそれぞれ検討して。Codexは同時実行をサポートしないので、1つの観点ずつ順番に進めて。</pre>
+                <pre class="code-block">週4日勤務制をテーマに draft2.txt に新しい下書きを作成してください。下書きができたら文法と論理をそれぞれ確認してください。独立した2つのレビューの実行方法は環境と方針に従って選んでください。</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                今回はPMが<code>agents/writer.md</code>を参照して下書きを書いた後、<code>agents/reviewer.md</code>に切り替えて「文法の観点」で1回、続けて「論理の観点」で再度1回 — 同じ役割を異なる指示で2回順次遂行する。Claude/Antigravityの「ファンアウト(同時並列検討)」とは異なり、Codexではこれが常に<strong>順次的な2回反復</strong>として現れる — 同じ2つの役割で①とはまったく異なる形のワークフローが作られたという点は同じである。
+                下書きができたら reviewer 役割で文法と論理を確認する。順次実行または許可された並列委任を選べる。
               </div>
             </div>
           </li>
         </ol>
         <div class="tip-box">
-          ①と②を並べて比較すると、「役割名簿(<code>agents/</code>にどの役割を定義しておいたか)」と「今回の作業に実際に使われる構成(どの役割を何回、どの順序で参照するか)」が異なる層であることがはっきりする。前者はワークスペースに事前に固定されているが、後者はリクエストごとにPMが新しく決定する — ただしCodexは常に順次的にしか決定できないという制約がある。
+          役割一覧と実際のタスクで選ぶ構成は異なる。依存関係と権限を確認して順次または並列実行を選ぶ。
         </div>
         <p class="text-dim" style="margin-top:10px;"><strong>Codex CLIでも完全に同じく</strong> — 同じ<code>agents/writer.md</code>/<code>agents/reviewer.md</code>をそのまま使い、ターミナルで①②の文章をそのまま貼り付ければ同じく動作する。</p>
         <div class="warning-box">
-          <strong>よくある失敗</strong> — ②で「同時に検討して」と要求すると、PMが実際には順次処理しているにもかかわらず、「同時に」という表現のせいで結果を一括してまとめて報告することがある。Codexでは常に「順番に」「1つの観点ずつ」のような表現で順次性を明示することが、結果を予測可能にする。
+          結果を分けて確認する。並列実行の可否は環境と方針による。同じファイルへの同時書き込みを避ける。
         </div>
       </div>
 

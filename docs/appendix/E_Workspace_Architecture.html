@@ -27,7 +27,7 @@
   <h1>부록 E · 통합 아키텍처 지도 — L0~L3 · 백포팅 · 티켓 · co-workspace</h1>
   <p class="lead">워크스페이스 전체를 한 장으로 보는 지도다. 배포·업그레이드와 역방향 흐름, 티켓, co-workspace, 허브-스포크 서비스 토폴로지를 색으로 구분해 읽는다.</p>
   <div class="keypoints"><div class="kp-title">이 장에서 다루는 내용</div><ul><li>L0→L3 배포·업그레이드</li><li>백포팅·upstream 요청</li><li>티켓과 co-workspace</li><li>놓치기 쉬운 8가지</li></ul></div>
-  <h2 id="map">지도 전체 보기</h2><p>L0 루트가 유일한 편집 위치이고, L1 common → L2 변형 → L3 프로젝트로는 복사로만 내려간다. 반대로 L3의 재사용 가능한 작업은 백포팅·승격으로, 문제는 upstream 요청으로 올라온다.</p>
+  <h2 id="map">지도 전체 보기</h2><p>L0는 공통 자산의 원본이며 L1 common, L2 변형과 L3 프로젝트는 각자 소유한 파일을 편집할 수 있다. 상위 변경은 해당 전파·업그레이드 절차로 적용된다. 반대로 L3의 재사용 가능한 작업은 백포팅·승격으로, 문제는 upstream 요청으로 올라온다.</p>
   <div class="diagram-frame zoom-wrap" data-zoom><svg viewBox="0 0 2600 2390" width="100%" role="img" aria-label="L0 루트에서 L1 common, L2 변형, L3 프로젝트로 이어지는 배포·업그레이드 흐름과 백포팅, upstream 요청, 티켓 상태, co-workspace 파이프라인, 거버넌스 제어면을 한 장에 담은 통합 아키텍처 다이어그램, 허브-스포크 서비스 토폴로지 밴드 포함" lang="ko" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Helvetica,Arial,sans-serif">
 <title>ai_workspace 통합 아키텍처 — 허브-스포크 서비스 토폴로지 포함</title>
 <desc>L0 workspace root에서 L1 templates/common, L2 templates/co-* 변형, L3 Projects/co-* 인스턴스로 이어지는 배포와 업그레이드 흐름, 백포팅 승격 upstream 요청의 역방향 흐름, 티켓 상태 기계, co-workspace 프로비저닝 파이프라인, 거버넌스 제어면을 한 장에 보여주는 아키텍처 다이어그램. 서비스 토폴로지 밴드는 co-develop·co-design·co-security·co-work 허브 4곳과 L2·L3 스포크 집합의 허브-스포크 위상과 위임 티켓 경로(ADR-0103)를 보여준다.</desc>
@@ -91,7 +91,7 @@
 <text x="196" y="350" font-size="14" fill="#424a53">Fork Model (ADR-0031) — 위에서 아래로 한 번 복사, 자동 동기화 없음</text>
 <rect x="60" y="410" width="470" height="260" rx="14" fill="#eaf3ff" stroke="#1f6feb" stroke-width="3"/>
 <text x="78" y="444" font-size="21" fill="#0550ae" font-weight="700">L0 · workspace root</text>
-<text x="78" y="468" font-size="14" fill="#424a53">유일한 편집 위치 (진실의 원천)</text>
+<text x="78" y="468" font-size="14" fill="#424a53">공통 자산의 원본</text>
 <rect x="78" y="488" width="119" height="28" rx="14" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
 <text x="87" y="507" font-size="14" fill="#1f2328">scripts/ ≈150</text>
 <rect x="205" y="488" width="112" height="28" rx="14" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>

@@ -27,7 +27,7 @@
   <h1>Apéndice E · Mapa de arquitectura integrada — L0–L3, backporting, tickets, co-workspace</h1>
   <p class="lead">Un mapa de todo el workspace. Los colores separan distribución y actualización, flujos inversos, tickets, co-workspace y la topología de servicios hub-and-spoke.</p>
   <div class="keypoints"><div class="kp-title">En este capítulo</div><ul><li>Distribución y actualización L0→L3</li><li>Backporting y solicitudes upstream</li><li>Tickets y co-workspace</li><li>Ocho puntos fáciles de pasar por alto</li></ul></div>
-  <h2 id="map">El mapa completo</h2><p>L0 raíz es el único lugar de edición y el contenido baja a L1 common, las variantes L2 y los proyectos L3 solo por copia. En sentido contrario, el trabajo reutilizable de L3 vuelve mediante backporting o promoción, y los problemas vuelven como solicitudes upstream.</p>
+  <h2 id="map">El mapa completo</h2><p>L0 contiene las fuentes comunes; L1 common, las variantes L2 y los proyectos L3 pueden editar sus propios archivos. Los cambios superiores se adoptan mediante los procedimientos correspondientes de distribución y actualización. En sentido contrario, el trabajo reutilizable de L3 vuelve mediante backporting o promoción, y los problemas vuelven como solicitudes upstream.</p>
   <div class="diagram-frame zoom-wrap" data-zoom><svg viewBox="0 0 2600 2390" width="100%" role="img" aria-label="Diagrama de arquitectura integrada: flujo de distribución y actualización de la raíz L0 a L1 common, variantes L2 y proyectos L3, más backporting, solicitudes upstream, máquina de estados de tickets, pipeline de co-workspace y plano de gobernanza, incluye la banda de topología de servicios hub-and-spoke" lang="es" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Helvetica,Arial,sans-serif">
 <title>Arquitectura integrada de ai_workspace — incluye topología de servicios hub-and-spoke</title>
 <desc>Diagrama de arquitectura en una página: el flujo de distribución y actualización desde la raíz L0 workspace hacia L1 templates/common, las variantes L2 templates/co-* y las instancias L3 Projects/co-*; los flujos inversos de backporting, promoción y solicitudes upstream; la máquina de estados de tickets; el pipeline de aprovisionamiento de co-workspace; y el plano de control de gobernanza. La banda de topología de servicios muestra la topología hub-and-spoke de los hubs co-develop, co-design, co-security y co-work y del grupo agregado de spokes L2/L3, con la ruta de tickets de delegación (ADR-0103).</desc>
@@ -91,7 +91,7 @@
 <text x="224" y="350" font-size="14" fill="#424a53">Fork Model (ADR-0031) — se copia hacia abajo una vez, sin sincronización automática</text>
 <rect x="60" y="410" width="470" height="260" rx="14" fill="#eaf3ff" stroke="#1f6feb" stroke-width="3"/>
 <text x="78" y="444" font-size="21" fill="#0550ae" font-weight="700">L0 · workspace root</text>
-<text x="78" y="468" font-size="14" fill="#424a53">Único lugar de edición (fuente de verdad)</text>
+<text x="78" y="468" font-size="14" fill="#424a53">Fuente de activos comunes</text>
 <rect x="78" y="488" width="119" height="28" rx="14" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
 <text x="87" y="507" font-size="14" fill="#1f2328">scripts/ ≈150</text>
 <rect x="205" y="488" width="112" height="28" rx="14" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>

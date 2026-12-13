@@ -581,21 +581,21 @@ EOF</pre>
             <div class="step-content">
               <strong>② Una Solicitud Compuesta — Combinando el Rol writer y el Rol reviewer Secuencialmente desde Dos Ángulos</strong>
               <div style="position:relative">
-                <pre class="code-block">Escribe un nuevo borrador en draft2.txt sobre el tema 'la semana laboral de cuatro días'. Una vez hecho el borrador, revísalo una vez desde un ángulo gramatical y una vez desde un ángulo lógico. Como Codex no soporta ejecución concurrente, avanza un ángulo a la vez en secuencia.</pre>
+                <pre class="code-block">Escriba un borrador nuevo en draft2.txt sobre la semana laboral de cuatro días. Cuando esté listo, revíselo desde las perspectivas de gramática y lógica. Elija cómo ejecutar las dos revisiones independientes según el entorno y la política.</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                Esta vez el PM referencia <code>agents/writer.md</code> para escribir el borrador, luego cambia a <code>agents/reviewer.md</code> y lo ejecuta dos veces secuencialmente bajo instrucciones diferentes — una vez como "ángulo gramatical" y una vez como "ángulo lógico". A diferencia del "fan-out" (revisión paralela simultánea) de Claude/Antigravity, en Codex esto siempre aparece como una <strong>repetición secuencial de 2x</strong> — los mismos dos roles aún producen una forma de flujo de trabajo completamente diferente de ①, tal como en el caso de Claude/Antigravity.
+                Una vez listo el borrador, revise la gramática y la lógica con el rol reviewer. Puede elegir ejecución secuencial o delegación paralela permitida.
               </div>
             </div>
           </li>
         </ol>
         <div class="tip-box">
-          Comparar ① y ② lado a lado deja claro que "el plantel de roles (qué roles están definidos bajo <code>agents/</code>)" y "la composición realmente usada para esta tarea (qué rol se referencia cuántas veces, en qué orden)" son dos capas diferentes. La primera está fijada de antemano en el espacio de trabajo, pero la segunda se decide de nuevo por el PM en cada solicitud — con la restricción de que en Codex siempre se decide secuencialmente.
+          La lista de roles y la composición elegida para una tarea son distintas. Compruebe dependencias y permisos al elegir ejecución secuencial o paralela.
         </div>
         <p class="text-dim" style="margin-top:10px;"><strong>Idéntico en Codex CLI</strong> — usando los mismos <code>agents/writer.md</code>/<code>agents/reviewer.md</code>, pegar las oraciones de ①② en una terminal se comporta de la misma manera.</p>
         <div class="warning-box">
-          <strong>Fallo Común</strong> — incluso cuando el PM maneja ② secuencialmente por debajo, pedir "revisarlos al mismo tiempo" puede hacer que reporte los resultados agrupados como si se hubieran hecho simultáneamente. En Codex, una redacción explícita como "en orden" o "un ángulo a la vez" mantiene el resultado predecible.
+          Compruebe los resultados por separado. El paralelismo depende del entorno y la política; evite escrituras simultáneas en el mismo archivo.
         </div>
       </div>
 

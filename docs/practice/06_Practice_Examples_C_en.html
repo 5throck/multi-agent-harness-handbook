@@ -581,21 +581,21 @@ EOF</pre>
             <div class="step-content">
               <strong>② A Compound Request — Combining the writer Role and the reviewer Role Sequentially From Two Angles</strong>
               <div style="position:relative">
-                <pre class="code-block">Write a new draft in draft2.txt on the topic 'the four-day workweek.' Once the draft is done, review it once from a grammar angle and once from a logic angle. Since Codex doesn't support concurrent execution, go through one angle at a time in sequence.</pre>
+                <pre class="code-block">Write a new draft in draft2.txt on the topic of the four-day workweek. Once the draft is ready, review it for grammar and logic. Choose how to run the two independent reviews according to the environment and policy.</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                This time the PM references <code>agents/writer.md</code> to write the draft, then switches to <code>agents/reviewer.md</code> and performs it twice sequentially under different instructions — once as a "grammar angle" and once as a "logic angle." Unlike Claude/Antigravity's "fan-out" (simultaneous parallel review), on Codex this always shows up as a <strong>sequential 2x repetition</strong> — the same two roles still produce a workflow shape completely different from ①, just like the Claude/Antigravity case.
+                After the draft is ready, review grammar and logic using the reviewer role. Choose sequential execution or permitted parallel delegation.
               </div>
             </div>
           </li>
         </ol>
         <div class="tip-box">
-          Comparing ① and ② side by side makes clear that "the role roster (which roles are defined under <code>agents/</code>)" and "the composition actually used for this task (which role gets referenced how many times, in what order)" are two different layers. The former is fixed in the workspace ahead of time, but the latter is decided fresh by the PM for every request — with the constraint that on Codex it is always decided sequentially.
+          The role roster and the composition selected for a task are distinct. Check dependencies and permissions when choosing sequential or parallel execution.
         </div>
         <p class="text-dim" style="margin-top:10px;"><strong>Identical on Codex CLI</strong> — using the same <code>agents/writer.md</code>/<code>agents/reviewer.md</code>, pasting the sentences from ①② into a terminal behaves the same way.</p>
         <div class="warning-box">
-          <strong>Common Failure</strong> — even when the PM handles ② sequentially under the hood, asking to "review them at the same time" can make it report the results lumped together as if done simultaneously. On Codex, explicit wording like "in order" or "one angle at a time" keeps the result predictable.
+          Check the results separately. Parallel availability depends on the environment and policy; avoid concurrent writes to the same file.
         </div>
       </div>
 

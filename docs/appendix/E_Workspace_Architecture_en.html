@@ -27,7 +27,7 @@
   <h1>Appendix E · Integrated Architecture Map — L0–L3, Backporting, Tickets, co-workspace</h1>
   <p class="lead">One map of the whole workspace. Colors separate distribution and upgrade, reverse flows, tickets, co-workspace, and the hub-and-spoke service topology.</p>
   <div class="keypoints"><div class="kp-title">In this chapter</div><ul><li>L0→L3 distribution and upgrade</li><li>Backporting and upstream requests</li><li>Tickets and co-workspace</li><li>Eight easy-to-miss points</li></ul></div>
-  <h2 id="map">The whole map</h2><p>L0 root is the only place to edit, and content flows down to L1 common, L2 variants, and L3 projects by copying only. In the other direction, reusable L3 work returns through backporting or promotion, and problems return as upstream requests.</p>
+  <h2 id="map">The whole map</h2><p>L0 owns shared source assets; L1 common, L2 variants, and L3 projects can edit the files they own. Upstream changes follow the applicable distribution and upgrade procedures. In the other direction, reusable L3 work returns through backporting or promotion, and problems return as upstream requests.</p>
   <div class="diagram-frame zoom-wrap" data-zoom><svg viewBox="0 0 2600 2390" width="100%" role="img" aria-label="Integrated architecture diagram: distribution and upgrade flow from L0 root to L1 common, L2 variants, and L3 projects, plus backporting, upstream requests, the ticket state machine, the co-workspace pipeline, and the governance control plane, including the hub-and-spoke service-topology band" lang="en" font-family="'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',Helvetica,Arial,sans-serif">
 <title>ai_workspace Integrated Architecture — includes hub-and-spoke service topology</title>
 <desc>Architecture diagram on one page: the distribution and upgrade flow from the L0 workspace root to L1 templates/common, L2 templates/co-* variants and L3 Projects/co-* instances; the reverse flows of backporting, promotion and upstream requests; the ticket state machine; the co-workspace provisioning pipeline; and the governance control plane. The service-topology band shows the hub-and-spoke topology of the co-develop, co-design, co-security and co-work hubs and the aggregate L2/L3 spoke group, with the ADR-0103 delegation-ticket path.</desc>
@@ -91,7 +91,7 @@
 <text x="214" y="350" font-size="14" fill="#424a53">Fork Model (ADR-0031) — copied downward once, no automatic sync</text>
 <rect x="60" y="410" width="470" height="260" rx="14" fill="#eaf3ff" stroke="#1f6feb" stroke-width="3"/>
 <text x="78" y="444" font-size="21" fill="#0550ae" font-weight="700">L0 · workspace root</text>
-<text x="78" y="468" font-size="14" fill="#424a53">The only place to edit (source of truth)</text>
+<text x="78" y="468" font-size="14" fill="#424a53">Shared asset source of truth</text>
 <rect x="78" y="488" width="119" height="28" rx="14" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
 <text x="87" y="507" font-size="14" fill="#1f2328">scripts/ ≈150</text>
 <rect x="205" y="488" width="112" height="28" rx="14" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>

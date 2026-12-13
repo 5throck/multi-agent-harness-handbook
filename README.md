@@ -7,7 +7,7 @@ Welcome to the **Multi-Agent Harness Engineering Handbook**, an AI Workspace edu
 ## 🌐 Read the Handbook Live
 👉 **[Online Handbook & Educational Program](https://5throck.github.io/multi-agent-harness-handbook/)**
 
-> **Note:** The core online handbook site is primarily provided in Korean with multi-language navigation. Language-specific README files help guide global participants and contributors.
+> **Note:** The online handbook is available in Korean, English, Japanese, and Spanish via the in-page language switcher.
 
 ## 💻 Local Setup
 The workshop install scripts live in a separate repository, [5throck/setup](https://github.com/5throck/setup) — clone it directly rather than vendoring a copy here:
@@ -22,6 +22,7 @@ See the [Setup Guide](https://5throck.github.io/multi-agent-harness-handbook/set
 - **Ch. 1 · Introduction** — Why AI agent teams & modern AI workspace paradigms
 - **Ch. 2 · Harness Engineering** — Core concepts of multi-agent team orchestration
 - **Ch. 3 · Guardrails & Governance** — Permission models and security guardrails
+- **Design foundations and i18n** — Accessibility, design quality, and multilingual operations
 - **Ch. 6 · Multi-Agent Practice** — Hands-on with Claude Code, Claude Desktop App, Antigravity CLI, and Antigravity Desktop
 - **Ch. 7 · Introduction to `ai-workspace-standards`** — Standardization for AI agent environments
 - **Ch. 8 · Working with Existing Variants** — Reference patterns & practice
@@ -31,6 +32,8 @@ See the [Setup Guide](https://5throck.github.io/multi-agent-harness-handbook/set
 - **Ch. 12 · L3 Project Upgrade** — Scaling up agent capabilities in real-world projects
 - **Ch. 13 · Creating a New Variant (Phase A)** — Customizing agent harnesses
 - **Ch. 14 · Promoting a New Variant (Phase B)** — Production rollout & validation
+- **Domain operating model** — Turning template governance into operational practice
+- **Appendices A–E** — Governance enforcement, decision system, skill graph, Hermes Agents, and workspace architecture
 - **Ch. 16 · Capstone Project** — Designing your own AI agent workflow
 - **Common Reference** — Tool comparison: Claude Code / Claude Desktop App / Antigravity CLI / Antigravity
 - **FAQ** — Common errors, fixes, and troubleshooting
@@ -40,7 +43,7 @@ See the [Setup Guide](https://5throck.github.io/multi-agent-harness-handbook/set
 - **Lecture Guide** — Day-by-day schedule, agenda, and facilitator notes
 
 ## 🎯 Target Versions
-- Claude Code 2026-08 / Antigravity CLI 1.1.0+ / Antigravity 2.0 / `ai-workspace-standards` main (2026-09)
+- Examples reflect the handbook’s documented environment. Tool capabilities and workspace policies change; check the linked official documentation and the current [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) before applying them.
 
 ## 📜 License
 - **Handbook content**: [CC BY-NC-SA 4.0](LICENSE) (Attribution-NonCommercial-ShareAlike 4.0 International)

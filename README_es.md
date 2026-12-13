@@ -21,6 +21,7 @@ Consulta la [Guía de Instalación](https://5throck.github.io/multi-agent-harnes
 - **Cap. 1 · Introducción** — Por qué equipos de agentes de IA y paradigmas de AI Workspace
 - **Cap. 2 · Ingeniería de Harness** — Conceptos clave de orquestación de equipos multi-agente
 - **Cap. 3 · Guardarraíles y Modelos de Permisos** — Gobernanza y control de acceso de agentes
+- **Fundamentos de diseño e i18n** — Accesibilidad, calidad de diseño y operaciones multilingües
 - **Cap. 6 · Uso de Equipos Multi-Agente Basados en Harness** — Referencia y práctica con Claude / Antigravity
 - **Cap. 7 · Introducción a `ai-workspace-standards`** — Marco de estandarización para AI Workspace
 - **Cap. 8 · Uso de Variantes Existentes** — Patrones de referencia y práctica
@@ -30,6 +31,8 @@ Consulta la [Guía de Instalación](https://5throck.github.io/multi-agent-harnes
 - **Cap. 12 · Actualización de Proyectos L3** — Expansión de capacidades de agentes en proyectos reales
 - **Cap. 13 · Creación de una Nueva Variante (Fase A)** — Diseño de harness personalizado
 - **Cap. 14 · Promoción de una Nueva Variante (Fase B)** — Despliegue en producción y validación
+- **Modelo operativo de dominio** — De la gobernanza de plantillas a procedimientos operativos
+- **Apéndices A–E** — Aplicación de gobernanza, decisiones, grafo de skills, Hermes Agents y arquitectura del espacio de trabajo
 - **Cap. 16 · Proyecto Capstone** — Diseñando su propio flujo de trabajo
 - **Referencia Común** — Comparativa de herramientas: Claude Code / Claude Desktop App / Antigravity CLI / Antigravity
 - **Preguntas Frecuentes** — Errores comunes y soluciones
@@ -39,9 +42,7 @@ Consulta la [Guía de Instalación](https://5throck.github.io/multi-agent-harnes
 - **Guía del instructor** — Cronograma día por día, agenda y notas para el facilitador
 
 ## 🎯 Versiones Objetivo
-- Claude Code 2026-07
-- Antigravity CLI 1.1.0+ / Antigravity 2.0
-- `ai-workspace-standards` main (2026-07-08)
+- Los ejemplos reflejan el entorno descrito en el manual. Las funciones y las políticas pueden cambiar; consulta la documentación oficial y la versión actual de [`ai-workspace-standards`](https://github.com/5throck/ai-workspace-standards) antes de aplicarlas.
 
 ## 📜 Licencia
 - **Contenido del manual**: [CC BY-NC-SA 4.0](LICENSE) (Atribución-NoComercial-CompartirIgual 4.0 Internacional)

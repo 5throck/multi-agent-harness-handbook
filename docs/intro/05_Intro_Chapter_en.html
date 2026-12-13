@@ -121,16 +121,17 @@
 
   <h2 id="s2">The five core files</h2>
   <p>At the workspace root there are five core files that every project references in common.</p>
-  <p><code>CONSTITUTION.md</code> is the master shared standard, the document that should be read first at the start of any session. It defines the governance rules, PR workflow, and multi-agent architecture principles for the entire workspace. <code>CLAUDE.md</code> holds the concrete behavior for Claude Code/App (hooks, slash commands, agent dispatch rules), while <code>GEMINI.md</code> defines the equivalent behavior for Antigravity CLI/Desktop. <code>AGENTS.md</code> serves as the canonical roster of agents available across the entire workspace. This filename is the same as the open AGENTS.md standard introduced in Chapter 2, which is read in common by 30+ tools including Claude Code — though in this repository it also doubles as a more specific "agent registry and orchestration reference." The top of the file even states explicitly that "this file is not an instruction directed at AI tools, but a registry of human-defined roles."</p>
+  <p><code>CONSTITUTION.md</code> is the master shared standard, the document that should be read first at the start of any session. It defines the governance rules, PR workflow, and multi-agent architecture principles for the entire workspace. <code>CLAUDE.md</code> holds the concrete behavior for Claude Code/App (hooks, slash commands, agent dispatch rules), while <code>GEMINI.md</code> defines the equivalent behavior for Antigravity CLI/Desktop. <code>AGENTS.md</code> serves as the canonical roster of agents available across the entire workspace. This filename is the same as the open AGENTS.md standard introduced in Chapter 2, which is read in common by 30+ tools including Claude Code — though in this repository it also doubles as a more specific "agent registry and orchestration reference."</p>
   <p>In this workspace, AGENTS.md §0 is an exception: its PM bootstrap explicitly binds the current session.</p>
   <p>To summarize the relationship among these five files in one sentence: CONSTITUTION.md defines "what must be followed," CLAUDE.md/GEMINI.md/CODEX.md define "how that is executed on each platform," and AGENTS.md defines "who does the work."</p>
 
-  <p>An agent entry in AGENTS.md consists of the following fields. <strong>Concrete authoring guidance and tool-specific implementation mapping are covered in Chapter 10 §3, AGENTS.md Deep Dive.</strong></p>
+  <p>The following table illustrates role inputs, outputs, and permissions; it is not a required schema. This workspace uses a roster table and links to agents/*.md.</p>
+
   <div class="table-compare narrow-col-3">
   <table>
     <thead><tr><th>Field</th><th>Meaning</th><th>Required</th><th>Example</th></tr></thead>
     <tbody>
-      <tr><td><code>## Agent: {name}</code></td><td>Agent identifier</td><td>Required</td><td><code>## Agent: reviewer</code></td></tr>
+      <tr><td><code>## Agent: {name}</code></td><td>Agent identifier</td><td>Example</td><td><code>## Agent: reviewer</code></td></tr>
       <tr><td><code>Role</code></td><td>What this agent does</td><td>Required</td><td>"Reviews text files for typos"</td></tr>
       <tr><td><code>Input</code></td><td>What input it receives</td><td>Recommended</td><td>"Path of the text file to review"</td></tr>
       <tr><td><code>Output</code></td><td>What output it produces</td><td>Recommended</td><td>"List of typos, gaps, and improvements"</td></tr>

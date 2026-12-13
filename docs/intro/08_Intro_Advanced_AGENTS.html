@@ -58,7 +58,7 @@
        ═══════════════════════════════════════════════════════ -->
   <h2 id="spec-format">명세 포맷</h2>
 
-  <p>AGENTS.md의 각 에이전트 항목은 <code>## Agent: {이름}</code>으로 시작하는 마크다운 섹션이다. 이 섹션 안에 역할·입력·출력·권한·handoff 등의 필드를 자유 형식으로 기술한다. 표준 명세는 strict schema를 강제하지 않고, 도구가 공통으로 인식하는 관례(convention)에 의존한다.</p>
+  <p>아래 실습은 <code>## Agent: {이름}</code>을 예시 제목으로 사용한다. 실제 등록 형식과 호출 이름은 사용 중인 프로젝트와 도구의 규칙을 따른다.</p>
 
   <div class="table-compare">
   <table>
@@ -67,7 +67,7 @@
       <tr>
         <td><code>## Agent: {이름}</code></td>
         <td>에이전트 식별자. Claude 계열에서는 <code>subagent_type</code> 값과 일치해야 호출 가능</td>
-        <td>필수</td>
+        <td>예시</td>
         <td><code>## Agent: reviewer</code></td>
       </tr>
       <tr>
@@ -201,7 +201,7 @@ handoff_to: reviewer (초안 완료 후 검토로 이어짐)</pre>
       <text x="420" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="var(--accent-purple)">오케스트레이터가 실시간 해석</text>
     </svg>
   </div>
-  <div class="note">Codex 계열은 Antigravity와 마찬가지로 정의 파일 없이 등록부를 직접 해석하는 쪽에 속하지만, 오케스트레이터의 동적 생성이 아니라 <strong>PM이 역할 컨텍스트를 순차 전환</strong>하는 방식이다 — 상세는 <a href="../practice/06_Practice_Manual_C.html">6장 §1-C</a>.</div>
+  <div class="note">Codex는 환경과 정책이 허용하면 별도 컨텍스트의 서브에이전트에 위임할 수 있다. 순차 역할 전환도 하나의 방법이다.</div>
 
   <!-- ═══════════════════════════════════════════════════════
        3. 작성 가이드
@@ -256,7 +256,7 @@ handoff_to: editor (검토 완료 후 최종 편집으로 이어짐)
     <tbody>
       <tr>
         <td><strong>Create</strong></td>
-        <td><code>## Agent: {이름}</code> 섹션을 AGENTS.md에 추가</td>
+        <td>프로젝트 정책에 따라 AGENTS.md 로스터와 agents/*.md 역할 정의를 갱신한다</td>
         <td><code>bun run agent:verify</code> — 구조 완결성</td>
       </tr>
       <tr>

@@ -113,16 +113,17 @@
 
   <h2 id="s2">5つの中核ファイル</h2>
   <p>ワークスペースルートには、すべてのプロジェクトが共通して参照する5つの中核ファイルがある。</p>
-  <p><code>CONSTITUTION.md</code>はマスター共有標準であり、セッション開始時に最初に読むべき文書である。ワークスペース全体のガバナンスルール、PRワークフロー、マルチエージェントアーキテクチャの原則がここに定義されている。<code>CLAUDE.md</code>はClaude Code/Appでの具体的な動作方式(フック、スラッシュコマンド、エージェントディスパッチ規則)を、<code>GEMINI.md</code>はGemini/Antigravity CLI/Desktopでの同等の動作を定義し、<code>CODEX.md</code>はCodex CLI/Desktop Appで同じ標準をプロンプトと順次ロール切替で適用する方法を定義する。<code>AGENTS.md</code>はワークスペース全体で利用可能なエージェント群の正本目録(ロスター)としての役割を果たす。このファイル名は、第2章で紹介したClaude Codeをはじめとする30以上のツールが共通して読み込む開放型AGENTS.md標準と同じである。ただしこのリポジトリでは、「エージェントレジストリ兼オーケストレーションリファレンス」というより具体的な役割まで兼ねている。ファイルの冒頭に「このファイルはAIツールへの指示文ではなく、人間が定義した複数の役割の登録簿である」と明記されているほどだ。</p>
+  <p><code>CONSTITUTION.md</code>はマスター共有標準であり、セッション開始時に最初に読むべき文書である。ワークスペース全体のガバナンスルール、PRワークフロー、マルチエージェントアーキテクチャの原則がここに定義されている。<code>CLAUDE.md</code>はClaude Code/Appでの具体的な動作方式(フック、スラッシュコマンド、エージェントディスパッチ規則)を、<code>GEMINI.md</code>はGemini/Antigravity CLI/Desktopでの同等の動作を定義し、<code>CODEX.md</code>はCodex CLI/Desktop Appで同じ標準をプロンプトと順次ロール切替で適用する方法を定義する。<code>AGENTS.md</code>はワークスペース全体で利用可能なエージェント群の正本目録(ロスター)としての役割を果たす。このファイル名は、第2章で紹介したClaude Codeをはじめとする30以上のツールが共通して読み込む開放型AGENTS.md標準と同じである。ただしこのリポジトリでは、「エージェントレジストリ兼オーケストレーションリファレンス」というより具体的な役割まで兼ねている。</p>
   <p>この workspace の AGENTS.md §0 は例外であり、現在のセッションを拘束する PM bootstrap 指示です。</p>
   <p>この5つのファイルの関係を一文でまとめると、CONSTITUTION.mdが「何を守るべきか」を定義し、CLAUDE.md/GEMINI.md/CODEX.mdは「それを各プラットフォームでどう実行するか」を、AGENTS.mdは「誰がその作業を行うか」を定義している。</p>
 
-  <p>AGENTS.mdのエージェント項目は次のようなフィールドで構成される。<strong>具体的な作成ガイドとツール別の実装マッピングは第10章§3 AGENTS.md深掘りで扱う。</strong></p>
+  <p>次の表は役割の入出力と権限の例であり、必須スキーマではない。この workspace は AGENTS.md のロスター表と agents/*.md へのリンクを使用する。</p>
+
   <div class="table-compare narrow-col-3">
   <table>
     <thead><tr><th>フィールド</th><th>意味</th><th>必須</th><th>例</th></tr></thead>
     <tbody>
-      <tr><td><code>## Agent: {名前}</code></td><td>エージェント識別子</td><td>必須</td><td><code>## Agent: reviewer</code></td></tr>
+      <tr><td><code>## Agent: {名前}</code></td><td>エージェント識別子</td><td>例</td><td><code>## Agent: reviewer</code></td></tr>
       <tr><td><code>役割</code></td><td>このエージェントが何をするか</td><td>必須</td><td>「テキストファイルの誤字脱字をレビューする」</td></tr>
       <tr><td><code>入力</code></td><td>どのような入力を受け取るか</td><td>推奨</td><td>「レビュー対象のテキストファイルパス」</td></tr>
       <tr><td><code>出力</code></td><td>どのような出力を出すか</td><td>推奨</td><td>「誤字脱字・不備・改善点のリスト」</td></tr>

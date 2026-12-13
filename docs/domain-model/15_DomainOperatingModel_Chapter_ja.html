@@ -185,7 +185,7 @@ stages:
 
   <h3>機械が先に作り、人が仕上げる</h3>
   <p>ステージ軸は<code>bootstrap-stages.ts</code>が、手順間の<strong>成果物の受け渡しフロー</strong>(どの手順の成果物が次の手順の入力になるか)を分析してクラスタリングする方式で作られた。単にphaseごとにまとめるのではなく、実際に成果物の手が変わる地点を基準にする。ただし機械が作った一次結果は、<code>purpose</code>や開始・終了条件が<code>PENDING_REVIEW</code>のまま残る。構造は自動で、意味は人間が — それがワークスペースの一貫した分業方式だ。</p>
-  <p>ここには最低限の適格条件もある。<strong>DEG-P-01</strong>不変式は「ステージがphaseとは異なるものとして区別できること」を要求する。手順数とphase数とステージ数がすべて同じで1:1対応なら、それは新しい軸ではなくphaseの名前を変えただけだ。この検査を通過した9つのvariant(co-abap、co-consult、co-deck、co-design、co-export、co-game、co-hr、co-price、co-security)は<code>governed</code>等級を与えられ、通過できなかった4つ(co-develop、co-news、co-safety、co-work)は人がステージを直接執筆するまで<code>core</code>にとどまる。強制ではなく等級で成熟度を表す方式だ。</p>
+  <p>DEG-P-01 は stage 軸が phase と実際に区別できるかを確認する。2026-12 時点の variant.json は governed 9 件、core 6 件を記録する。co-learning と adoption-only の co-utility も core であり、co-architect にはこのフィールドがない。各等級の根拠は対象 variant のメタデータと最新の検証結果で確認する。</p>
 
   <h2 id="s3">Governance — RACIマトリクス</h2>
   <p>第2のグループは責任体系だ。<code>governance/raci.yaml</code>は、各ステージの各活動(手順)について<strong>Accountable(最終責任)</strong>と<strong>Responsible(実行)</strong>が誰かを宣言する。RACIはもともとプロジェクト管理の古典的ツールだ — Responsible、Accountable、Consulted、Informedの4役割で「誰が何をするか」を整理する。新しいのは、これが人が読む文書ではなく<strong>生成され検証されるデータ</strong>だという点だ。</p>
@@ -291,7 +291,7 @@ bun scripts/verify-skill-graph.ts  # グラフ再生成の一貫性 (ADR-0060、
     <thead><tr><th>等級</th><th>意味</th><th>テンプレート</th></tr></thead>
     <tbody>
       <tr><td><strong>governed</strong></td><td>ステージ軸がphaseと区別されて存在し、RACI・ゲートがデータとして揃っている</td><td>co-abap、co-consult、co-deck、co-design、co-export、co-game、co-hr、co-price、co-security(9種)</td></tr>
-      <tr><td><strong>core</strong></td><td>手順・スキル・グラフは揃っているが、ステージ軸は人の執筆待ち(区別が作れないため機械ブートストラップ不可)</td><td>co-develop、co-news、co-safety、co-work(4種)</td></tr>
+      <tr><td><strong>core</strong></td><td>手順・スキル・グラフは揃っているが、ステージ軸は人の執筆待ち(区別が作れないため機械ブートストラップ不可)</td><td>co-develop、co-news、co-safety、co-work、co-learning、co-utility(6種)</td></tr>
     </tbody>
   </table>
   <p>次の第16章はこのハンドブックの最終実習だ。自分の繰り返し業務を選び、問題定義から検証・振り返りまで自分で設計する。その設計で「順序(stage)、責任(RACI)、判断(gate)」を先に決める感覚 — それがまさにこの章で見たDomain Operating Modelの感覚でもある。テンプレートから学んだことを、自分の設計に応用してみよう。</p>

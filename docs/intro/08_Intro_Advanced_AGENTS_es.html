@@ -58,7 +58,7 @@
        ═══════════════════════════════════════════════════════ -->
   <h2 id="spec-format">Formato de la Especificación</h2>
 
-  <p>Cada entrada de agente en AGENTS.md es una sección de Markdown que comienza con <code>## Agent: {nombre}</code>. Dentro de esta sección, se describen campos como rol, entrada, salida, permisos y entrega de manera libre. La especificación estándar no impone un esquema estricto; se basa en convenciones que las herramientas reconocen comúnmente.</p>
+  <p>El ejercicio usa <code>## Agent: {nombre}</code> como encabezado de ejemplo. El formato de registro y el nombre de invocación dependen del proyecto y la herramienta.</p>
 
   <div class="table-compare">
   <table>
@@ -67,7 +67,7 @@
       <tr>
         <td><code>## Agent: {nombre}</code></td>
         <td>Identificador del agente. En la familia Claude, debe coincidir con el valor de <code>subagent_type</code> para ser invocable</td>
-        <td>Requerido</td>
+        <td>Ejemplo</td>
         <td><code>## Agent: reviewer</code></td>
       </tr>
       <tr>
@@ -201,7 +201,7 @@ handoff_to: reviewer (procede a la revisión después de que el borrador esté c
       <text x="420" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="var(--accent-purple)">El orquestador interpreta en tiempo real</text>
     </svg>
   </div>
-  <div class="note">La familia Codex, como Antigravity, interpreta el registro directamente sin archivos de definición — pero no mediante generación dinámica del orquestador, sino mediante la <strong>transición secuencial de contextos de rol por parte del PM</strong>. Véase <a href="../practice/06_Practice_Manual_C_es.html">Capítulo 6 §1-C</a>.</div>
+  <div class="note">Codex puede delegar en subagentes con contextos separados cuando el entorno y la política lo permiten. El cambio secuencial de roles sigue siendo una opción.</div>
 
   <!-- ═══════════════════════════════════════════════════════
        3. Authoring Guide
@@ -256,7 +256,7 @@ Role: Finaliza el documento incorporando la retroalimentación.</pre>
     <tbody>
       <tr>
         <td><strong>Crear</strong></td>
-        <td>Añade una sección <code>## Agent: {nombre}</code> a AGENTS.md</td>
+        <td>Actualiza la tabla de AGENTS.md y las definiciones agents/*.md según la política del proyecto</td>
         <td><code>bun run agent:verify</code> — completitud estructural</td>
       </tr>
       <tr>

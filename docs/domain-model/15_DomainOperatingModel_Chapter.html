@@ -185,7 +185,7 @@ stages:
 
   <h3>기계가 먼저 만들고, 사람이 다듬는다</h3>
   <p>스테이지 축은 <code>bootstrap-stages.ts</code>가 절차 간 <strong>아티팩트 인계 흐름</strong>(어떤 절차의 산출물이 다음 절차의 입력이 되는지)을 분석해 자동으로 클러스터링하는 방식으로 만들어졌다. 단순히 phase별로 묶는 게 아니라 실제 산출물의 손이 바뀌는 지점을 기준으로 삼는다. 다만 기계가 만든 1차 결과는 <code>purpose</code>나 진입·종료 조건이 <code>PENDING_REVIEW</code>로 남아 있다. 구조는 자동으로, 의미는 사람이 — 워크스페이스의 일관된 분업 방식이다.</p>
-  <p>여기에는 최소한의 자격 조건도 있다. <strong>DEG-P-01</strong> 불변식은 "스테이지가 phase와 다르게 구별되어야 한다"고 요구한다. 절차 수와 phase 수와 스테이지 수가 모두 같아 1:1 대응이라면, 그건 새로운 축이 아니라 phase의 이름을 바꾼 것에 불과하다. 이 검사를 통과한 9개 variant(co-abap, co-consult, co-deck, co-design, co-export, co-game, co-hr, co-price, co-security)는 <code>governed</code> 등급을 받았고, 통과하지 못한 4개(co-develop, co-news, co-safety, co-work)는 사람이 스테이지를 직접 작성할 때까지 <code>core</code>에 머문다. 강제가 아니라 등급으로 성숙도를 표현하는 방식이다.</p>
+  <p>DEG-P-01은 stage 축과 phase가 실제로 구별되는지 확인한다. 2026-12 기준 variant.json에는 governed 9개와 core 6개가 등록되어 있다. co-learning과 adoption-only co-utility도 core이며, co-architect에는 이 필드가 없다. 각 등급의 근거는 해당 variant의 메타데이터와 최신 검증 결과를 확인한다.</p>
 
   <h2 id="s3">Governance — RACI 매트릭스</h2>
   <p>두 번째 그룹은 책임 체계다. <code>governance/raci.yaml</code>은 각 스테이지의 각 활동(절차)에 대해 <strong>Accountable(최종 책임)</strong>과 <strong>Responsible(실행)</strong>이 누구인지 선언한다. RACI는 원래 프로젝트 관리의 고전 도구다 — Responsible, Accountable, Consulted, Informed의 네 역할로 "누가 무엇을 하는가"를 정리한다. 새로운 점은 이것이 사람이 읽는 문서가 아니라 <strong>생성되고 검증되는 데이터</strong>라는 것이다.</p>
@@ -291,7 +291,7 @@ bun scripts/verify-skill-graph.ts  # 그래프 재생성 일관성 (ADR-0060, �
     <thead><tr><th>등급</th><th>의미</th><th>템플릿</th></tr></thead>
     <tbody>
       <tr><td><strong>governed</strong></td><td>스테이지 축이 phase와 구별되게 존재하고, RACI·게이트가 데이터로 갖춰짐</td><td>co-abap, co-consult, co-deck, co-design, co-export, co-game, co-hr, co-price, co-security (9종)</td></tr>
-      <tr><td><strong>core</strong></td><td>절차·스킬·그래프는 갖췄으나, 스테이지 축은 사람의 작성 대기 (구별 불가로 기계 부트스트랩 불가)</td><td>co-develop, co-news, co-safety, co-work (4종)</td></tr>
+      <tr><td><strong>core</strong></td><td>절차·스킬·그래프는 갖췄으나, 스테이지 축은 사람의 작성 대기 (구별 불가로 기계 부트스트랩 불가)</td><td>co-develop, co-news, co-safety, co-work, co-learning, co-utility (6종)</td></tr>
     </tbody>
   </table>
 <p>다음 장인 16장은 이 핸드북의 마지막 실습이다. 나만의 반복 업무를 골라 문제 정의부터 검증·회고까지 직접 설계하게 된다. 그 설계에서 "순서(stage), 책임(RACI), 판정(gate)"을 미리 정하는 감각이 바로 이 장에서 본 Domain Operating Model의 감각이기도 하다 — 템플릿에게 배운 것을 나의 설계에 적용해 보자.</p>

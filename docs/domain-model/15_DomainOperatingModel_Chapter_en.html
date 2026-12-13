@@ -187,7 +187,7 @@ stages:
 
   <h3>Machine first, human refinement</h3>
   <p>The stage axis was produced by <code>bootstrap-stages.ts</code>, which clusters procedures by analyzing their <strong>artifact handoff flow</strong> — where one procedure's output becomes the next procedure's input — rather than naively grouping by phase. The machine's first pass deliberately leaves <code>purpose</code> and entry/exit criteria as <code>PENDING_REVIEW</code>: structure is automated, meaning is human. That is the workspace's consistent division of labor.</p>
-  <p>There is a minimal qualification too. Invariant <strong>DEG-P-01</strong> requires the stage axis to be genuinely distinct from phase. When the procedure count, phase count, and stage count are all equal (a 1:1 mapping), the "stage axis" is just phase renamed. The nine variants that pass (co-abap, co-consult, co-deck, co-design, co-export, co-game, co-hr, co-price, co-security) earn the <code>governed</code> grade; the four that fail (co-develop, co-news, co-safety, co-work) stay at <code>core</code> until a human authors their stages. Maturity is expressed as a grade, not enforced as a gate.</p>
+  <p>DEG-P-01 checks that the stage axis is genuinely distinct from phase. As of 2026-12, variant.json records nine governed and six core variants. co-learning and adoption-only co-utility are also core; co-architect has no such field. Check each variant’s metadata and latest validation before drawing conclusions about its grade.</p>
 
   <h2 id="s3">Governance — the RACI matrix</h2>
   <p>The second group is accountability. <code>governance/raci.yaml</code> declares, for each activity (procedure) in each stage, who is <strong>Accountable</strong> and who is <strong>Responsible</strong>. RACI is a classic project-management tool — Responsible, Accountable, Consulted, Informed — for answering "who does what". What is new here is that the matrix is not a document people read; it is <strong>generated and validated data</strong>.</p>
@@ -293,7 +293,7 @@ bun scripts/verify-skill-graph.ts  # graph regeneration consistency (ADR-0060, e
     <thead><tr><th>Grade</th><th>Meaning</th><th>Templates</th></tr></thead>
     <tbody>
       <tr><td><strong>governed</strong></td><td>A stage axis genuinely distinct from phase exists, with RACI and gates in data form</td><td>co-abap, co-consult, co-deck, co-design, co-export, co-game, co-hr, co-price, co-security (9)</td></tr>
-      <tr><td><strong>core</strong></td><td>Procedures, skills, and graph are in place; the stage axis awaits human authoring (mechanical bootstrap impossible — no distinct grouping exists)</td><td>co-develop, co-news, co-safety, co-work (4)</td></tr>
+      <tr><td><strong>core</strong></td><td>Procedures, skills, and graph are in place; the stage axis awaits human authoring (mechanical bootstrap impossible — no distinct grouping exists)</td><td>co-develop, co-news, co-safety, co-work, co-learning, co-utility (6)</td></tr>
     </tbody>
   </table>
   <p>"governed" is not superior to "core" — core is an honest status marker meaning "awaiting human authoring because the machine could not produce a distinct axis". Chapter 16 is this handbook's final exercise: designing your own recurring task end to end, from problem definition through verification and retrospective. The instinct it asks you to practice — settling the order (stage), accountability (RACI), and verdicts (gates) up front — is exactly the Domain Operating Model's instinct. Apply what the templates taught you to your own design.</p>

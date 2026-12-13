@@ -101,11 +101,11 @@
   </div>
 
   <div class="note" >
-    <strong>The Principle Behind This Whole Track</strong> — every scenario below first writes the role as a tool-neutral <code>AGENTS.md</code> specification, and on Codex that same specification is <strong>not "implemented" as a pre-defined subagent</strong>. Instead, the identical specification is copied into the workspace-common folder <code>agents/&lt;name&gt;.md</code>, and during the session the PM loads that file as <strong>read-only role context</strong> to "think as that role" and perform the work directly. The core goal of this practice is to confirm by hand that the definition stays single while only the execution mechanics differ by tool — see <a href="06_Practice_Examples_A_en.html">Ch.6 §2-A</a> and <a href="06_Practice_Examples_B_en.html">Ch.6 §2-B</a> for the Claude/Antigravity equivalents.
+    This exercise illustrates tool-neutral role specifications and sequential role execution. Codex also supports subagent delegation with separate contexts when the environment and policy permit.
   </div>
 
   <div class="warning-box">
-    Codex has no tool for spawning subagents at all. Everywhere this document says "call a role," it means <strong>"the PM loads that role's definition file and performs the role"</strong>, and "run in parallel" means <strong>separate sessions spread across multiple terminals/windows</strong>, not something happening inside one session. Keep this distinction in mind as you work through the scenarios below.
+    Check the active environment and repository policy for Codex delegation and parallel features. This scenario practices reading a role document directly as one alternative.
   </div>
 
   <!-- ══════════════════════════════ Setup ══════════════════════════════ -->
@@ -305,16 +305,16 @@ EOF</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                The Codex Desktop App's PM does not spawn a separate subagent. Instead, it opens <code>agents/reviewer.md</code> with the Read tool, loads the "role/input/output/permissions" specification into context, and shapes its subsequent response around that role's constraints (read-only, reporting only typos/logical gaps/improvements) — it must also uphold "never actually modify the file" on its own. Instead of a subagent-spawn sequence, the screen shows the PM's tool call reading <code>agents/reviewer.md</code> followed by the review result, all as one continuous session.
+                In this example the PM reads <code>agents/reviewer.md</code> as role context for a read-only review. A separate subagent may also be used where the environment and policy permit.
               </div>
             </div>
           </li>
         </ol>
-        <p class="text-dim" style="margin-top:10px;"><strong>Identical on Codex CLI</strong> — run <code>codex</code> in a terminal and paste the same sentence from step ② into the chat; the CLI reads <code>agents/reviewer.md</code> the same way and responds in that role. There is no difference between the Codex Desktop App and CLI in how roles are defined and performed — neither has any hooks that fire automatically either.</p>
+        <p class="text-dim" style="margin-top:10px;">Try the same request in the CLI. Verify features and hook configuration in the active environment.</p>
       </div>
 
       <div class="tip-box">
-        <strong>Verifying the Result</strong> — confirm the screen actually shows the PM's tool call reading <code>agents/reviewer.md</code>. The final response should be a list broken into typos, logical gaps, and improvements — if the PM responds with something like "I've fixed it" or edits <code>notes.txt</code> directly, it has failed to honor the "read-only" permission constraint in <code>agents/reviewer.md</code> on its own (Codex has no enforcement mechanism like Claude's <code>tools</code> restriction — the role document's guidance is upheld voluntarily by the PM).
+        The result should list typos, logical gaps, and improvements. Verify that read-only permissions are actually enforced and that the file was not changed.
       </div>
 
       <div class="warning-box">
@@ -468,7 +468,7 @@ EOF</pre>
           </li>
         </ol>
         <div class="warning-box">
-          Since Codex has no parallel spawning at all, a request like "run writer and reviewer at the same time" simply isn't valid — the PM can only perform one role at a time within a single session anyway. Dependent work is therefore always sequential by nature, so results come out sequential even without explicitly saying "do these two steps in order" as in ①, but it's still good practice to spell out exactly which order and which roles to pass through.
+          Specify order for dependent work. Independent tasks can be delegated in parallel when the environment and policy permit.
         </div>
         <div class="tip-box">
           <strong>Verifying the Result</strong> — the chat should show tool calls in this order: reading <code>agents/writer.md</code> → writing draft.txt → reading <code>agents/reviewer.md</code> → review result. After completion, also open <code>harness-lab/draft.txt</code> to confirm the draft was actually saved.
@@ -488,7 +488,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        This scenario lets you see, on Codex too, the "dynamic team composition" and "varied workflow combinations" covered in Ch.2 §4b. Leave the <code>agents/writer.md</code>·<code>agents/reviewer.md</code> from D-1 untouched and vary only the nature of the request, observing which roles the same PM actually references, how many times, and in what order — the key point is that the role definition files are never re-created. Since Codex has no parallel fan-out, a request like "review from two perspectives at the same time" still ends up being handled by the PM one perspective at a time, sequentially.
+        Vary the request and observe role selection and order. Independent reviews may be delegated in parallel when the environment and policy permit.
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -581,21 +581,21 @@ EOF</pre>
             <div class="step-content">
               <strong>② A Compound Request — Combining the writer Role and the reviewer Role Sequentially From Two Angles</strong>
               <div style="position:relative">
-                <pre class="code-block">Write a new draft in draft2.txt on the topic 'the four-day workweek.' Once the draft is done, review it once from a grammar angle and once from a logic angle. Since Codex doesn't support concurrent execution, go through one angle at a time in sequence.</pre>
+                <pre class="code-block">Write a new draft in draft2.txt on the topic of the four-day workweek. Once the draft is ready, review it for grammar and logic. Choose how to run the two independent reviews according to the environment and policy.</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                This time the PM references <code>agents/writer.md</code> to write the draft, then switches to <code>agents/reviewer.md</code> and performs it twice sequentially under different instructions — once as a "grammar angle" and once as a "logic angle." Unlike Claude/Antigravity's "fan-out" (simultaneous parallel review), on Codex this always shows up as a <strong>sequential 2x repetition</strong> — the same two roles still produce a workflow shape completely different from ①, just like the Claude/Antigravity case.
+                After the draft is ready, review grammar and logic using the reviewer role. Choose sequential execution or permitted parallel delegation.
               </div>
             </div>
           </li>
         </ol>
         <div class="tip-box">
-          Comparing ① and ② side by side makes clear that "the role roster (which roles are defined under <code>agents/</code>)" and "the composition actually used for this task (which role gets referenced how many times, in what order)" are two different layers. The former is fixed in the workspace ahead of time, but the latter is decided fresh by the PM for every request — with the constraint that on Codex it is always decided sequentially.
+          The role roster and the composition selected for a task are distinct. Check dependencies and permissions when choosing sequential or parallel execution.
         </div>
         <p class="text-dim" style="margin-top:10px;"><strong>Identical on Codex CLI</strong> — using the same <code>agents/writer.md</code>/<code>agents/reviewer.md</code>, pasting the sentences from ①② into a terminal behaves the same way.</p>
         <div class="warning-box">
-          <strong>Common Failure</strong> — even when the PM handles ② sequentially under the hood, asking to "review them at the same time" can make it report the results lumped together as if done simultaneously. On Codex, explicit wording like "in order" or "one angle at a time" keeps the result predictable.
+          Check the results separately. Parallel availability depends on the environment and policy; avoid concurrent writes to the same file.
         </div>
       </div>
 
@@ -622,7 +622,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Having finished through D-1, an experienced user wants to work on two independent tasks that don't depend on each other (drafting <code>topic-a.txt</code> and <code>topic-b.txt</code>) at the same time. Since Codex has no feature for spawning teammates in parallel within a single session, they open <strong>two separate terminal windows (or Codex CLI sessions)</strong> targeting the same <code>harness-lab/</code> folder and hand off each task independently — the unit of "parallel" here is the session itself, not a teammate.
+        For two independent drafts, separate sessions are one option. Supported environments can also delegate to subagents in parallel. Avoid conflicting writes to shared files.
       </div>
 
       <div class="cmd-list">
@@ -679,7 +679,7 @@ codex</pre>
       </div>
 
       <div class="related-cmds">
-        <strong>See Also:</strong> <a href="06_Practice_Manual_C_en.html#section-3">Ch.6 §1-C Codex Detail — Why There's No Parallel Execution, and the Cross-Session Alternative</a>
+        <strong>See Also:</strong> <a href="06_Practice_Manual_C_en.html#section-3">Ch.6 §1-C Codex Detail — Parallel Delegation and Environment-Specific Alternatives</a>
       </div>
 
     </div>
@@ -821,18 +821,7 @@ codex</pre>
 
   <div class="platform-block" >
     <div class="platform-block-title">🧹 Cleaning Up the harness-lab Folder</div>
-    <p class="text-dim" style="margin-bottom:10px;">If you no longer need it, delete the whole folder. On macOS/Linux/Git Bash, use the command below as-is.</p>
-    <div style="position:relative">
-      <pre class="code-block">cd ..
-rm -rf harness-lab</pre>
-      <button class="copy-btn">Copy</button>
-    </div>
-    <p class="text-dim" style="margin-top:10px;"><strong>On Windows PowerShell:</strong></p>
-    <div style="position:relative">
-      <pre class="code-block">cd ..
-Remove-Item -Recurse -Force harness-lab</pre>
-      <button class="copy-btn">Copy</button>
-    </div>
+    <p class="text-dim">The lab may contain a Git repository. Preserve any needed changes and history, then inspect the exact path and whether it contains .git. Do not recursively delete a shared-workspace path that contains or may contain a Git repository. Consult the repository owner about safe cleanup.</p>
   </div>
 
   <div class="tip-box">

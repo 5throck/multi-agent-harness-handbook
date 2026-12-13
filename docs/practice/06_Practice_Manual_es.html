@@ -71,23 +71,23 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
 ├── Definición de subagentes/roles
 │   ├── Claude Desktop App / Claude Code    .claude/agents/*.md (frontmatter YAML, predefinidos — igual para ambos)
 │   ├── Antigravity(Escritorio) / CLI  Sin archivo de definición — el orquestador crea subagentes dinámicamente según el objetivo
-│   └── Codex Desktop App / CLI     Referencia agents/&lt;name&gt;.md como contexto de rol de solo lectura (igual para ambos)
+│   └── Codex Desktop App / CLI — Claude usa archivos de agente predefinidos y Antigravity puede delegar dinámicamente. Codex admite subagentes con contextos separados y cambio secuencial de roles; su uso depende del entorno y de la política del repositorio.
 ├── Invocación/delegación de subagentes
 │   ├── Claude Desktop App / Claude Code    Herramienta Agent(Task) — description / prompt / subagent_type
 │   ├── Antigravity(Escritorio)/CLI    Interfaz del Administrador de agentes (Escritorio) · /goal, /agent, panel /agents (CLI)
-│   └── Codex Desktop App/CLI       Ninguna — el PM cambia de rol secuencialmente dentro de la sesión
+│   └── Codex Desktop App/CLI — Claude usa Agent/Task y Antigravity utiliza Agent Manager o comandos. Codex también puede delegar en subagentes cuando el entorno y la política lo permiten.
 ├── Ejecución en paralelo
 │   ├── Claude Desktop App                  Equipos de agentes (solo en proceso)
 │   ├── Claude Code                 Equipos de agentes (en proceso/tmux) + múltiples llamadas Agent en un mensaje
 │   ├── Antigravity Escritorio       Administrador de agentes — agentes por espacio de trabajo (Modo Local/Nuevo Worktree)
 │   ├── Antigravity CLI             Subagentes en paralelo dentro de una sesión + en paralelo entre sesiones (múltiples terminales)
-│   └── Codex Desktop App/CLI       Sin paralelismo dentro de la sesión — solo entre sesiones mediante múltiples ventanas/terminales
+│   └── Codex Desktop App/CLI — Las herramientas admiten trabajo paralelo de distintas maneras. Codex también puede delegar en paralelo con contextos separados si el entorno y la política lo permiten.
 └── Automatización/ganchos
-    ├── Claude Desktop App                  Los ganchos no se activan — se requiere ejecución manual
+    ├── Claude Desktop App                  Hooks observados de forma intermitente — verificar ejecución real
     ├── Claude Code                 Ganchos PostToolUse/TeammateIdle/TaskCompleted se activan automáticamente
     ├── Antigravity Escritorio       No aplicable — centrado en la GUI
     ├── Antigravity CLI             agy -p "prompt" (para CI no interactivo), agy inspect (verificar configuración)
-    └── Codex Desktop App/CLI       No ejecuta el conjunto de hooks — las instrucciones de CODEX.md se autoimponen vía el prompt del PM
+    └── Codex Desktop App/CLI — La ejecución de hooks en Claude Desktop se ha observado de forma intermitente. En este workspace, Codex admite SessionStart y UserPromptSubmit con configuración de confianza. Verifique las demás puertas en el entorno activo y los registros.
 </pre>
   <button class="copy-btn">Copiar</button>
 </div></div>
@@ -141,13 +141,7 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
   <!-- ── Section 1 ── -->
   <h2 id="section-1">1. Definición de subagentes — Predefinidos vs. creación dinámica</h2>
 
-  <p>La familia Anthropic (Claude Desktop App/Claude Code) predefine cada subagente como un único archivo markdown en la carpeta del proyecto. La familia Google (Antigravity Escritorio/CLI) no tiene un archivo de definición separado — el orquestador crea subagentes al vuelo según el objetivo dado. La familia OpenAI (Codex Desktop App/CLI) no tiene subagentes nativos en absoluto — el PM referencia <code>agents/&lt;name&gt;.md</code> en la carpeta común del espacio de trabajo como contexto de rol de solo lectura. A continuación, cubriremos primero Claude Desktop App y Antigravity(Escritorio) como base, y luego presentaremos el equivalente de CLI de cada uno y Codex.</p>
-
-  <p >
-    El método concreto de definición/invocación para la familia Claude se cubre en <a href="06_Practice_Manual_A_es.html">§1-A Centrado en Claude</a>,
-    el método concreto para la familia Antigravity se cubre en <a href="06_Practice_Manual_B_es.html">§1-B Centrado en Antigravity</a>,
-    y el método concreto para la familia Codex se cubre en <a href="06_Practice_Manual_C_es.html">§1-C Centrado en Codex</a>.
-  </p>
+  <p>Claude usa archivos de agente predefinidos y Antigravity puede delegar dinámicamente. Codex admite subagentes con contextos separados y cambio secuencial de roles; su uso depende del entorno y de la política del repositorio.</p>
 
   <div class="table-compare">
   <table>
@@ -157,7 +151,7 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
         <td><code>name</code></td>
         <td>Obligatorio. Debe coincidir con el valor de <code>subagent_type</code> para ser invocable</td>
         <td rowspan="4">No aplicable — no existe archivo de definición; el orquestador determina el rol y alcance de herramientas por sí mismo en tiempo de ejecución para crear el subagente</td>
-        <td rowspan="4">Sin concepto de invocación — <code>agents/&lt;name&gt;.md</code> es solo un documento de rol de solo lectura que el PM referencia, y sus campos frontmatter no participan en la ejecución</td>
+        <td rowspan="4">Claude usa archivos de agente predefinidos y Antigravity puede delegar dinámicamente. Codex admite subagentes con contextos separados y cambio secuencial de roles; su uso depende del entorno y de la política del repositorio.</td>
       </tr>
       <tr>
         <td><code>description</code></td>
@@ -175,29 +169,23 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
   </table>
   </div>
 
-  <div class="warning-box">Antigravity (Escritorio/CLI) no tiene en absoluto el concepto de "archivo de definición de subagente" — forzar un ejercicio introductorio que replique el ejemplo <code>reviewer.md</code> de Claude Desktop App/Code en Antigravity sería una tergiversación de los hechos. El "ejercicio introductorio" para Antigravity no consiste en crear un archivo, sino en darle un objetivo y observar cómo el orquestador descompone el trabajo por sí solo. Codex (Escritorio/CLI) va un paso más allá — <strong>no existe la invocación de subagentes en absoluto</strong>. La frase "Codex invoca el subagente reviewer" es incorrecta. El PM simplemente referencia <code>agents/reviewer.md</code> y piensa como ese rol.</div>
+  <div class="warning-box">La definición y la invocación varían según la plataforma. Compruebe el entorno activo y la política del workspace antes de delegar con Codex.</div>
 
   <hr>
 
   <!-- ── Section 2 ── -->
   <h2 id="section-2">2. Invocación/delegación de subagentes</h2>
 
-  <p>La familia Anthropic (Claude Desktop App/Claude Code) inicia un subagente en un contexto separado utilizando la herramienta <code>Agent</code>/<code>Task</code>. La familia Google (Antigravity Escritorio/CLI) delega un objetivo a un agente a través de la interfaz del Administrador de agentes o comandos de barra diagonal. La familia OpenAI (Codex Desktop App/CLI) no tiene ninguna acción de "invocación" — el PM cambia de rol secuencialmente dentro de la misma sesión y continúa trabajando.</p>
-
-  <p >
-    El método concreto de invocación para la familia Claude se cubre en <a href="06_Practice_Manual_A_es.html#section-2">§1-A Sección 2</a>,
-    el método concreto para la familia Antigravity se cubre en <a href="06_Practice_Manual_B_es.html#section-2">§1-B Sección 2</a>,
-    y el enfoque de cambio de rol secuencial de Codex se cubre en <a href="06_Practice_Manual_C_es.html#section-2">§1-C Sección 2</a>.
-  </p>
+  <p>Claude usa Agent/Task y Antigravity utiliza Agent Manager o comandos. Codex también puede delegar en subagentes cuando el entorno y la política lo permiten.</p>
 
   <hr>
 
   <!-- ── Section 3 ── -->
   <h2 id="section-3">3. Ejecución en paralelo — Comparación de 6 herramientas</h2>
 
-  <p>Las seis herramientas pueden avanzar varias cosas a la vez de alguna forma, pero el enfoque difiere. La familia Claude utiliza equipos de agentes / múltiples llamadas Agent, la familia Antigravity utiliza el Administrador de agentes / paralelismo entre sesiones. La familia Codex <strong>no soporta paralelismo dentro de la sesión</strong> — solo es posible dividir sesiones entre múltiples ventanas/terminales.</p>
+  <p>Las herramientas admiten trabajo paralelo de distintas maneras. Codex también puede delegar en paralelo con contextos separados si el entorno y la política lo permiten.</p>
 
-  <div class="warning-box">Ejecutar múltiples agentes simultáneamente en el mismo directorio/espacio de trabajo puede causar "superposición cognitiva" — un problema donde un agente confunde la salida de otro agente que trabaja en la misma carpeta como su propio contexto de trabajo (alucinación). Aislar agentes por espacio de trabajo o worktree es la práctica recomendada, y no es un problema menor que pueda omitirse como excepción. Codex no tiene paralelismo dentro de la sesión desde el principio, así que este problema no surge ahí.</div>
+  <div class="warning-box">Al trabajar en paralelo, aísle las áreas de escritura y el estado compartido y compruebe conflictos. Esto también se aplica a Codex.</div>
 
   <p >
     El método de ejecución en paralelo de la familia Claude se cubre en <a href="06_Practice_Manual_A_es.html#section-3">§1-A Sección 3</a>,
@@ -215,7 +203,7 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
         <td>Equipos de agentes (solo en proceso)</td>
         <td>Dentro de una sesión + entre sesiones (múltiples terminales)</td>
         <td>Múltiples llamadas Agent en un mensaje / Equipos de agentes (en proceso + tmux)</td>
-        <td>Sin paralelismo dentro de la sesión / solo paralelismo entre sesiones mediante múltiples ventanas/terminales</td>
+        <td>Las herramientas admiten trabajo paralelo de distintas maneras. Codex también puede delegar en paralelo con contextos separados si el entorno y la política lo permiten.</td>
       </tr>
     </tbody>
   </table>
@@ -226,7 +214,7 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
   <!-- ── Section 4 ── -->
   <h2 id="section-4">4. Automatización/ganchos — Lo que se ejecuta automáticamente</h2>
 
-  <p>Claude Code (CLI) activa automáticamente ganchos de eventos (PostToolUse/TeammateIdle/TaskCompleted), pero Claude Desktop App y Antigravity Escritorio no activan ganchos automáticamente. La interfaz de línea de comandos (CLI) de Antigravity proporciona ejecución no interactiva a través de <code>agy -p</code> e inspección de configuración a través de <code>agy inspect</code>. Codex (Escritorio/CLI) <strong>no ejecuta ningún conjunto de hooks del espacio de trabajo</strong> — en su lugar, el PM reconoce y ejecuta las instrucciones de <code>CODEX.md</code> por sí mismo, en cada sesión (autoimposición vía prompt).</p>
+  <p>La ejecución de hooks en Claude Desktop se ha observado de forma intermitente. En este workspace, Codex admite SessionStart y UserPromptSubmit con configuración de confianza. Verifique las demás puertas en el entorno activo y los registros.</p>
 
   <p >
     Los detalles sobre automatización/ganchos para la familia Claude se cubren en <a href="06_Practice_Manual_A_es.html#section-4">§1-A Sección 4</a>,

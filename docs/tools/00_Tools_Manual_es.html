@@ -64,8 +64,8 @@ Familia Google
 └── <span class="cmd">Antigravity CLI (agy)</span>           <span class="desc">Basada en terminal — el orquestador crea subagentes dinámicamente</span>
 
 Familia OpenAI
-├── <span class="cmd">Codex Desktop App</span>              <span class="desc">Basada en GUI, sin herramienta nativa de subagentes — el PM ejecuta roles de forma secuencial</span>
-└── <span class="cmd">Codex CLI</span>                      <span class="desc">Basada en terminal, no ejecuta el conjunto de hooks — las reglas de gobernanza se autoimponen vía el prompt</span>
+├── <span class="cmd">Codex Desktop App</span>              <span class="desc">Verifique capacidades, permisos y política del proyecto</span>
+└── <span class="cmd">Codex CLI</span>                      <span class="desc">Verifique capacidades, permisos y política del proyecto</span>
 </pre>
   <button class="copy-btn">Copiar</button>
 </div></div>
@@ -168,48 +168,15 @@ Familia OpenAI
 
   <hr>
 
-  <h2 id="section-3">3. Codex Desktop App vs Codex CLI</h2>
-  <p>El bando de OpenAI es <strong>Codex</strong>. Tanto Codex Desktop App como Codex CLI leen el <code>CODEX.md</code> de la raíz del repositorio para sus instrucciones de comportamiento, pero hay una diferencia estructural respecto a las cuatro herramientas anteriores — <strong>Codex no tiene una herramienta nativa de subagentes.</strong> No hay nada en Codex equivalente a la herramienta <code>Agent</code>/<code>Task</code> de Claude ni a la generación dinámica de subagentes de Antigravity, así que el patrón de arnés para orquestar múltiples agentes especialistas debe implementarse de otra forma.</p>
-
-  <h3>Sin subagentes — el PM ejecuta roles de forma secuencial</h3>
-  <p>En Codex, el rol de PM (orquestador) funciona <strong>cargando el archivo de definición de cada agente especialista</strong> (<code>agents/&lt;name&gt;.md</code>) <strong>como contexto de rol</strong>, y luego realizando el trabajo de ese rol en orden, dentro de la misma sesión. En lugar de generar un proceso separado o un subagente, el propio PM avanza por el trabajo "poniéndose" cada rol por turnos — pensando como el agente de diseño en una etapa, luego como el agente de implementación en la siguiente. No hay ejecución paralela ni una ventana de contexto separada por rol; cada paso ocurre dentro de una única sesión lineal.</p>
-  <div class="note">Si Claude Code/App es "llamar a un empleado diferente para cada tarea" y Antigravity CLI es "contratar a un freelance sobre la marcha para lo que surja", Codex es <strong>"una persona que trabaja con un manual, cambiando de sombrero según lo necesite"</strong>. No hay sobrecarga por cambio de rol, pero la ejecución paralela real o la comunicación directa entre roles (SendMessage y similares) están descartadas desde el principio.</div>
-
-  <h3>Sin hooks — autoimpuesto vía el prompt</h3>
-  <p>Codex no ejecuta el conjunto de hooks del espacio de trabajo. No tiene nada equivalente a los eventos de disparo automático <code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code> de Claude Code, así que la gobernanza — ejecutar scripts de auditoría, aplicar reglas de gate — depende en cambio de que el PM <strong>reconozca y lleve a cabo las instrucciones de <code>CODEX.md</code> por sí mismo, en cada sesión</strong> (autoimposición vía prompt). Este es un modo de fallo diferente al de Antigravity Desktop, que cubre esta brecha con su GUI: Antigravity simplemente no tiene una función equivalente, mientras que Codex necesita la misma gobernanza pero la implementa mediante instrucciones de prompt en lugar de hooks.</p>
-
-  <div class="table-compare">
-  <table>
-    <thead><tr><th>Función</th><th>Codex Desktop App</th><th>Codex CLI</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>Herramienta nativa de subagentes</td>
-        <td>No soportado — el PM carga <code>agents/&lt;name&gt;.md</code> como contexto de rol y lo ejecuta de forma secuencial dentro de la sesión</td>
-        <td>Igual (sin diferencia estructural respecto a Desktop App)</td>
-      </tr>
-      <tr>
-        <td>Hooks de automatización (PostToolUse, etc.)</td>
-        <td>No soportado — la gobernanza se autoimpone vía instrucciones de prompt en <code>CODEX.md</code></td>
-        <td>No soportado (igual)</td>
-      </tr>
-      <tr>
-        <td>Ejecución paralela</td>
-        <td>No soportado (sesión lineal única)</td>
-        <td>El paralelismo entre sesiones es posible abriendo varias terminales — sin paralelismo dentro de una sesión</td>
-      </tr>
-      <tr>
-        <td>Ubicación de configuración/skills</td>
-        <td><code>.codex/skills/</code>, <code>.codex/prompts/</code>, <code>.codex/config.toml</code></td>
-        <td>Igual</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-
-  <div class="warning-box">Al seguir los ejercicios multiagente de este manual con Codex, lea "invocar un subagente" como <strong>"el PM carga el archivo de definición de ese rol y desempeña el rol"</strong>. Aún puede producir los mismos entregables, pero como el modelo de ejecución es fundamentalmente diferente, los ejercicios que dependen de comunicarse con otro subagente a mitad de ejecución (Agent Teams, SendMessage, etc.) no se pueden reproducir tal cual en Codex.</div>
+  <h2 id="section-3">3. Codex Desktop App y Codex CLI</h2>
+  <p>El Codex actual admite subagentes con contextos separados y puede delegar en paralelo cuando el entorno y la configuración lo permiten. El cambio secuencial de roles es otra opción. Compruebe las capacidades y los permisos de la sesión y la política del repositorio.</p>
+  <p>En este workspace Codex admite los hooks SessionStart y UserPromptSubmit con configuración de confianza. No suponga que todos los eventos o puertas de Claude tienen equivalente: revise CODEX.md y los registros reales.</p>
+  <p>Las definiciones de roles pueden estar en agents/&lt;name&gt;.md. Defina entradas, salidas y permisos antes de delegar y aísle las áreas de escritura de archivos compartidos.</p>
+  <p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Documentación oficial de subagentes</a></p>
 
   <hr>
 
+  <p>Las capacidades y la configuración de Codex Desktop y CLI pueden variar según la versión y el entorno. Consulte la configuración activa y la documentación oficial para el alcance de .codex/skills/, .codex/prompts/ y .codex/config.toml del proyecto.</p>
   <h2 id="section-4">4. Tabla Comparativa de Soporte Multiagente</h2>
   <div class="table-compare">
   <table>
@@ -229,7 +196,7 @@ Familia OpenAI
         <td>(El Administrador de Agentes opera por espacio de trabajo. El aislamiento es por espacio de trabajo/proyecto en lugar de un concepto separado de archivo de definición de agente.)</td>
         <td><code>.claude/agents/*.md</code> (predefinidos)</td>
         <td>El orquestador los crea dinámicamente a partir del objetivo (no se necesita predefinición)</td>
-        <td>Sin herramienta nativa de subagentes — el PM carga <code>agents/&lt;name&gt;.md</code> como contexto de rol</td>
+        <td>Codex admite subagentes con contextos separados y delegación paralela cuando el entorno y la política lo permiten. El cambio secuencial de roles es otra opción.</td>
       </tr>
       <tr>
         <td>Método de invocación de subagentes</td>
@@ -237,7 +204,7 @@ Familia OpenAI
         <td>El Administrador de Agentes crea un agente por espacio de trabajo</td>
         <td>Herramienta <code>Agent</code>/<code>Task</code></td>
         <td><code>/goal</code> (ejecución hasta completar) o confirmación paso a paso predeterminada; <code>/agent</code> para delegación en segundo plano</td>
-        <td>Ninguno — el PM cambia de rol de forma secuencial dentro de la sesión</td>
+        <td>Codex admite subagentes con contextos separados y delegación paralela cuando el entorno y la política lo permiten. El cambio secuencial de roles es otra opción.</td>
       </tr>
       <tr>
         <td>Unidad de ejecución paralela</td>
@@ -245,7 +212,7 @@ Familia OpenAI
         <td>Agente independiente por espacio de trabajo (Modo Local / Modo Nuevo Worktree)</td>
         <td>Múltiples llamadas <code>Agent</code> en un mensaje / Agent Teams</td>
         <td>Dentro de la sesión (el orquestador ejecuta múltiples subagentes en paralelo) + entre sesiones (múltiples terminales)</td>
-        <td>Sin paralelismo dentro de la sesión — solo entre sesiones, mediante varias terminales/ventanas</td>
+        <td>Verifique la delegación y el paralelismo en el entorno activo y aísle las áreas de escritura de archivos compartidos.</td>
       </tr>
       <tr>
         <td>Ejecución no interactiva/automatizada</td>
@@ -253,7 +220,7 @@ Familia OpenAI
         <td>(No aplicable. Centrado en GUI.)</td>
         <td>(Manejado mediante hooks de script)</td>
         <td><code>agy -p "prompt"</code>. Se ejecuta una vez y sale, adecuado para CI</td>
-        <td>(Sin mecanismo de hooks — autoimpuesto vía instrucciones de prompt en <code>CODEX.md</code>)</td>
+        <td>Verifique capacidades, permisos y política del proyecto</td>
       </tr>
       <tr>
         <td>Hooks de automatización</td>
@@ -261,7 +228,7 @@ Familia OpenAI
         <td>(No aplicable)</td>
         <td>Soportado</td>
         <td>(En lugar de hooks, verificar los registros de ejecución por subagente mediante <code>agy inspect</code>)</td>
-        <td>No soportado — no ejecuta en absoluto el conjunto de hooks del espacio de trabajo</td>
+        <td>Las configuraciones de confianza admiten los hooks SessionStart y UserPromptSubmit. Compruebe la configuración y los registros para las demás puertas y su ejecución real.</td>
       </tr>
       <tr>
         <td>Enviar mensajes adicionales a un subagente en ejecución</td>
@@ -269,7 +236,7 @@ Familia OpenAI
         <td>Posible. Puede intercambiar mensajes de aprobación/retroalimentación en la Bandeja de Entrada e intervenir en un agente en progreso</td>
         <td>Igual que Claude Desktop App. No posible para una llamada <code>Agent</code> única; posible para Agent Teams mediante <code>SendMessage</code></td>
         <td>Puede verificar el estado (<code>/agents</code>) para una tarea en segundo plano delegada mediante <code>/agent</code>, pero hay capacidad limitada para intervenir y cambiar instrucciones durante la ejecución</td>
-        <td>No aplicable — no existe subagente alguno</td>
+        <td>Verifique la delegación y el paralelismo en el entorno activo y aísle las áreas de escritura de archivos compartidos.</td>
       </tr>
       <tr>
         <td>Comunicación directa entre subagentes</td>
@@ -277,7 +244,7 @@ Familia OpenAI
         <td>No posible. Los espacios de trabajo (agentes) están deliberadamente aislados entre sí (ver la advertencia de "superposición cognitiva" en §2); la comunicación siempre pasa por un humano</td>
         <td>Igual que Claude Desktop App</td>
         <td>No posible. Los resultados de los subagentes creados dinámicamente se agregan solo a través del orquestador; los subagentes no se comunican directamente entre sí</td>
-        <td>No aplicable — cada "rol" ocurre en secuencia dentro de una única sesión del PM</td>
+        <td>Verifique la delegación y el paralelismo en el entorno activo y aísle las áreas de escritura de archivos compartidos.</td>
       </tr>
     </tbody>
   </table>
@@ -287,7 +254,7 @@ Familia OpenAI
     <span class="badge badge-alias">Soporte completo de paridad CLI</span>
     <span class="badge badge-new">Muchas funciones experimentales</span>
   </p>
-  <div class="note">Hay un criterio que separa las dos filas anteriores. <strong>¿El subagente es "una llamada de un solo uso que solo devuelve un resultado una vez delegado" o "una entidad tipo compañero que permanece activa"?</strong> La llamada <code>Agent</code>(Task) única de Claude Code/App y los subagentes dinámicos de la interfaz de línea de comandos de Antigravity se acercan más a lo primero. Una vez generados, manejan todo solos hasta el final y solo devuelven un resumen, por lo que no hay forma de dar nuevas instruccaciones a mitad de camino ni hacer que conversen con otro subagente. Los Agent Teams de Claude Code/App, por el contrario, son lo segundo — cada compañero puede enviar mensajes directamente a otro mediante <code>SendMessage</code> (ya cubierto en el ejercicio P-1 del Capítulo 2 §1). Antigravity (Escritorio) no soporta la comunicación entre agentes en absoluto, pero en su lugar permite que un humano converse individualmente con cada agente en progreso a través de la Bandeja de Entrada — esto es lo que lo distingue de las otras tres herramientas. Codex queda fuera de este espectro por completo — no existe el concepto de subagente desde el principio, así que la pregunta "de un solo uso vs. compañero" ni siquiera aplica.</div>
+  <div class="note">Verifique la delegación y el paralelismo en el entorno activo y aísle las áreas de escritura de archivos compartidos.</div>
 
   <hr>
 
@@ -296,9 +263,9 @@ Familia OpenAI
   <ol style="margin:0 0 16px 20px;line-height:2;">
     <li><strong>Si solo quiere familiarizarse primero mediante GUI.</strong> Comience con Claude Desktop App o Antigravity (Escritorio). Este es el camino predeterminado del manual.</li>
     <li><strong>Si necesita supervisar varios proyectos diferentes a la vez.</strong> El Administrador de Agentes de Antigravity (Escritorio) (aislamiento por espacio de trabajo) está diseñado exactamente para este escenario.</li>
-    <li><strong>Si necesita automatización basada en hooks (puertas de auditoría/QA).</strong> Cambie a Claude Code (CLI). Claude Desktop App y las familias Antigravity/Codex no tienen hooks automáticos correspondientes.</li>
+    <li>Las configuraciones de confianza admiten los hooks SessionStart y UserPromptSubmit. Compruebe la configuración y los registros para las demás puertas y su ejecución real.</li>
     <li><strong>Si quiere que un orquestador divida las cosas por sí mismo sin definir subagentes uno por uno.</strong> Antigravity CLI (<code>agy</code>) crea subagentes dinámicamente a partir de un objetivo. A cambio, el control granulado es relativamente limitado.</li>
-    <li><strong>Si ya tiene una suscripción/entorno de Codex y quiere seguir usándolo.</strong> Puede practicar con Codex (Escritorio/CLI). Los ejercicios que dependen de subagentes, ejecución paralela o hooks (Agent Teams, SendMessage, etc.) deben releerse usando el enfoque de cambio-de-rol-secuencial descrito en §3.</li>
+    <li>Codex admite subagentes con contextos separados y delegación paralela cuando el entorno y la política lo permiten. El cambio secuencial de roles es otra opción.</li>
   </ol>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -400,7 +367,7 @@ Familia OpenAI
     </svg>
   </div>
 
-  <p style="font-size:13px;color:var(--text-dim);margin:4px 0 16px;">El flujo de decisión anterior muestra el criterio de elección entre las cuatro herramientas Claude/Antigravity. Codex (Escritorio/CLI) no tiene el eje de subagentes/hooks para ubicarlo en este diagrama — si ya cuenta con un entorno Codex es, en la práctica, el único factor decisivo, y en ese caso consulte §3 para releer los ejercicios con el enfoque de cambio-de-rol-secuencial.</p>
+  <p style="font-size:13px;color:var(--text-dim);margin:4px 0 16px;">Verifique capacidades, permisos y política del proyecto.</p>
 
   <p >💡 <strong>Idea clave:</strong> Las seis herramientas comparten la misma estructura básica de ingeniería de arnés: "dar a los roles un alcance estrecho y dejar que un orquestador los coordine." Lo que cambia es en qué entorno de ejecución (CLI/GUI, hooks o no, si los subagentes están predefinidos, creados sobre la marcha, o no existen en absoluto) se construye esa estructura.</p>
 
@@ -430,7 +397,7 @@ Familia OpenAI
       </tr>
       <tr>
         <td><code>CODEX.md</code></td>
-        <td>Comportamiento detallado específico de Codex CLI/Desktop App — cambio de rol secuencial del PM en lugar de subagentes nativos, autoimposición vía prompt en lugar de hooks</td>
+        <td>Verifique capacidades, permisos y política del proyecto</td>
         <td>Codex CLI, Codex Desktop App</td>
       </tr>
     </tbody>

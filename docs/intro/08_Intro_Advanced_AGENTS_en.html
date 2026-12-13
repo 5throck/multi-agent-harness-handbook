@@ -58,7 +58,7 @@
        ═══════════════════════════════════════════════════════ -->
   <h2 id="spec-format">Spec Format</h2>
 
-  <p>Each agent entry in AGENTS.md is a Markdown section that begins with <code>## Agent: {name}</code>. Within this section, fields such as role, input, output, permissions, and handoff are described in a free-form manner. The standard specification does not enforce a strict schema; it relies on conventions that tools commonly recognize.</p>
+  <p>The exercise below uses <code>## Agent: {name}</code> as an example heading. The actual registration format and invocation name depend on the project and tool.</p>
 
   <div class="table-compare">
   <table>
@@ -67,7 +67,7 @@
       <tr>
         <td><code>## Agent: {name}</code></td>
         <td>Agent identifier. In the Claude family, this must match the <code>subagent_type</code> value to be invokable</td>
-        <td>Required</td>
+        <td>Example</td>
         <td><code>## Agent: reviewer</code></td>
       </tr>
       <tr>
@@ -124,7 +124,7 @@ handoff_to: reviewer (proceeds to review after the draft is complete)</pre>
   <button class="copy-btn">Copy</button>
 </div>
 
-  <div class="note">AGENTS.md is not an instruction directed at an AI tool but a <strong>registry of roles defined by a human</strong>. The Claude family reads this registry and "translates" it into tool-specific definition files (<code>.claude/agents/*.md</code>), the Antigravity family has its orchestration read and interpret the registry directly, and the Codex family — without separate subagent definitions — has the PM read the registry as role context and interpret it through sequential role switching (<a href="../practice/06_Practice_Manual_C_en.html">Chapter 6 §1-C</a>).</div>
+  <div class="note">In this workspace AGENTS.md provides a role registry and references, but its §0 PM bootstrap is an explicitly binding instruction for the current session. Check the repository configuration for platform-specific capabilities and applicable instructions.</div>
 
   <!-- ═══════════════════════════════════════════════════════
        2. Tool-Specific Implementation Mapping
@@ -201,7 +201,7 @@ handoff_to: reviewer (proceeds to review after the draft is complete)</pre>
       <text x="420" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="var(--accent-purple)">Orchestrator interprets in real time</text>
     </svg>
   </div>
-  <div class="note">The Codex family, like Antigravity, interprets the registry directly without definition files — but not through orchestrator-driven dynamic generation; instead the <strong>PM switches role contexts sequentially</strong>. See <a href="../practice/06_Practice_Manual_C_en.html">Chapter 6 §1-C</a>.</div>
+  <div class="note">Codex can delegate to subagents with separate contexts when the environment and policy permit. Sequential role switching remains one option.</div>
 
   <!-- ═══════════════════════════════════════════════════════
        3. Authoring Guide
@@ -256,7 +256,7 @@ Role: Finalizes the document by incorporating feedback.</pre>
     <tbody>
       <tr>
         <td><strong>Create</strong></td>
-        <td>Adds a <code>## Agent: {name}</code> section to AGENTS.md</td>
+        <td>Updates the AGENTS.md roster and agents/*.md role definitions according to project policy</td>
         <td><code>bun run agent:verify</code> — structural completeness</td>
       </tr>
       <tr>

@@ -81,7 +81,7 @@
   <p>Repasemos uno por uno cómo se aplica la clasificación LOCKED/MERGE/PRESERVE cubierta en §1 a archivos reales.</p>
   <ul>
     <li><strong>Ejemplo de LOCKED — <code>.githooks/pre-commit</code></strong>: este archivo ejecuta puertas de seguridad como escaneo de secretos y validación de mensajes de commit. Si esta validación difiriera por proyecto, la barra de seguridad general de la organización variaría de proyecto en proyecto — por lo que <code>upgrade-project.ts</code> siempre sobreescribe este archivo con la última versión de L1 independientemente de las modificaciones locales.</li>
-    <li><strong>Ejemplo de MERGE — <code>CLAUDE.md</code></strong>: este archivo contiene un bloque envuelto en <code>&lt;!-- WORKSPACE-MANAGED --&gt;...&lt;!-- /WORKSPACE-MANAGED --&gt;</code> (ej., reglas de puerta de enlace del PM) junto con reglas específicas del proyecto fuera de ese bloque (ej., "este proyecto siempre escribe mensajes de commit en coreano"). Durante la actualización, solo el interior del marcador se reemplaza con la última versión de L1, mientras que las reglas específicas del proyecto fuera del marcador se dejan intactas.</li>
+    <li><strong>Ejemplo de MERGE — <code>CLAUDE.md</code></strong>: este archivo contiene un bloque envuelto en <code>&lt;!-- WORKSPACE-MANAGED --&gt;...&lt;!-- /WORKSPACE-MANAGED --&gt;</code> (ej., reglas de puerta de enlace del PM) junto con reglas específicas del proyecto fuera de ese bloque (ej., "este proyecto mantiene un glosario del dominio en la documentación"). Durante la actualización, solo el interior del marcador se reemplaza con la última versión de L1, mientras que las reglas específicas del proyecto fuera del marcador se dejan intactas.</li>
     <li><strong>Ejemplo de PRESERVE — <code>docs/context.md</code></strong>: este archivo documenta de qué trata el proyecto, por lo que L1 solo verifica que existe y nunca toca su contenido.</li>
   </ul>
   <p>Observar los tres ejemplos lado a lado aclara los criterios de clasificación — <strong>¿un cambio llevaría a un incidente de seguridad/gobernanza (LOCKED)? ¿Deben coexistir reglas organizacionales y contexto del proyecto en un mismo archivo (MERGE)? ¿Es la identidad misma del proyecto (PRESERVE)?</strong> Al añadir un nuevo archivo a la plantilla base de este repositorio, hacer estas tres preguntas en orden suele hacer obvia la categoría de inmediato.</p>
@@ -106,8 +106,8 @@ tier: high                     # declaración escalar única (ADR-0102): solo el
     <thead><tr><th>Nivel</th><th>Propósito</th><th>Ejemplo de la Familia Claude</th><th>Ejemplo de la Familia Antigravity</th><th>Ejemplo de la Familia Codex</th><th>Ejemplo de Z.AI (GLM)</th></tr></thead>
     <tbody>
       <tr><td><strong>Alto</strong></td><td>Razonamiento complejo, diseño de arquitectura, planificación</td><td>claude-opus-5-5</td><td>gemini-4-carbon</td><td>gpt-6.2-sol</td><td>glm-5.4</td></tr>
-      <tr><td><strong>Medio</strong></td><td>Revisión de código, pruebas, revisión de PR, puertas de calidad</td><td>claude-sonnet-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
-      <tr><td><strong>Bajo</strong></td><td>Codificación rápida y repetitiva, mantenimiento de scripts</td><td>claude-haiku-5-5</td><td>gemini-3.8-flash</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Medio</strong></td><td>Revisión de código, pruebas, revisión de PR, puertas de calidad</td><td>claude-sonnet-5-5</td><td>gemini-4-neon</td><td>gpt-6.1-terra</td><td>glm-5.3-flash</td></tr>
+      <tr><td><strong>Bajo</strong></td><td>Codificación rápida y repetitiva, mantenimiento de scripts</td><td>claude-haiku-5-5</td><td>gemini-4-hydrogen</td><td>gpt-6-luna</td><td>glm-5.3-flash</td></tr>
     </tbody>
   </table>
   </div>

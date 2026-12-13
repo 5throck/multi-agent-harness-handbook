@@ -64,8 +64,8 @@ Google family
 └── <span class="cmd">Antigravity CLI (agy)</span>           <span class="desc">ターミナルベース — オーケストレータが動的にサブエージェントを生成</span>
 
 OpenAI family
-├── <span class="cmd">Codex Desktop App</span>              <span class="desc">GUIベース。ネイティブなサブエージェントツールなし — PMが順次実行で役割を代行</span>
-└── <span class="cmd">Codex CLI</span>                      <span class="desc">ターミナルベース。フックスイートを実行しない — ガバナンス規則はプロンプトで自己強制</span>
+├── <span class="cmd">Codex Desktop App</span>              <span class="desc">機能・権限・プロジェクト方針を確認</span>
+└── <span class="cmd">Codex CLI</span>                      <span class="desc">機能・権限・プロジェクト方針を確認</span>
 </pre>
   <button class="copy-btn">Copy</button>
 </div></div>
@@ -168,48 +168,15 @@ OpenAI family
 
   <hr>
 
-  <h2 id="section-3">3. Codex Desktop App vs Codex CLI</h2>
-  <p>OpenAI陣営は<strong>Codex</strong>です。Codex Desktop AppとCodex CLIはどちらもリポジトリルートの<code>CODEX.md</code>を読み込んで行動指針に従いますが、前述の4ツールと構造的に異なる点が一つあります — <strong>Codexにはネイティブなサブエージェントツールがありません。</strong> Claude系の<code>Agent</code>/<code>Task</code>ツールや、Antigravity系の動的サブエージェント生成に相当する機能がCodexには存在しないため、複数の専門エージェントをオーケストレーションするハーネスパターンそのものを別の方法で実装する必要があります。</p>
-
-  <h3>サブエージェントがないなら — PMが直接順次実行する</h3>
-  <p>Codexでは、PM（オーケストレータ）の役割は、各専門エージェントの定義ファイル（<code>agents/&lt;name&gt;.md</code>）を<strong>役割コンテキストとして直接読み込んだ後</strong>、同じセッション内でその役割が担う作業を順番にこなすことで果たされます。別プロセスやサブエージェントをスポーンするのではなく、PM自身が「今は設計エージェントのように考え、次は実装エージェントのように考える」という具合に役割を着替えながら段階を踏みます。並列実行や独立したコンテキストウィンドウの分離はなく、すべての段階が一つの線形セッション内で行われます。</p>
-  <div class="note">例えるなら、Claude Code/Appは「業務ごとに違う社員を呼ぶ」方式、Antigravity CLIは「その都度フリーランサーを調達する」方式だとすれば、Codexは<strong>「一人がマニュアルを切り替えながら複数の役割を一人でこなす」</strong>方式です。役割切り替えのオーバーヘッドはありませんが、本当の並列実行や役割間の直接コミュニケーション（SendMessageなど）は最初から不可能です。</div>
-
-  <h3>フックがないなら — プロンプトで自己強制する</h3>
-  <p>Codexはワークスペースのフックスイートを実行しません。Claude Codeの<code>PostToolUse</code>/<code>TeammateIdle</code>/<code>TaskCompleted</code>のような自動発火イベントに対応する仕組みがないため、監査スクリプトの実行やゲートルールといったガバナンスは、<code>CODEX.md</code>に明記された指針をPMが<strong>毎セッション自ら認識して実行する</strong>方式（プロンプト自己強制）で代替します。これはAntigravity Desktopがフックなしでこの隙間をGUIで埋めるのとはまた違う方式です — Antigravityは「その機能自体がない」のに対し、Codexは「機能は必要だがフックの代わりにプロンプト指針で実装する」という違いがあります。</p>
-
-  <div class="table-compare">
-  <table>
-    <thead><tr><th>機能</th><th>Codex Desktop App</th><th>Codex CLI</th></tr></thead>
-    <tbody>
-      <tr>
-        <td>ネイティブなサブエージェントツール</td>
-        <td>未対応 — PMが<code>agents/&lt;name&gt;.md</code>を役割コンテキストとして読み込み、セッション内で順次実行</td>
-        <td>同じ（Desktop Appと構造上の違いなし）</td>
-      </tr>
-      <tr>
-        <td>自動化フック（PostToolUseなど）</td>
-        <td>未対応 — ガバナンスは<code>CODEX.md</code>のプロンプトで自己強制</td>
-        <td>未対応（同じ）</td>
-      </tr>
-      <tr>
-        <td>並列実行</td>
-        <td>未対応（単一の線形セッション）</td>
-        <td>複数のターミナルを開けばセッション間並列は可能 — セッション内並列は未対応</td>
-      </tr>
-      <tr>
-        <td>設定/スキルの場所</td>
-        <td><code>.codex/skills/</code>、<code>.codex/prompts/</code>、<code>.codex/config.toml</code></td>
-        <td>同じ</td>
-      </tr>
-    </tbody>
-  </table>
-  </div>
-
-  <div class="warning-box">Codexで本ハンドブックのマルチエージェント実習に取り組む際は、「サブエージェントを呼び出す」という表現を<strong>「PMが該当する役割の定義ファイルを読み込み、その役割を遂行する」</strong>と読み替えてください。成果物は同じように作れますが、実行モデルが根本的に異なるため、Agent Teams・SendMessageのように実行中に別のサブエージェントと通信する実習はCodexではそのまま再現できません。</div>
+  <h2 id="section-3">3. Codex Desktop App と Codex CLI</h2>
+  <p>現在の Codex は独立したコンテキストのサブエージェントをサポートし、環境と設定が許す場合は並列委任も可能です。順次の役割切り替えも選択できます。利用可能な機能と権限は現在のセッションとリポジトリ方針で確認します。</p>
+  <p>この workspace の Codex は信頼済み設定で SessionStart と UserPromptSubmit フックに対応します。Claude のすべてのイベントやゲートが同じとは限らないため、CODEX.md と実行ログを確認します。</p>
+  <p>役割定義は agents/&lt;name&gt;.md に置けます。委任前に入力・出力・権限を明確にし、共有ファイルの書き込み範囲を分離します。</p>
+  <p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">サブエージェントの公式ドキュメント</a></p>
 
   <hr>
 
+  <p>Codex Desktop と CLI の機能・設定はバージョンや環境により異なる。プロジェクトの .codex/skills/、.codex/prompts/、.codex/config.toml の適用範囲は設定と公式文書で確認する。</p>
   <h2 id="section-4">4. マルチエージェント対応比較表</h2>
   <div class="table-compare">
   <table>
@@ -229,7 +196,7 @@ OpenAI family
         <td>（Agent Managerがワークスペースごとに運用。分離はワークスペース/プロジェクト単位で、個別のエージェント定義ファイルという概念ではない。）</td>
         <td><code>.claude/agents/*.md</code>（事前定義）</td>
         <td>オーケストレータが目標から動的に生成（事前定義不要）</td>
-        <td>ネイティブなサブエージェントツールなし — PMが<code>agents/&lt;name&gt;.md</code>を役割コンテキストとして読み込む</td>
+        <td>Codex は環境と方針が許せば独立したコンテキストのサブエージェントと並列委任に対応する。順次の役割切り替えも可能。</td>
       </tr>
       <tr>
         <td>サブエージェント呼び出し方法</td>
@@ -237,7 +204,7 @@ OpenAI family
         <td>Agent Managerがワークスペースごとにエージェントを作成</td>
         <td><code>Agent</code>/<code>Task</code>ツール</td>
         <td><code>/goal</code>（完了まで実行）またはデフォルトのステップバイステップ確認。<code>/agent</code>でバックグラウンド委譲</td>
-        <td>なし — PMがセッション内で役割を切り替えながら順次実行</td>
+        <td>Codex は環境と方針が許せば独立したコンテキストのサブエージェントと並列委任に対応する。順次の役割切り替えも可能。</td>
       </tr>
       <tr>
         <td>並列実行単位</td>
@@ -245,7 +212,7 @@ OpenAI family
         <td>ワークスペースごとの独立エージェント（ローカルモード / 新規ワークツリーモード）</td>
         <td>1メッセージ内の複数<code>Agent</code>呼び出し / Agent Teams</td>
         <td>セッション内（オーケストレータが複数サブエージェントを並列実行）+ セッション間（複数ターミナル）</td>
-        <td>セッション内並列なし — 複数のターミナル/ウィンドウによるセッション間並列のみ</td>
+        <td>委任と並列処理の対応を現在の環境で確認し、共有ファイルの書き込み範囲を分離する。</td>
       </tr>
       <tr>
         <td>非インタラクティブ/自動実行</td>
@@ -253,7 +220,7 @@ OpenAI family
         <td>（該当なし。GUI中心。）</td>
         <td>（スクリプトフックで対応）</td>
         <td><code>agy -p "prompt"</code>。1回実行して終了。CIに適している</td>
-        <td>（フック機構自体がない — <code>CODEX.md</code>のプロンプトで自己強制）</td>
+        <td>機能・権限・プロジェクト方針を確認</td>
       </tr>
       <tr>
         <td>自動化フック</td>
@@ -261,7 +228,7 @@ OpenAI family
         <td>（該当なし）</td>
         <td>対応</td>
         <td>（フックの代わりに<code>agy inspect</code>でサブエージェントごとの実行ログを確認）</td>
-        <td>非対応 — ワークスペースのフックスイートを一切実行しない</td>
+        <td>信頼済み設定では SessionStart と UserPromptSubmit フックを使用できる。他のゲートと実際の実行は設定とログを確認する。</td>
       </tr>
       <tr>
         <td>実行中のサブエージェントへの追加メッセージ送信</td>
@@ -269,7 +236,7 @@ OpenAI family
         <td>可能。受信トレイで承認/フィードバックメッセージをやり取りし、実行中のエージェントに介入できる</td>
         <td>Claude Desktop Appと同じ。単一<code>Agent</code>呼び出しは不可。Agent Teamsは<code>SendMessage</code>で可能</td>
         <td><code>/agent</code>で委譲したバックグラウンドタスクの状態は確認（<code>/agents</code>）できるが、実行中に指示を変更する能力は限定的</td>
-        <td>該当なし — そもそもサブエージェントが存在しない</td>
+        <td>委任と並列処理の対応を現在の環境で確認し、共有ファイルの書き込み範囲を分離する。</td>
       </tr>
       <tr>
         <td>サブエージェント間の直接通信</td>
@@ -277,7 +244,7 @@ OpenAI family
         <td>不可。ワークスペース（エージェント）は意図的に相互に分離されている（§2の「認知的オーバーラップ」警告参照）。通信は常に人間を経由</td>
         <td>Claude Desktop Appと同じ</td>
         <td>不可。動的に生成されたサブエージェントの結果はオーケストレータを通じてのみ集約。サブエージェント同士は直接通信しない</td>
-        <td>該当なし — すべての「役割」は一つのPMセッション内で順に起こる</td>
+        <td>委任と並列処理の対応を現在の環境で確認し、共有ファイルの書き込み範囲を分離する。</td>
       </tr>
     </tbody>
   </table>
@@ -287,7 +254,7 @@ OpenAI family
     <span class="badge badge-alias">Full CLI parity support</span>
     <span class="badge badge-new">Many experimental features</span>
   </p>
-  <div class="note">上の2行を分ける基準が1つあります。<strong>サブエージェントは「委譲して結果を一度だけ返すワンショット呼び出し」か、「存続し続けるチームメイト的な存在」か？</strong> Claude Code/Appの単一<code>Agent</code>(Task)呼び出しとAntigravityコマンドラインインターフェース（CLI）の動的サブエージェントは前者に近いです。一度生成されると最後まで単独で処理し、要約だけを返すため、途中で新しい指示を出したり別のサブエージェントと会話したりする手段はありません。対照的にClaude Code/AppのAgent Teamsは後者です。各チームメイトは<code>SendMessage</code>で別のメンバーに直接メッセージを送信できます（第2章 §1のP-1演習で既に扱いました）。Antigravity (Desktop)はエージェント間通信を全くサポートしませんが、代わりに受信トレイを通じて人間が各実行中エージェントと個別に会話できます。これが他の3つのツールとの違いです。Codexはこのスペクトラムの外にあります — そもそもサブエージェントという概念自体がないため、「ワンショット」か「チームメイト」かを論じる対象がありません。</div>
+  <div class="note">委任と並列処理の対応を現在の環境で確認し、共有ファイルの書き込み範囲を分離する。</div>
 
   <hr>
 
@@ -296,9 +263,9 @@ OpenAI family
   <ol style="margin:0 0 16px 20px;line-height:2;">
     <li><strong>まずはGUIで感触をつかみたい場合。</strong>Claude Desktop AppまたはAntigravity (Desktop)から始めてください。これが本ハンドブックのデフォルトレベルです。</li>
     <li><strong>複数の異なるプロジェクトを同時に管理したい場合。</strong>Antigravity (Desktop)のAgent Manager（ワークスペースごとの分離）はまさにこのシナリオのために設計されています。</li>
-    <li><strong>フックベースの自動化（監査/QAゲート）が必要な場合。</strong>Claude Code (CLI)に移行してください。Claude Desktop AppとAntigravity・Codex系には対応する自動フックがありません。</li>
+    <li>信頼済み設定では SessionStart と UserPromptSubmit フックを使用できる。他のゲートと実際の実行は設定とログを確認する。</li>
     <li><strong>サブエージェントを一つ一つ定義せず、オーケストレータに自律的に分割させたい場合。</strong>Antigravity CLI (<code>agy</code>)は目標から動的にサブエージェントを生成します。ただし、きめ細かな制御はやや限定的です。</li>
-    <li><strong>すでにCodexの契約・環境があり、そのまま使いたい場合。</strong>Codex (Desktop/CLI)で実習できます。ただし、サブエージェント・並列実行・フックに依存する実習（Agent Teams、SendMessageなど）は、§3で説明した順次-役割-切り替え方式に読み替えてください。</li>
+    <li>Codex は環境と方針が許せば独立したコンテキストのサブエージェントと並列委任に対応する。順次の役割切り替えも可能。</li>
   </ol>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -400,7 +367,7 @@ OpenAI family
     </svg>
   </div>
 
-  <p style="font-size:13px;color:var(--text-dim);margin:4px 0 16px;">上の意思決定フローはClaude/Antigravity系4ツールの選択基準を示しています。Codex (Desktop/CLI)にはこの図に乗せるサブエージェント・フックの軸自体がありません — 「すでにCodex環境があるか」が事実上唯一の判断基準であり、あるなら§3を参照して順次-役割-切り替え方式に読み替えてください。</p>
+  <p style="font-size:13px;color:var(--text-dim);margin:4px 0 16px;">機能・権限・プロジェクト方針を確認.</p>
 
   <p >💡 <strong>重要ポイント:</strong> 6つのツールはすべて同じ基本ハーネスエンジニアリング構造を共有しています。「狭い役割を与え、オーケストレータがそれらを調整する」。変わるのは、その構造が載る実行環境（CLI/GUI、フックの有無、サブエージェントが事前定義・動的生成・そもそも存在しないかのいずれか）です。</p>
 
@@ -430,7 +397,7 @@ OpenAI family
       </tr>
       <tr>
         <td><code>CODEX.md</code></td>
-        <td>Codex CLI/Desktop App固有の詳細動作 — ネイティブなサブエージェントがないためPM順次実行方式、フックの代わりにプロンプト自己強制ルールを記す</td>
+        <td>機能・権限・プロジェクト方針を確認</td>
         <td>Codex CLI、Codex Desktop App</td>
       </tr>
     </tbody>

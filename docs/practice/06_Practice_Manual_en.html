@@ -71,23 +71,23 @@ Using Harness-Based Multi-Agent Teams (based on the Desktop app, with CLI noted 
 ├── Defining Subagents/Roles
 │   ├── Claude Desktop App / Claude Code    .claude/agents/*.md (YAML frontmatter, predefined — same for both)
 │   ├── Antigravity(Desktop) / CLI  No definition file — the orchestrator dynamically creates subagents based on the goal
-│   └── Codex Desktop App / CLI     References agents/&lt;name&gt;.md as read-only role context (same for both)
+│   └── Codex Desktop App / CLI — Claude uses predefined agent files, while Antigravity may delegate dynamically. Codex supports subagents with separate contexts and sequential role switching; actual use depends on the environment and repository policy.
 ├── Invoking/Delegating Subagents
 │   ├── Claude Desktop App / Claude Code    Agent(Task) tool — description / prompt / subagent_type
 │   ├── Antigravity(Desktop)/CLI    Agent Manager UI (Desktop) · /goal, /agent, /agents panel (CLI)
-│   └── Codex Desktop App/CLI       None — the PM switches roles sequentially within the session
+│   └── Codex Desktop App/CLI — Claude uses Agent/Task, and Antigravity uses Agent Manager or commands. Codex can also delegate to subagents when the environment and policy permit.
 ├── Parallel Execution
 │   ├── Claude Desktop App                  Agent Teams (in-process only)
 │   ├── Claude Code                 Agent Teams (in-process/tmux) + multiple Agent calls in one message
 │   ├── Antigravity Desktop         Agent Manager — per-workspace agents (Local/New Worktree Mode)
 │   ├── Antigravity CLI             Parallel subagents within a session + parallel across sessions (multiple terminals)
-│   └── Codex Desktop App/CLI       No within-session parallelism — only cross-session via multiple windows/terminals
+│   └── Codex Desktop App/CLI — Tools support parallel work in different ways. Codex can also delegate in parallel with separate contexts when the environment and policy permit.
 └── Automation/Hooks
-    ├── Claude Desktop App                  Hooks do not fire — manual execution required
+    ├── Claude Desktop App                  Hook execution observed intermittently — verify actual execution
     ├── Claude Code                 PostToolUse/TeammateIdle/TaskCompleted hooks fire automatically
     ├── Antigravity Desktop         Not applicable — GUI-centric
     ├── Antigravity CLI             agy -p "prompt" (for non-interactive CI), agy inspect (check configuration)
-    └── Codex Desktop App/CLI       Runs no hook suite — CODEX.md instructions are self-enforced by the PM via the prompt
+    └── Codex Desktop App/CLI — Claude Desktop hook execution has been observed to be intermittent. In this workspace, Codex supports SessionStart and UserPromptSubmit in trusted configurations. Verify other gates in the active environment and logs.
 </pre>
   <button class="copy-btn">Copy</button>
 </div></div>
@@ -141,13 +141,7 @@ Using Harness-Based Multi-Agent Teams (based on the Desktop app, with CLI noted 
   <!-- ── Section 1 ── -->
   <h2 id="section-1">1. Defining Subagents — Predefined vs. Dynamic Creation</h2>
 
-  <p>The Anthropic family (Claude Desktop App/Claude Code) predefines each subagent as a single markdown file under the project folder. The Google family (Antigravity Desktop/CLI) has no separate definition file — the orchestrator creates subagents on the fly based on the given goal. The OpenAI family (Codex Desktop App/CLI) has no native subagents at all — the PM references <code>agents/&lt;name&gt;.md</code> in the workspace-common folder as read-only role context. Below, we first cover Claude Desktop App and Antigravity(Desktop) as the baseline, then introduce each one's CLI counterpart and Codex.</p>
-
-  <p >
-    The concrete definition/invocation method for the Claude family is covered in <a href="06_Practice_Manual_A_en.html">§1-A Claude-Centered</a>,
-    the concrete method for the Antigravity family is covered in <a href="06_Practice_Manual_B_en.html">§1-B Antigravity-Centered</a>,
-    and the concrete method for the Codex family is covered in <a href="06_Practice_Manual_C_en.html">§1-C Codex-Centered</a>.
-  </p>
+  <p>Claude uses predefined agent files, while Antigravity may delegate dynamically. Codex supports subagents with separate contexts and sequential role switching; actual use depends on the environment and repository policy.</p>
 
   <div class="table-compare">
   <table>
@@ -157,7 +151,7 @@ Using Harness-Based Multi-Agent Teams (based on the Desktop app, with CLI noted 
         <td><code>name</code></td>
         <td>Required. Must match the <code>subagent_type</code> value to be invokable</td>
         <td rowspan="4">Not applicable — there is no definition file itself; the orchestrator determines the role and tool scope on its own at execution time to create the subagent</td>
-        <td rowspan="4">No invocation concept — <code>agents/&lt;name&gt;.md</code> is just a read-only role document the PM references, and its frontmatter fields play no part in execution</td>
+        <td rowspan="4">Claude uses predefined agent files, while Antigravity may delegate dynamically. Codex supports subagents with separate contexts and sequential role switching; actual use depends on the environment and repository policy.</td>
       </tr>
       <tr>
         <td><code>description</code></td>
@@ -175,29 +169,23 @@ Using Harness-Based Multi-Agent Teams (based on the Desktop app, with CLI noted 
   </table>
   </div>
 
-  <div class="warning-box">Antigravity (Desktop/CLI) has no concept of a "subagent definition file" at all — forcing a beginner exercise that mirrors Claude Desktop App/Code's <code>reviewer.md</code> example onto Antigravity would misrepresent the facts. The "introductory exercise" for Antigravity isn't creating a file — it's giving it a goal and observing how the orchestrator breaks down the work on its own. Codex (Desktop/CLI) goes a step further — <strong>there is no subagent invocation at all</strong>. The phrase "Codex invokes the reviewer subagent" is wrong. The PM simply references <code>agents/reviewer.md</code> and thinks like that role.</div>
+  <div class="warning-box">Definition and invocation differ by platform. Check the active environment and workspace policy before delegating with Codex.</div>
 
   <hr>
 
   <!-- ── Section 2 ── -->
   <h2 id="section-2">2. Invoking/Delegating Subagents</h2>
 
-  <p>The Anthropic family (Claude Desktop App/Claude Code) spawns a subagent in a separate context using the <code>Agent</code>/<code>Task</code> tool. The Google family (Antigravity Desktop/CLI) delegates a goal to an agent via the Agent Manager UI or slash commands. The OpenAI family (Codex Desktop App/CLI) has no "invocation" action at all — the PM sequentially switches roles within the same session and keeps working.</p>
-
-  <p >
-    The concrete invocation method for the Claude family is covered in <a href="06_Practice_Manual_A_en.html#section-2">§1-A Section 2</a>,
-    the concrete method for the Antigravity family is covered in <a href="06_Practice_Manual_B_en.html#section-2">§1-B Section 2</a>,
-    and the sequential role-switching approach for Codex is covered in <a href="06_Practice_Manual_C_en.html#section-2">§1-C Section 2</a>.
-  </p>
+  <p>Claude uses Agent/Task, and Antigravity uses Agent Manager or commands. Codex can also delegate to subagents when the environment and policy permit.</p>
 
   <hr>
 
   <!-- ── Section 3 ── -->
   <h2 id="section-3">3. Parallel Execution — Comparing 6 Tools</h2>
 
-  <p>All six tools can run multiple things at once in some form, but the approach differs. The Claude family uses Agent Teams / multiple Agent calls, the Antigravity family uses Agent Manager / cross-session parallelism. The Codex family <strong>has no within-session parallelism</strong> — only splitting sessions across multiple windows/terminals is possible.</p>
+  <p>Tools support parallel work in different ways. Codex can also delegate in parallel with separate contexts when the environment and policy permit.</p>
 
-  <div class="warning-box">Running multiple agents simultaneously in the same directory/workspace can cause "cognitive overlap" — a problem where one agent mistakes the output of another agent working in the same folder as its own working context (hallucination). Isolating agents by workspace or worktree is the recommended practice, and this is not a minor issue that can be skipped as an exception. Codex has no within-session parallelism to begin with, so this issue doesn't arise there.</div>
+  <div class="warning-box">When working concurrently, isolate write scopes and shared state and check for conflicts. This also applies to Codex.</div>
 
   <p >
     The Claude family's parallel execution method is covered in <a href="06_Practice_Manual_A_en.html#section-3">§1-A Section 3</a>,
@@ -215,7 +203,7 @@ Using Harness-Based Multi-Agent Teams (based on the Desktop app, with CLI noted 
         <td>Agent Teams (in-process only)</td>
         <td>Within a session + across sessions (multiple terminals)</td>
         <td>Multiple Agent calls within one message / Agent Teams (in-process + tmux)</td>
-        <td>No within-session parallelism / cross-session only via multiple windows/terminals</td>
+        <td>Tools support parallel work in different ways. Codex can also delegate in parallel with separate contexts when the environment and policy permit.</td>
       </tr>
     </tbody>
   </table>
@@ -226,7 +214,7 @@ Using Harness-Based Multi-Agent Teams (based on the Desktop app, with CLI noted 
   <!-- ── Section 4 ── -->
   <h2 id="section-4">4. Automation/Hooks — What Fires Automatically</h2>
 
-  <p>Claude Code (CLI) automatically fires event hooks (PostToolUse/TeammateIdle/TaskCompleted), but Claude Desktop App and Antigravity Desktop do not fire hooks automatically. The Antigravity command-line interface (CLI) provides non-interactive execution via <code>agy -p</code> and configuration inspection via <code>agy inspect</code>. Codex (Desktop/CLI) <strong>runs no workspace hook suite at all</strong> — instead, the PM recognizes and executes the instructions in <code>CODEX.md</code> itself, every session (prompt self-enforcement).</p>
+  <p>Claude Desktop hook execution has been observed to be intermittent. In this workspace, Codex supports SessionStart and UserPromptSubmit in trusted configurations. Verify other gates in the active environment and logs.</p>
 
   <p >
     Details on automation/hooks for the Claude family are covered in <a href="06_Practice_Manual_A_en.html#section-4">§1-A Section 4</a>,

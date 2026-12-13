@@ -101,11 +101,11 @@
   </div>
 
   <div class="note" >
-    <strong>El Principio que Sigue Todo Este Recorrido</strong> — cada escenario a continuación primero escribe el rol como una especificación <code>AGENTS.md</code> neutral respecto a la herramienta, y en Codex esa misma especificación <strong>no se "implementa" como un subagente predefinido</strong>. En su lugar, la especificación idéntica se copia en la carpeta común del espacio de trabajo <code>agents/&lt;nombre&gt;.md</code>, y durante la sesión el PM carga ese archivo como <strong>contexto de rol de solo lectura</strong> para "pensar como ese rol" y realizar el trabajo directamente. El objetivo central de esta práctica es confirmar a mano que la definición sigue siendo única mientras solo difiere la mecánica de ejecución según la herramienta — ver <a href="06_Practice_Examples_A_es.html">Cap.6 §2-A</a> y <a href="06_Practice_Examples_B_es.html">Cap.6 §2-B</a> para los equivalentes en Claude/Antigravity.
+    Este ejercicio presenta especificaciones de roles independientes de la herramienta y ejecución secuencial. Codex también admite delegar en subagentes con contextos separados cuando el entorno y la política lo permiten.
   </div>
 
   <div class="warning-box">
-    Codex no tiene ninguna herramienta para generar subagentes. Cada vez que este documento dice "invocar un rol", significa <strong>"el PM carga el archivo de definición de ese rol y ejecuta el rol"</strong>, y "ejecutar en paralelo" significa <strong>sesiones separadas distribuidas en múltiples terminales/ventanas</strong>, no algo que ocurre dentro de una sola sesión. Ten esta distinción presente mientras recorres los escenarios siguientes.
+    Compruebe las funciones de delegación y paralelismo de Codex en el entorno activo y la política del repositorio. Este escenario practica la lectura directa de un documento de rol como alternativa.
   </div>
 
   <!-- ══════════════════════════════ Preparación ══════════════════════════════ -->
@@ -305,16 +305,16 @@ EOF</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                El PM de Codex Desktop App no genera un subagente separado. En cambio, abre <code>agents/reviewer.md</code> con la herramienta Read, carga la especificación de "rol/entrada/salida/permisos" en el contexto, y moldea su respuesta posterior según las restricciones de ese rol (solo lectura, reportando solo errores tipográficos/vacíos lógicos/mejoras) — también debe respetar por sí mismo "nunca modificar realmente el archivo". En lugar de una secuencia de generación de subagente, la pantalla muestra la llamada de herramienta del PM leyendo <code>agents/reviewer.md</code> seguida del resultado de la revisión, todo como una sesión continua.
+                En este ejemplo el PM lee <code>agents/reviewer.md</code> como contexto para una revisión de solo lectura. También puede delegarse en un subagente cuando el entorno y la política lo permiten.
               </div>
             </div>
           </li>
         </ol>
-        <p class="text-dim" style="margin-top:10px;"><strong>Idéntico en Codex CLI</strong> — ejecuta <code>codex</code> en una terminal y pega la misma oración del paso ② en el chat; la CLI lee <code>agents/reviewer.md</code> de la misma manera y responde en ese rol. No hay diferencia entre Codex Desktop App y CLI en cómo se definen y ejecutan los roles — ninguno tiene hooks que se disparen automáticamente tampoco.</p>
+        <p class="text-dim" style="margin-top:10px;">También puede probar la misma solicitud en la CLI. Verifique las funciones y la configuración de hooks en el entorno activo.</p>
       </div>
 
       <div class="tip-box">
-        <strong>Verificar el Resultado</strong> — confirma que la pantalla realmente muestra la llamada de herramienta del PM leyendo <code>agents/reviewer.md</code>. La respuesta final debe ser una lista dividida en errores tipográficos, vacíos lógicos y mejoras — si el PM responde con algo como "Lo he corregido" o edita <code>notes.txt</code> directamente, no ha respetado por sí mismo la restricción de permiso "solo lectura" en <code>agents/reviewer.md</code> (Codex no tiene un mecanismo de aplicación como la restricción <code>tools</code> de Claude — la guía del documento de rol se respeta voluntariamente por el PM).
+        El resultado debe enumerar errores, lagunas y mejoras. Verifique que los permisos de solo lectura se apliquen realmente y que el archivo no haya cambiado.
       </div>
 
       <div class="warning-box">
@@ -468,7 +468,7 @@ EOF</pre>
           </li>
         </ol>
         <div class="warning-box">
-          Dado que Codex no tiene ninguna generación en paralelo, una solicitud como "ejecuta writer y reviewer al mismo tiempo" simplemente no es válida — el PM solo puede ejecutar un rol a la vez dentro de una sola sesión de todos modos. El trabajo dependiente es por tanto siempre secuencial por naturaleza, así que los resultados salen secuenciales incluso sin decir explícitamente "haz estos dos pasos en orden" como en ①, pero sigue siendo buena práctica detallar exactamente por qué orden y qué roles pasar.
+          Especifique el orden de tareas dependientes. Las tareas independientes pueden delegarse en paralelo cuando el entorno y la política lo permiten.
         </div>
         <div class="tip-box">
           <strong>Verificar el Resultado</strong> — el chat debería mostrar llamadas de herramienta en este orden: leer <code>agents/writer.md</code> → escribir draft.txt → leer <code>agents/reviewer.md</code> → resultado de la revisión. Después de completarse, abre también <code>harness-lab/draft.txt</code> para confirmar que el borrador se guardó realmente.
@@ -488,7 +488,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Este escenario te permite ver, también en Codex, la "composición dinámica de equipo" y las "combinaciones variadas de flujo de trabajo" cubiertas en el Cap.2 §4b. Deja intactos los <code>agents/writer.md</code>·<code>agents/reviewer.md</code> de D-1 y varía solo la naturaleza de la solicitud, observando qué roles referencia realmente el mismo PM, cuántas veces y en qué orden — el punto clave es que los archivos de definición de rol nunca se vuelven a crear. Dado que Codex no tiene fan-out en paralelo, una solicitud como "revisar desde dos perspectivas al mismo tiempo" sigue siendo manejada por el PM una perspectiva a la vez, secuencialmente.
+        Varíe la solicitud y observe la selección y el orden de roles. Las revisiones independientes pueden delegarse en paralelo cuando el entorno y la política lo permiten.
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -581,21 +581,21 @@ EOF</pre>
             <div class="step-content">
               <strong>② Una Solicitud Compuesta — Combinando el Rol writer y el Rol reviewer Secuencialmente desde Dos Ángulos</strong>
               <div style="position:relative">
-                <pre class="code-block">Escribe un nuevo borrador en draft2.txt sobre el tema 'la semana laboral de cuatro días'. Una vez hecho el borrador, revísalo una vez desde un ángulo gramatical y una vez desde un ángulo lógico. Como Codex no soporta ejecución concurrente, avanza un ángulo a la vez en secuencia.</pre>
+                <pre class="code-block">Escriba un borrador nuevo en draft2.txt sobre la semana laboral de cuatro días. Cuando esté listo, revíselo desde las perspectivas de gramática y lógica. Elija cómo ejecutar las dos revisiones independientes según el entorno y la política.</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                Esta vez el PM referencia <code>agents/writer.md</code> para escribir el borrador, luego cambia a <code>agents/reviewer.md</code> y lo ejecuta dos veces secuencialmente bajo instrucciones diferentes — una vez como "ángulo gramatical" y una vez como "ángulo lógico". A diferencia del "fan-out" (revisión paralela simultánea) de Claude/Antigravity, en Codex esto siempre aparece como una <strong>repetición secuencial de 2x</strong> — los mismos dos roles aún producen una forma de flujo de trabajo completamente diferente de ①, tal como en el caso de Claude/Antigravity.
+                Una vez listo el borrador, revise la gramática y la lógica con el rol reviewer. Puede elegir ejecución secuencial o delegación paralela permitida.
               </div>
             </div>
           </li>
         </ol>
         <div class="tip-box">
-          Comparar ① y ② lado a lado deja claro que "el plantel de roles (qué roles están definidos bajo <code>agents/</code>)" y "la composición realmente usada para esta tarea (qué rol se referencia cuántas veces, en qué orden)" son dos capas diferentes. La primera está fijada de antemano en el espacio de trabajo, pero la segunda se decide de nuevo por el PM en cada solicitud — con la restricción de que en Codex siempre se decide secuencialmente.
+          La lista de roles y la composición elegida para una tarea son distintas. Compruebe dependencias y permisos al elegir ejecución secuencial o paralela.
         </div>
         <p class="text-dim" style="margin-top:10px;"><strong>Idéntico en Codex CLI</strong> — usando los mismos <code>agents/writer.md</code>/<code>agents/reviewer.md</code>, pegar las oraciones de ①② en una terminal se comporta de la misma manera.</p>
         <div class="warning-box">
-          <strong>Fallo Común</strong> — incluso cuando el PM maneja ② secuencialmente por debajo, pedir "revisarlos al mismo tiempo" puede hacer que reporte los resultados agrupados como si se hubieran hecho simultáneamente. En Codex, una redacción explícita como "en orden" o "un ángulo a la vez" mantiene el resultado predecible.
+          Compruebe los resultados por separado. El paralelismo depende del entorno y la política; evite escrituras simultáneas en el mismo archivo.
         </div>
       </div>
 
@@ -622,7 +622,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Habiendo terminado hasta D-1, un usuario experimentado quiere trabajar en dos tareas independientes que no dependen entre sí (redactar <code>topic-a.txt</code> y <code>topic-b.txt</code>) al mismo tiempo. Dado que Codex no tiene ninguna función para generar compañeros de equipo en paralelo dentro de una sola sesión, abre <strong>dos ventanas de terminal separadas (o sesiones de Codex CLI)</strong> apuntando a la misma carpeta <code>harness-lab/</code> y asigna cada tarea de forma independiente — la unidad de "paralelo" aquí es la propia sesión, no un compañero de equipo.
+        Para dos borradores independientes, se pueden usar sesiones separadas. Los entornos compatibles también permiten delegar en subagentes en paralelo. Evite conflictos de escritura en archivos compartidos.
       </div>
 
       <div class="cmd-list">
@@ -679,7 +679,7 @@ codex</pre>
       </div>
 
       <div class="related-cmds">
-        <strong>Ver También:</strong> <a href="06_Practice_Manual_C_es.html#section-3">Cap.6 §1-C Detalle de Codex — Por Qué No Hay Ejecución en Paralelo, y la Alternativa Entre Sesiones</a>
+        <strong>Ver También:</strong> <a href="06_Practice_Manual_C_es.html#section-3">Cap.6 §1-C Detalle de Codex — Delegación Paralela y Alternativas Según el Entorno</a>
       </div>
 
     </div>
@@ -821,18 +821,7 @@ codex</pre>
 
   <div class="platform-block" >
     <div class="platform-block-title">🧹 Limpieza de la Carpeta harness-lab</div>
-    <p class="text-dim" style="margin-bottom:10px;">Si ya no la necesitas, borra la carpeta completa. En macOS/Linux/Git Bash, usa el comando de abajo tal cual.</p>
-    <div style="position:relative">
-      <pre class="code-block">cd ..
-rm -rf harness-lab</pre>
-      <button class="copy-btn">Copiar</button>
-    </div>
-    <p class="text-dim" style="margin-top:10px;"><strong>En Windows PowerShell:</strong></p>
-    <div style="position:relative">
-      <pre class="code-block">cd ..
-Remove-Item -Recurse -Force harness-lab</pre>
-      <button class="copy-btn">Copiar</button>
-    </div>
+    <p class="text-dim">La carpeta puede contener un repositorio Git. Conserve los cambios y el historial necesarios y compruebe la ruta exacta y la presencia de .git. No elimine recursivamente una ruta del espacio compartido que pueda contener un repositorio Git. Consulte al propietario cómo limpiarla de forma segura.</p>
   </div>
 
   <div class="tip-box">

@@ -101,11 +101,11 @@
   </div>
 
   <div class="note" >
-    <strong>この全課程が従う原則</strong> — 以下のすべてのシナリオは、まず役割をツール中立的な<code>AGENTS.md</code>仕様として書く。Codexではその仕様を<strong>あらかじめ定義済みのサブエージェントとして「実装」しない</strong>。代わりに、同じ仕様をワークスペース共通フォルダ<code>agents/&lt;name&gt;.md</code>にも書き写しておき、セッション中にPMがそのファイルを<strong>読み取り専用の役割コンテキスト</strong>として読み込み、「その役割のように考えながら」自ら作業を遂行する。定義は一つ、実行方式だけがツールごとに異なるという原則を手を動かして確認することが、この実習の中心的な目標である — Claude・Antigravityでの対応方法は<a href="06_Practice_Examples_A_ja.html">第6章 §2-A</a>・<a href="06_Practice_Examples_B_ja.html">第6章 §2-B</a>を参照する。
+    この演習はツール中立の役割仕様と順次実行を示す。Codex は環境と方針が許せば独立したコンテキストのサブエージェントへの委任もサポートする。
   </div>
 
   <div class="warning-box">
-    Codexにはサブエージェントをスポーンするツール自体が存在しない。この文書で「役割を呼び出す」という表現はすべて<strong>「PMがその役割の定義ファイルを読み込み、その役割を遂行する」</strong>という意味であり、「並列で実行する」という表現は、一つのセッション内ではなく<strong>複数のターミナル/ウィンドウにまたがる別々のセッション</strong>を意味する。この違いを常に意識しながら以下のシナリオを進める。
+    Codex の委任と並列機能は現在の環境とリポジトリ方針を確認する。この例では役割文書を直接読む方法を練習する。
   </div>
 
   <!-- ══════════════════════════════ 実習前の準備 ══════════════════════════════ -->
@@ -305,16 +305,16 @@ EOF</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                Codex Desktop AppのPMは別のサブエージェントをスポーンしない。代わりに<code>agents/reviewer.md</code>をReadツールで開き、「役割/入力/出力/権限」の仕様をコンテキストに読み込み、以後の応答をその役割の制約(読み取り専用、誤字・論理的な穴・改善点のみ報告)に合わせて生成する — ファイルを実際に修正しないことも自ら守らなければならない。画面にはサブエージェントのスポーン過程の代わりに、PMが<code>agents/reviewer.md</code>を読むツール呼び出しとそれに続く検討結果が、一つの連続したセッションとして表示される。
+                この例では PM が <code>agents/reviewer.md</code> を役割コンテキストとして読み、読み取り専用レビューを行う。環境と方針が許せば別のサブエージェントにも委任できる。
               </div>
             </div>
           </li>
         </ol>
-        <p class="text-dim" style="margin-top:10px;"><strong>Codex CLIでも完全に同じく</strong> — ターミナルで<code>codex</code>を実行した後、②の文章をそのままチャットに貼り付ければ、CLIも同じく<code>agents/reviewer.md</code>を読んでその役割通り応答する。Codex Desktop AppとCLIの間で役割の定義・遂行方式の違いはない — どちらも自動発火するフックもない。</p>
+        <p class="text-dim" style="margin-top:10px;">CLI でも同じ要求を試せる。機能とフック設定は現在の環境で確認する。</p>
       </div>
 
       <div class="tip-box">
-        <strong>結果の確認</strong> — 画面にPMが<code>agents/reviewer.md</code>を読むツール呼び出しが実際に表示されているか確認する。最後の応答には誤字・論理的な穴・改善点に分けたリストが表示されるのが正常 — PMが「修正しました」のような答えをしたり<code>notes.txt</code>を直接直したりした場合は、<code>agents/reviewer.md</code>の「読み取り専用」権限制約を自ら守らなかったということである(Codexにはこれを強制する<code>tools</code>制限の仕組みがない — 役割文書の指針をPM自身が守る構造である)。
+        結果は誤字・論理的な穴・改善点の一覧とする。読み取り専用権限が実際に適用され、ファイルが変更されていないことを確認する。
       </div>
 
       <div class="warning-box">
@@ -468,7 +468,7 @@ EOF</pre>
           </li>
         </ol>
         <div class="warning-box">
-          Codexには並列スポーン自体が存在しないため、「writerとreviewerを同時に実行して」というような要求はそもそも成立しない — PMはどのみち一つのセッション内で一度に一つの役割しか遂行できない。依存関係のある作業はもともと順次的にしか進行しないため、①のように「2つの段階を順番に進めて」と明示しなくても結果的には順次実行されるが、どの順序でどの役割を経るかは明確に指示するのがよい。
+          依存する作業は順序を明示する。独立した作業は環境と方針が許せば並列委任できる。
         </div>
         <div class="tip-box">
           <strong>結果の確認</strong> — チャット画面に<code>agents/writer.md</code>の読み込み → draft.txt作成 → <code>agents/reviewer.md</code>の読み込み → 検討結果の順にツール呼び出しが表示されるのが正常。完了後<code>harness-lab/draft.txt</code>を開いて下書きが実際に保存されているかも確認する。
@@ -488,7 +488,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        第2章 §4bで扱った「動的チーム構成」と「多様なワークフローの組み合わせ」をCodexでも直接目で確認するシナリオである。D-1で作った<code>agents/writer.md</code>・<code>agents/reviewer.md</code>はそのままにして、要求の性質だけを変えながら、同じPMが実際にどの役割を、何回、どの順序で参照するのかを観察する — 役割定義ファイルは一度も新しく作らないという点がポイントである。Codexには並列ファンアウト自体が存在しないため、「2つの観点を同時に検討」というような要求も、実際にはPMが1つの観点ずつ順次処理する。
+        要求を変えて役割の選択と順序を観察する。独立レビューは環境と方針に応じて並列委任できる。
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -581,21 +581,21 @@ EOF</pre>
             <div class="step-content">
               <strong>② 複合的な要求 — writer役割とreviewer役割を2つの観点で順次組み合わせる</strong>
               <div style="position:relative">
-                <pre class="code-block">draft2.txtに「週4日勤務制」というテーマで新しい下書きを書いて。下書きが完了したら、その下書きを文法の観点と論理の観点の2つでそれぞれ検討して。Codexは同時実行をサポートしないので、1つの観点ずつ順番に進めて。</pre>
+                <pre class="code-block">週4日勤務制をテーマに draft2.txt に新しい下書きを作成してください。下書きができたら文法と論理をそれぞれ確認してください。独立した2つのレビューの実行方法は環境と方針に従って選んでください。</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                今回はPMが<code>agents/writer.md</code>を参照して下書きを書いた後、<code>agents/reviewer.md</code>に切り替えて「文法の観点」で1回、続けて「論理の観点」で再度1回 — 同じ役割を異なる指示で2回順次遂行する。Claude/Antigravityの「ファンアウト(同時並列検討)」とは異なり、Codexではこれが常に<strong>順次的な2回反復</strong>として現れる — 同じ2つの役割で①とはまったく異なる形のワークフローが作られたという点は同じである。
+                下書きができたら reviewer 役割で文法と論理を確認する。順次実行または許可された並列委任を選べる。
               </div>
             </div>
           </li>
         </ol>
         <div class="tip-box">
-          ①と②を並べて比較すると、「役割名簿(<code>agents/</code>にどの役割を定義しておいたか)」と「今回の作業に実際に使われる構成(どの役割を何回、どの順序で参照するか)」が異なる層であることがはっきりする。前者はワークスペースに事前に固定されているが、後者はリクエストごとにPMが新しく決定する — ただしCodexは常に順次的にしか決定できないという制約がある。
+          役割一覧と実際のタスクで選ぶ構成は異なる。依存関係と権限を確認して順次または並列実行を選ぶ。
         </div>
         <p class="text-dim" style="margin-top:10px;"><strong>Codex CLIでも完全に同じく</strong> — 同じ<code>agents/writer.md</code>/<code>agents/reviewer.md</code>をそのまま使い、ターミナルで①②の文章をそのまま貼り付ければ同じく動作する。</p>
         <div class="warning-box">
-          <strong>よくある失敗</strong> — ②で「同時に検討して」と要求すると、PMが実際には順次処理しているにもかかわらず、「同時に」という表現のせいで結果を一括してまとめて報告することがある。Codexでは常に「順番に」「1つの観点ずつ」のような表現で順次性を明示することが、結果を予測可能にする。
+          結果を分けて確認する。並列実行の可否は環境と方針による。同じファイルへの同時書き込みを避ける。
         </div>
       </div>
 
@@ -622,7 +622,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        D-1まで終えた熟練者が、互いに依存しない2つの独立したタスク(<code>topic-a.txt</code>、<code>topic-b.txt</code>の下書き作成)を同時に進めたいと考える。Codexには一つのセッション内でチームメイトを並列スポーンする機能がないため、同じ<code>harness-lab/</code>フォルダを対象に<strong>ターミナルウィンドウ(またはCodex CLIセッション)を2つ別々に開いて</strong>、それぞれ独立してタスクを任せる — 「並列」の単位がチームメイトではなくセッション自体である。
+        独立した二つの下書きには別セッションを利用できる。対応環境ではサブエージェントへの並列委任も可能である。共有ファイルの書き込み競合を避ける。
       </div>
 
       <div class="cmd-list">
@@ -679,7 +679,7 @@ codex</pre>
       </div>
 
       <div class="related-cmds">
-        <strong>あわせて読む:</strong> <a href="06_Practice_Manual_C_ja.html#section-3">第6章 §1-C Codex詳細 — 並列実行がない理由とセッション間の代替案</a>
+        <strong>あわせて読む:</strong> <a href="06_Practice_Manual_C_ja.html#section-3">第6章 §1-C Codex詳細 — 並列委任と環境別の代替案</a>
       </div>
 
     </div>
@@ -821,18 +821,7 @@ codex</pre>
 
   <div class="platform-block" >
     <div class="platform-block-title">🧹 harness-labフォルダの整理</div>
-    <p class="text-dim" style="margin-bottom:10px;">もう必要ない場合はフォルダ全体を削除する。macOS/Linux/Git Bashでは以下のコマンドをそのまま使う。</p>
-    <div style="position:relative">
-      <pre class="code-block">cd ..
-rm -rf harness-lab</pre>
-      <button class="copy-btn">コピー</button>
-    </div>
-    <p class="text-dim" style="margin-top:10px;"><strong>Windows PowerShellでは</strong></p>
-    <div style="position:relative">
-      <pre class="code-block">cd ..
-Remove-Item -Recurse -Force harness-lab</pre>
-      <button class="copy-btn">コピー</button>
-    </div>
+    <p class="text-dim">実習フォルダには Git リポジトリが含まれる場合があります。必要な変更と履歴を保存し、正確なパスと .git の有無を確認してください。共有ワークスペースで Git リポジトリを含む可能性があるパスを再帰削除しないでください。安全な整理方法を所有者に確認してください。</p>
   </div>
 
   <div class="tip-box">

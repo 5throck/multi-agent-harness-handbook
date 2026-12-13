@@ -58,7 +58,7 @@
        ═══════════════════════════════════════════════════════ -->
   <h2 id="spec-format">仕様フォーマット</h2>
 
-  <p>AGENTS.mdの各エージェント項目は、<code>## Agent: {名前}</code>で始まるMarkdownセクションである。このセクション内に役割・入力・出力・権限・handoffなどのフィールドを自由形式で記述する。標準仕様は厳密なスキーマを強制せず、ツールが共通して認識する慣例(convention)に依存する。</p>
+  <p>以下の演習では <code>## Agent: {名前}</code> を例示の見出しとして使う。実際の登録形式と呼び出し名はプロジェクトとツールの規則による。</p>
 
   <div class="table-compare">
   <table>
@@ -67,7 +67,7 @@
       <tr>
         <td><code>## Agent: {名前}</code></td>
         <td>エージェント識別子。Claude系では<code>subagent_type</code>の値と一致して初めて呼び出し可能</td>
-        <td>必須</td>
+        <td>例</td>
         <td><code>## Agent: reviewer</code></td>
       </tr>
       <tr>
@@ -124,7 +124,7 @@ handoff_to: reviewer(草稿完成後にレビューへ引き継ぐ)</pre>
   <button class="copy-btn">コピー</button>
 </div>
 
-  <div class="note">AGENTS.mdはAIツールに向けた指示文ではなく、<strong>人間が定義した複数の役割の登録簿</strong>である。Claude系はこの登録簿を読み込み、ツール別の定義ファイル(<code>.claude/agents/*.md</code>)に「翻訳」し、Antigravity系は登録簿そのものをオーケストレーションが直接読み取り解釈し、Codex系は別途サブエージェント定義なしにPMが登録簿を役割コンテキストとして読み込み、順次切り替えながら解釈する(<a href="../practice/06_Practice_Manual_C_ja.html">第6章 §1-C</a>)。</div>
+  <div class="note">この workspace の AGENTS.md は役割の登録簿と参照先を示す一方、§0 の PM bootstrap は現在のセッションを拘束する明示的な指示です。プラットフォーム別の機能と適用指示はリポジトリの設定を確認してください。</div>
 
   <!-- ═══════════════════════════════════════════════════════
        2. ツール別実装マッピング
@@ -201,7 +201,7 @@ handoff_to: reviewer(草稿完成後にレビューへ引き継ぐ)</pre>
       <text x="420" y="176" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="var(--accent-purple)">オーケストレーターがリアルタイムで解釈</text>
     </svg>
   </div>
-  <div class="note">Codex系はAntigravityと同様に定義ファイルなしで登録簿を直接解釈する側だが、オーケストレーターの動的生成ではなく、<strong>PMが役割コンテキストを順次切り替える</strong>方式だ — 詳細は<a href="../practice/06_Practice_Manual_C_ja.html">第6章 §1-C</a>。</div>
+  <div class="note">Codex は環境と方針が許せば独立したコンテキストのサブエージェントに委任できる。順次の役割切り替えも一つの方法である。</div>
 
   <!-- ═══════════════════════════════════════════════════════
        3. 作成ガイド
@@ -256,7 +256,7 @@ handoff_to: editor(レビュー完了後に最終編集へ引き継ぐ)
     <tbody>
       <tr>
         <td><strong>Create</strong></td>
-        <td><code>## Agent: {名前}</code>セクションをAGENTS.mdに追加</td>
+        <td>プロジェクト方針に従って AGENTS.md ロスターと agents/*.md 役割定義を更新する</td>
         <td><code>bun run agent:verify</code> — 構造の完全性</td>
       </tr>
       <tr>

@@ -118,7 +118,7 @@
         <!-- Graph (center hub) -->
         <rect x="255" y="80" width="150" height="60" rx="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
         <text x="330" y="106" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="700">Graph</text>
-        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v1)</text>
+        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v2)</text>
 
         <!-- arrows into graph -->
         <line x1="200" y1="63" x2="262" y2="92" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
@@ -139,17 +139,17 @@ schema_version: '1.0'
 variant: co-deck
 stages:
   - id: S1
-    title: Deck Source Research
+    title: Research
     order: 1
-    owner_agent: version
+    owner_agent: research
   - id: S2
-    title: Version Export Control
+    title: Storyline
     order: 2
-    owner_agent: version
+    owner_agent: storyline
   - id: S3
-    title: Deck Publish and Versioning
+    title: Slide Deck
     order: 3
-    owner_agent: pdf-export</code></pre>
+    owner_agent: storyline</code></pre>
 <button type="button" class="copy-btn">Copiar</button>
 </div>
 
@@ -176,11 +176,11 @@ stages:
 
         <text x="20" y="150" font-size="11" fill="var(--accent)" font-weight="700">Eje stage de dominio — difiere por variante, flujo de trabajo</text>
         <rect x="20" y="160" width="170" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Deck Source Research</text>
+        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Research</text>
         <rect x="200" y="160" width="200" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Version Export Control</text>
+        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Storyline</text>
         <rect x="410" y="160" width="190" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Publish and Versioning</text>
+        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Slide Deck</text>
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">Ejemplo de co-deck — los límites no coinciden ordenadamente con phase</text>
       </g>
     </svg>
@@ -199,9 +199,9 @@ schema_version: '1.0'
 variant: co-deck
 generated_from: procedures/
 rows:
-  - stage: S2
+  - stage: S5
     activity: procedure.co-deck.deck-build-and-export
-    accountable: version
+    accountable: html-build
     responsible:
       - html-build
       - measure
@@ -220,8 +220,8 @@ variant: co-deck
 gates:
   - id: DG-DECK-01
     title: "Layout gate passes with zero violations before export."
-    stage: S2
-    decider_agent: version
+    stage: S8
+    decider_agent: html-build
     inputs:
       - pdf_deck
     outcomes:
@@ -262,14 +262,14 @@ gates:
   <p>Con esta migración, el campo en prosa <code>quality_gates</code> se eliminó por completo de los procedimientos de las nueve plantillas governed: los criterios de calidad dejaron de ser frases dispersas y se convirtieron en datos con nombre, decisor, entradas y resultados.</p>
 
   <h2 id="s5">Graph — el Domain Execution Graph</h2>
-  <p>El cuarto grupo es la capa de relaciones. El grafo de relaciones de habilidades (<code>docs/skill-graph.json</code>) que conociste en la Referencia C es una proyección regenerada desde los archivos fuente en cada <code>/sync</code> — nunca un almacén primario. El Domain Execution Graph es un <strong>perfil de vocabulario</strong> superpuesto: el grafo gana un marcador <code>graph_profile: "deg/v1"</code> más nuevos tipos de nodos y aristas.</p>
+  <p>El cuarto grupo es la capa de relaciones. El grafo de relaciones de habilidades (<code>docs/skill-graph.json</code>) que conociste en la Referencia C es una proyección regenerada desde los archivos fuente en cada <code>/sync</code> — nunca un almacén primario. El Domain Execution Graph es un <strong>perfil de vocabulario</strong> superpuesto: el grafo gana un marcador <code>graph_profile: "deg/v2"</code> más nuevos tipos de nodos y aristas.</p>
   <ul>
     <li>Nodos <code>stage</code> con aristas <code>in_stage</code>·<code>stage_follows</code> — qué actividad pertenece a qué etapa, y el orden de las etapas</li>
     <li><code>step_uses_skill</code>·<code>step_by_agent</code>·<code>produces</code> — qué habilidad usa un paso de procedimiento, quién lo ejecuta, qué produce (ya presente desde ADR-0060 Amendment 5)</li>
     <li><code>accountable_for</code>·<code>consulted_on</code>·<code>informed_of</code> — aristas de rendición de cuentas derivadas de RACI</li>
     <li>Nodos <code>decision_gate</code> con <code>gated_by</code>·<code>decides_on</code> — qué actividad espera el veredicto de qué compuerta</li>
   </ul>
-  <p>La clave: datos que antes vivían en cuatro grupos separados se convierten en <strong>conocimiento ejecutable conectado</strong> en un solo grafo. "Esta actividad está en S2, la ejecuta html-build, usa la habilidad X, produce pdf_deck y debe pasar la compuerta DG-DECK-01" se vuelve respondible con una sola consulta al grafo. Los principios de la Referencia C — regenerado desde la fuente, consultivo — se heredan sin cambios. ADR-0084 añade encima un <strong>registro de deltas del grafo</strong>: registrar el diff estructural del grafo en cada /sync produce una traza cronológica de cómo evolucionó el propio modelo operativo.</p>
+  <p>El grafo conecta etapas, actividades, responsables, entregables y puertas de decisión. Por ejemplo, la actividad deck-build-and-export de co-deck está en S5 y html-build es accountable. Consulte el grafo generado y el YAML fuente para comprobar las relaciones y el alcance real de las puertas. Los archivos fuente son autoritativos; el grafo es una proyección consultiva regenerada.</p>
 
   <h2 id="s6">Extensiones — modelo de actores · backporting de evidencia · registro de deltas</h2>
   <p>ADR-0083 dejó candidatos a extensión como el modelo de actores, un modelo de evidencia más rico y el bucle de evolución SkillHone en estado "con nombre, sin diseño" (<em>named, not designed</em>). El ADR-0084 posterior implementó el modelo de actores y añadió dos rutas más: el backporting de evidencia y el registro de deltas del grafo.</p>

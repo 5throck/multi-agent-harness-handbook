@@ -27,7 +27,7 @@
   <div class="chapter-eyebrow">Capítulo 5</div>
   <h1>Diseño de i18n y Calidad de Contenido</h1>
   <p class="lead">Diseña i18n como un contrato de producto para idioma, reglas de país, formatos y estados de pantalla.</p>
-  <div class="keypoints"><div class="kp-title">En este capítulo</div><ul><li>Separate locales from country profiles</li><li>Translatable assets and SSOT</li><li>Layouts for length, format, and state</li><li>Parity validation and operations</li></ul></div>
+  <div class="keypoints"><div class="kp-title">En este capítulo</div><ul><li>Separar locales y perfiles de país</li><li>Recursos traducibles y SSOT</li><li>Diseños para longitud, formato y estado</li><li>Validación de paridad y operación</li></ul></div>
   <h2 id="scope">i18n es más amplio que un selector de idioma</h2><p>La internacionalización permite completar la misma tarea en varios idiomas y regiones. Un locale afecta texto, fechas, números y orden. Un perfil de país afecta regulación, moneda, proveedores de datos y divulgación. Mezclarlos permite que un cambio de texto modifique una regla de negocio.</p><p>Como en un viaje, el locale es el idioma y la notación de una guía; el perfil de país es la regla fronteriza y la moneda. Pueden elegirse juntos, pero tienen responsables y validaciones diferentes.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="i18n es más amplio que un selector de idioma">
     <title>i18n es más amplio que un selector de idioma</title>
@@ -44,12 +44,12 @@
   </svg>
 </div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Idioma canónico</td><td> base de encabezados y ejercicios</td></tr><tr><td>Claves</td><td> nombres semánticos estables</td></tr><tr><td>Glosario</td><td> una expresión por concepto</td></tr><tr><td>Registro</td><td> distingue texto de estructura</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Contenido canónico → claves y glosario → traducciones → comprobaciones</div><h3>Práctica</h3><p>Una clave es un contrato semántico. Usa nombres como <code>review.approve</code> y no reutilices una clave con otro significado.</p><div class="code-block"><pre><code>{
   &quot;review&quot;: {
-    &quot;approve&quot;: &quot;승인&quot;,
-    &quot;returnForChanges&quot;: &quot;수정 요청&quot;,
-    &quot;empty&quot;: &quot;검토할 보고서가 없습니다.&quot;
+    &quot;approve&quot;: &quot;Aprobar&quot;,
+    &quot;returnForChanges&quot;: &quot;Solicitar cambios&quot;,
+    &quot;empty&quot;: &quot;No hay informes para revisar.&quot;
   },
   &quot;errors&quot;: {
-    &quot;network&quot;: &quot;연결을 확인한 뒤 다시 시도하세요.&quot;
+    &quot;network&quot;: &quot;Compruebe la conexión e inténtelo de nuevo.&quot;
   }
 }</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div><h2 id="layout">Considera la longitud y el formato regional como entradas de diseño</h2><p>Las palabras se expanden o reducen entre idiomas. Los anchos fijos recortan texto o expulsan contenido. Formatea fechas y números con herramientas conscientes del locale y prueba saltos de línea en la edición real.</p><p>Los estados vacíos y de error también requieren traducción. Previsualiza nombres largos, cero resultados, denegación de permisos y fallos de red.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Considera la longitud y el formato regional como entradas de diseño">

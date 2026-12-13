@@ -114,7 +114,7 @@
         <!-- Graph (center hub) -->
         <rect x="255" y="80" width="150" height="60" rx="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
         <text x="330" y="106" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="700">Graph</text>
-        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v1)</text>
+        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v2)</text>
 
         <!-- arrows into graph -->
         <line x1="200" y1="63" x2="262" y2="92" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
@@ -135,17 +135,17 @@ schema_version: '1.0'
 variant: co-deck
 stages:
   - id: S1
-    title: Deck Source Research
+    title: Research
     order: 1
-    owner_agent: version
+    owner_agent: research
   - id: S2
-    title: Version Export Control
+    title: Storyline
     order: 2
-    owner_agent: version
+    owner_agent: storyline
   - id: S3
-    title: Deck Publish and Versioning
+    title: Slide Deck
     order: 3
-    owner_agent: pdf-export</code></pre>
+    owner_agent: storyline</code></pre>
 <button type="button" class="copy-btn">コピー</button>
 </div>
 
@@ -172,11 +172,11 @@ stages:
 
         <text x="20" y="150" font-size="11" fill="var(--accent)" font-weight="700">ドメインのstage軸 — variantごとに異なる、業務フロー</text>
         <rect x="20" y="160" width="170" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Deck Source Research</text>
+        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Research</text>
         <rect x="200" y="160" width="200" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Version Export Control</text>
+        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Storyline</text>
         <rect x="410" y="160" width="190" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Publish and Versioning</text>
+        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Slide Deck</text>
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">co-deck の例 — 境界はphaseときれいには噛み合わない</text>
       </g>
     </svg>
@@ -195,9 +195,9 @@ schema_version: '1.0'
 variant: co-deck
 generated_from: procedures/
 rows:
-  - stage: S2
+  - stage: S5
     activity: procedure.co-deck.deck-build-and-export
-    accountable: version
+    accountable: html-build
     responsible:
       - html-build
       - measure
@@ -216,8 +216,8 @@ variant: co-deck
 gates:
   - id: DG-DECK-01
     title: "Layout gate passes with zero violations before export."
-    stage: S2
-    decider_agent: version
+    stage: S8
+    decider_agent: html-build
     inputs:
       - pdf_deck
     outcomes:
@@ -258,14 +258,14 @@ gates:
   <p>この移行により、9つのgovernedテンプレートの手順から散文的な<code>quality_gates</code>フィールドが完全に削除された。品質基準が文として散らばる代わりに、名前・判断者・入力・判定結果を持つデータになったのだ。</p>
 
   <h2 id="s5">Graph — Domain Execution Graph</h2>
-  <p>第4のグループは関係層だ。参考Cで学んだスキル関係グラフ(<code>docs/skill-graph.json</code>)は毎回の<code>/sync</code>でソースファイルから再生成される投影(projection)であり、それ自体は一次ストアではない。Domain Execution Graphはこのグラフの上に重ねる<strong>語彙プロファイル</strong>だ — グラフに<code>graph_profile: "deg/v1"</code>マーカーが付き、新しいノードとエッジ型が追加される。</p>
+  <p>第4のグループは関係層だ。参考Cで学んだスキル関係グラフ(<code>docs/skill-graph.json</code>)は毎回の<code>/sync</code>でソースファイルから再生成される投影(projection)であり、それ自体は一次ストアではない。Domain Execution Graphはこのグラフの上に重ねる<strong>語彙プロファイル</strong>だ — グラフに<code>graph_profile: "deg/v2"</code>マーカーが付き、新しいノードとエッジ型が追加される。</p>
   <ul>
     <li><code>stage</code>ノードと<code>in_stage</code>・<code>stage_follows</code>エッジ — どの活動がどのステージに属し、ステージ同士はどの順序か</li>
     <li><code>step_uses_skill</code>・<code>step_by_agent</code>・<code>produces</code> — 手順のステップがどのスキルを使い、誰が実行し、何を作るか(ADR-0060 Amendment 5で既存)</li>
     <li><code>accountable_for</code>・<code>consulted_on</code>・<code>informed_of</code> — RACIから導出される責任関係</li>
     <li><code>decision_gate</code>ノードと<code>gated_by</code>・<code>decides_on</code> — どの活動がどのゲートの判定を待つか</li>
   </ul>
-  <p>要点は、ばらばらだった4グループのデータが一つのグラフの中で<strong>つながった実行可能な知識</strong>になることだ。「この活動はS2に属し(html-buildが実行し)、スキルXを使い、pdf_deckを作り、DG-DECK-01ゲートを通過しなければならない」が一度のグラフ照会で答えられる。参考Cの原則 — ソースから再生成され、助言的(advisory)である — はそのまま引き継がれる。ADR-0084はここに<strong>グラフデルタログ</strong>を加えた。毎回の/syncで再生成されるグラフの構造変化を記録すれば、運用モデルそのものがどう進化したかを時系列で追跡できる。</p>
+  <p>グラフはステージ、活動、担当者、成果物、決定ゲートの関係を結ぶ。例えばco-deckのdeck-build-and-export活動はS5にあり、html-buildがaccountableである。実際の接続とゲート範囲は生成グラフと元のYAMLで確認する。原本はソースファイルであり、グラフは再生成される助言用の投影である。</p>
 
   <h2 id="s6">拡張 — アクターモデル・エビデンス・バックポート・デルタログ</h2>
   <p>ADR-0083はアクターモデル、より豊かなエビデンスモデル、SkillHone進化ループといった拡張候補を「名前だけ決めて設計は後日」(<em>named, not designed</em>)のまま残した。続くADR-0084は、このうちアクターモデルを実装し、エビデンス・バックポートとグラフデルタログという二つの経路を新たに加えた。</p>

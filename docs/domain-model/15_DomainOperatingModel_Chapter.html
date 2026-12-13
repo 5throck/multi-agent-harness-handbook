@@ -114,7 +114,7 @@
         <!-- Graph (center hub) -->
         <rect x="255" y="80" width="150" height="60" rx="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
         <text x="330" y="106" text-anchor="middle" font-size="13" fill="var(--accent)" font-weight="700">Graph</text>
-        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v1)</text>
+        <text x="330" y="124" text-anchor="middle" font-size="9" fill="var(--text-dim)">skill-graph.json (deg/v2)</text>
 
         <!-- arrows into graph -->
         <line x1="200" y1="63" x2="262" y2="92" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
@@ -135,17 +135,17 @@ schema_version: '1.0'
 variant: co-deck
 stages:
   - id: S1
-    title: Deck Source Research
+    title: Research
     order: 1
-    owner_agent: version
+    owner_agent: research
   - id: S2
-    title: Version Export Control
+    title: Storyline
     order: 2
-    owner_agent: version
+    owner_agent: storyline
   - id: S3
-    title: Deck Publish and Versioning
+    title: Slide Deck
     order: 3
-    owner_agent: pdf-export</code></pre>
+    owner_agent: storyline</code></pre>
 <button type="button" class="copy-btn">복사</button>
 </div>
 
@@ -172,11 +172,11 @@ stages:
 
         <text x="20" y="150" font-size="11" fill="var(--accent)" font-weight="700">도메인 stage 축 — variant마다 다름, 업무 흐름</text>
         <rect x="20" y="160" width="170" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Deck Source Research</text>
+        <text x="105" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S1 · Research</text>
         <rect x="200" y="160" width="200" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Version Export Control</text>
+        <text x="300" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S2 · Storyline</text>
         <rect x="410" y="160" width="190" height="40" rx="6" fill="var(--badge-blue-bg)" stroke="var(--badge-blue-border)"/>
-        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Publish and Versioning</text>
+        <text x="505" y="184" text-anchor="middle" font-size="11" fill="var(--accent-dark)" font-weight="600">S3 · Slide Deck</text>
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">co-deck 예시 — 경계가 phase와 나란히 맞물리지 않는다</text>
       </g>
     </svg>
@@ -195,9 +195,9 @@ schema_version: '1.0'
 variant: co-deck
 generated_from: procedures/
 rows:
-  - stage: S2
+  - stage: S5
     activity: procedure.co-deck.deck-build-and-export
-    accountable: version
+    accountable: html-build
     responsible:
       - html-build
       - measure
@@ -216,8 +216,8 @@ variant: co-deck
 gates:
   - id: DG-DECK-01
     title: "Layout gate passes with zero violations before export."
-    stage: S2
-    decider_agent: version
+    stage: S8
+    decider_agent: html-build
     inputs:
       - pdf_deck
     outcomes:
@@ -258,14 +258,14 @@ gates:
   <p>이 마이그레이션으로 9개 governed 템플릿의 절차에서 서술형 <code>quality_gates</code> 필드가 완전히 제거됐다. 품질 기준이 문장으로 흩어져 있는 대신, 이름과 담당자·입력·판정 결과를 가진 데이터가 된 것이다.</p>
 
   <h2 id="s5">Graph — Domain Execution Graph</h2>
-  <p>네 번째 그룹은 관계층이다. 참고 C에서 배운 스킬 관계 그래프(<code>docs/skill-graph.json</code>)는 매 <code>/sync</code>마다 원천 파일에서 다시 생성되는 투영(projection)이며, 그 자체는 1차 저장소가 아니다. Domain Execution Graph는 이 그래프 위에 얹는 <strong>어휘 프로파일</strong>이다 — 그래프에 <code>graph_profile: "deg/v1"</code> 표식이 붙고, 새 노드와 엣지 유형이 추가된다.</p>
+  <p>네 번째 그룹은 관계층이다. 참고 C에서 배운 스킬 관계 그래프(<code>docs/skill-graph.json</code>)는 매 <code>/sync</code>마다 원천 파일에서 다시 생성되는 투영(projection)이며, 그 자체는 1차 저장소가 아니다. Domain Execution Graph는 이 그래프 위에 얹는 <strong>어휘 프로파일</strong>이다 — 그래프에 <code>graph_profile: "deg/v2"</code> 표식이 붙고, 새 노드와 엣지 유형이 추가된다.</p>
   <ul>
     <li><code>stage</code> 노드와 <code>in_stage</code>·<code>stage_follows</code> 엣지 — 어떤 활동이 어느 스테이지에 속하고 스테이지끼리 어떤 순서인지</li>
     <li><code>step_uses_skill</code>·<code>step_by_agent</code>·<code>produces</code> — 절차의 단계가 어떤 스킬을 쓰고 누가 수행하며 무엇을 만드는지(ADR-0060 Amendment 5에서 이미 존재)</li>
     <li><code>accountable_for</code>·<code>consulted_on</code>·<code>informed_of</code> — RACI에서 도출되는 책임 관계</li>
     <li><code>decision_gate</code> 노드와 <code>gated_by</code>·<code>decides_on</code> — 어떤 활동이 어떤 게이트의 판정을 기다리는지</li>
   </ul>
-  <p>요점은, 흩어져 있던 네 그룹의 데이터가 하나의 그래프에서 <strong>연결된 실행 지식</strong>이 된다는 것이다. "이 활동은 S2에 속하고(html-build가 실행하며), 스킬 X를 쓰고, pdf_deck를 만들며, DG-DECK-01 게이트를 통과해야 한다"를 한 번의 그래프 조회로 답할 수 있게 된다. 참고 C의 원칙 — 원천에서 재생성되며 자문적(advisory)이라는 — 은 그대로 계승된다. ADR-0084는 여기에 <strong>그래프 델타 로그</strong>를 더했다. 매 /sync마다 재생성되는 그래프의 구조 변화를 기록해 두면, 운영 모델 자체가 어떻게 진화했는지를 시간순으로 추적할 수 있다.</p>
+  <p>그래프는 단계와 활동, 담당자, 산출물과 결정 게이트의 관계를 연결한다. 예를 들어 co-deck의 deck-build-and-export 활동은 S5에 있고 html-build가 책임진다. 실제 연결과 게이트의 적용 범위는 생성된 그래프와 원천 YAML에서 확인한다. 원천 파일이 기준이며 그래프는 재생성되는 자문용 투영이다.</p>
 
   <h2 id="s6">확장 — 액터 모델·증거 백포팅·델타 로그</h2>
   <p>ADR-0083은 액터 모델, 증거 모델, SkillHone 진화 루프 같은 확장 후보를 "이름은 정했지만 설계는 나중"(<em>named, not designed</em>) 상태로 남겨 두었다. 이어지는 ADR-0084는 그중 액터 모델을 구현하고, 증거 백포팅과 그래프 델타 로그라는 두 경로를 새로 더했다.</p>

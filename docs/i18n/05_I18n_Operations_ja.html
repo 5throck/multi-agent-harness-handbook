@@ -2,10 +2,10 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="第10章 · i18n設計とコンテンツ品質 - multi-agent-harness-handbook">
+  <meta name="description" content="第5章 · i18n設計とコンテンツ品質 - multi-agent-harness-handbook">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
-  <title>第10章 · i18n設計とコンテンツ品質</title>
+  <title>第5章 · i18n設計とコンテンツ品質</title>
   <link rel="stylesheet" href="../assets/css/handbook-variables.css">
   <link rel="stylesheet" href="../assets/css/handbook-components.css">
   <script src="../assets/sidebar-toggle.js"></script>
@@ -14,7 +14,7 @@
 <div class="layout">
 <nav>
   <a href="../index_ja.html" class="nav-home">← ハンドブックホーム</a>
-  <div class="nav-title">第10章 · i18n設計とコンテンツ品質</div>
+  <div class="nav-title">第5章 · i18n設計とコンテンツ品質</div>
   <a href="#scope">i18nの対象を分けて考える</a>
   <a href="#ssot">文章と構造の単一ソースを維持する</a>
   <a href="#layout">長い文字列と地域形式を設計入力にする</a>
@@ -25,9 +25,9 @@
 </nav>
 <main><article class="reading">
   <div class="chapter-eyebrow">第5章</div>
-  <h1>第10章 · i18n設計とコンテンツ品質</h1>
+  <h1>第5章 · i18n設計とコンテンツ品質</h1>
   <p class="lead">翻訳ファイルの追加ではなく、言語・国・形式・画面状態を含む製品契約としてi18nを設計する。</p>
-  <div class="keypoints"><div class="kp-title">この章で扱うこと</div><ul><li>Separate locales from country profiles</li><li>Translatable assets and SSOT</li><li>Layouts for length, format, and state</li><li>Parity validation and operations</li></ul></div>
+  <div class="keypoints"><div class="kp-title">この章で扱うこと</div><ul><li>localeと国プロファイルを分ける</li><li>翻訳対象とSSOT</li><li>長さ・形式・状態に対応するレイアウト</li><li>同等性の検証と運用</li></ul></div>
   <h2 id="scope">i18nの対象を分けて考える</h2><p>i18nは翻訳ファイルを増やす作業ではない。利用者が異なる言語と地域でも同じ仕事を完了できるようにする製品設計である。localeは文字列、日付、数値、並び順に関係し、country profileは規制、通貨、データ提供者、公開範囲に関係する。</p><p>二つを一つの設定として扱うと、表示文の変更が業務規則の変更になる。言語は読み方、国プロファイルは適用する規則として、責任者と検証を分ける。</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="i18nの対象を分けて考える">
     <title>i18nの対象を分けて考える</title>
@@ -44,12 +44,12 @@
   </svg>
 </div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>基準言語</td><td> 構造の基準</td></tr><tr><td>キー</td><td> 安定した意味の名前</td></tr><tr><td>用語集</td><td> 一概念一表現</td></tr><tr><td>変更記録</td><td> 文章と構造を区別</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 基準コンテンツ → キー・用語集 → 翻訳 → 構造確認</div><h3>演習</h3><p>キーは単なる実装名ではなく意味の契約である。画面構造を先に複製し、可視の文章だけを翻訳すると、実習とリンクも同じ形で保てる。</p><div class="code-block"><pre><code>{
   &quot;review&quot;: {
-    &quot;approve&quot;: &quot;승인&quot;,
-    &quot;returnForChanges&quot;: &quot;수정 요청&quot;,
-    &quot;empty&quot;: &quot;검토할 보고서가 없습니다.&quot;
+    &quot;approve&quot;: &quot;承認&quot;,
+    &quot;returnForChanges&quot;: &quot;修正を依頼&quot;,
+    &quot;empty&quot;: &quot;確認するレポートがありません。&quot;
   },
   &quot;errors&quot;: {
-    &quot;network&quot;: &quot;연결을 확인한 뒤 다시 시도하세요.&quot;
+    &quot;network&quot;: &quot;接続を確認して再試行してください。&quot;
   }
 }</code></pre><button class="copy-btn" aria-label="Copy code">Copy</button></div><h2 id="layout">長い文字列と地域形式を設計入力にする</h2><p>言語によって文の長さは変わる。固定幅のボタンと表は文章を切ったり画面外へ押し出したりする。日付と数値は文字列結合ではなくlocale対応の形式化を使い、実際の言語版で改行を確認する。</p><p>通常画面だけでなく、空、エラー、権限なし、読み込み中も翻訳する。長い名前、0件、通信失敗を各言語で確認する。</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="長い文字列と地域形式を設計入力にする">

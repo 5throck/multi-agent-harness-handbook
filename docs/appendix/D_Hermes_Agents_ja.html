@@ -28,8 +28,16 @@
 <main><article class="reading">
   <div class="chapter-eyebrow">付録D・Hermes</div>
   <h1>付録D・Hermes Agents 運用</h1>
-  <p class="lead">既存のワークスペースガバナンスを保ったままHermes Agentを安全に利用する手順と境界を整理する。</p>
-  <div class="keypoints"><div class="kp-title">この章で扱うこと</div><ul><li>Hermes platform surface</li><li>Trust and context budget</li><li>Skill mirrors and AGENTS.md</li><li>Verification and troubleshooting</li></ul></div>
+  <p class="lead">既存のワークスペースガバナンスのままHermes Agentを安全に使うには、どこまでがリポジトリの責務でどこからが利用者の責務かを切り分ける必要がある。この付録は、スキルミラー、信頼設定、コンテキスト予算、HERMES.md指示ファイル、受け入れ前の確認項目を順に整理する。</p>
+  <div class="keypoints">
+    <div class="kp-title">この付録で扱うこと</div>
+    <ul>
+      <li>リポジトリが持つファイルと利用者が持つ設定の境界</li>
+      <li>信頼パスとコンテキスト長の上限をリポジトリが変えてはならない理由</li>
+      <li>一つだけ読まれる指示ファイルを薄く保つ原則</li>
+      <li>受け入れ前にミラー・ポインタ・切断警告を確認する点検項目</li>
+    </ul>
+  </div>
   <h2 id="surface">Hermesのプラットフォーム表面を理解する</h2><p>Hermes Agentはモデル提供者から独立したCLIハーネスである。プロジェクトでは<code>.hermes/skills/</code>を優先スキル経路として使う。この場所は<code>skills/</code>のSSOTから同期されたミラーでなければならない。</p><p>Hermesはディレクトリを走査してスキルを見つけるため、登録用のmanifestや別のコマンドミラーは不要である。実際に読まれる表面だけを維持する。</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Hermesのプラットフォーム表面を理解する">
     <title>Hermesのプラットフォーム表面を理解する</title>

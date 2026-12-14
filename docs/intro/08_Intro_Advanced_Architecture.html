@@ -49,17 +49,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">10장 §4</div>
   <h1>아키텍처 심화</h1>
-  <p class="lead">§1에서 L0→L1→L2가 "무엇이 어디서 어디로 흐르는가"를 다뤘다면, 이 절은 그 흐름이 <strong>실제로 어떻게 구현되는지</strong>를 파고든다 — 파일이 그대로 복사되지 않고 재생성되는 이유, 상속 프론트매터가 해석되는 순서, 보일러플레이트·티어 전략이 실전에서 어떻게 적용되는지의 구체적 예시, 그리고 플랫폼 디렉터리(.claude/.gemini/.agents/.codex)가 구조적으로 어긋나지 않게 유지되는 방법까지 다룬다.</p>
+  <p class="lead">이 절은 §1에서 다룬 L0→L1→L2 흐름이 실제로 어떻게 구현되는지를 다룬다. 파일이 그대로 복사되지 않고 재생성되는 이유, 상속 프론트매터가 해석되는 순서, 보일러플레이트·티어 전략의 적용 예시, 플랫폼 디렉터리를 구조적으로 맞추는 방법까지 정리한다.</p>
 
   <div class="keypoints">
     <div class="kp-title">이 절에서 다루는 것</div>
     <ul>
-      <li>L2 파일이 L1을 그대로 복사하지 않고 "재생성"되는 이유(Layout Reconstruction)</li>
-      <li><code>extends</code> 프론트매터가 실제로 해석되는 순서</li>
-      <li>LOCKED/MERGE/PRESERVE 분류를 실제 파일에 적용한 예시</li>
-      <li>3-티어 전략 — High/Medium/Low 정의, frontmatter 예시, Tier Adjustment Rules, Tier Ceiling Rule</li>
-      <li><code>.claude/</code>·<code>.gemini/</code>·<code>.agents/</code>·<code>.codex/</code> 플랫폼 패리티가 강제되는 방법</li>
-      <li>실행 계획 템플릿 — Design Gate(Row 0), 예외 카테고리(E1~E5), 실전 예시</li>
+      <li>L2 파일이 L1을 그대로 복사하지 않고 재생성되는 이유(Layout Reconstruction)</li>
+      <li><code>extends</code> 프론트매터가 해석되는 순서와, LOCKED·MERGE·PRESERVE 분류를 실제 파일에 적용한 예시</li>
+      <li>3-티어 전략을 실행 계획의 Design Gate(Row 0)와 예외 카테고리(E1~E5)까지 연결해 적용하는 방법</li>
+      <li>플랫폼 디렉터리와 trail 저장소 맥락 그래프가 구조적으로 어긋나지 않는지 확인하는 방법</li>
     </ul>
   </div>
 

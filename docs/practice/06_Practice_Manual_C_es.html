@@ -54,24 +54,16 @@
 <main>
  <article class="reading">
   <div class="chapter-eyebrow">Cap.6 §1-C</div>
-  <h1>Sub-Agent Usage Details — Codex-Focused</h1>
-  <p class="subtitle">Un documento detallado, limitado a la familia Codex, sobre cómo desempeñar, secuenciar y escalar a automatización el trabajo que corresponde a "subagentes" en Codex CLI / Codex Desktop App &nbsp;|&nbsp; Los conceptos compartidos se cubren en la <a href="06_Practice_Manual_es.html">referencia del Cap.6 §1</a>, la familia Claude en <a href="06_Practice_Manual_A_es.html">Cap.6 §1-A</a>, y la familia Antigravity en <a href="06_Practice_Manual_B_es.html">Cap.6 §1-B</a>.</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">Versión objetivo</span>: Codex CLI / Codex Desktop App — vea <a href="06_Practice_Manual_A_es.html">§1-A</a> para el equivalente de Claude, <a href="06_Practice_Manual_B_es.html">§1-B</a> para Antigravity</p>
-    <p class="source-line"><span class="document-meta-label">URL de documento de referencia</span>: <a href="https://developers.openai.com/codex" target="_blank">developers.openai.com/codex</a></p>
-    <p class="source-line"><span class="document-meta-label">Documentos recopilados el</span>: 2026-09-12</p>
-    <p class="source-line"><span class="document-meta-label">Cómo verificar la versión</span>: Codex CLI: <code>codex --version</code> · Codex Desktop App: la pantalla Acerca de de la aplicación</p>
-  </div>
-
+  <h1>Uso detallado de subagentes (Enfoque en Codex)</h1>
+  <p class="lead">La familia Codex no tiene un concepto que equivalga exactamente al subagente de Claude. En su lugar, un PM lee archivos de definición de rol y desempeña los roles en secuencia, y delega en un subagente con contexto propio solo cuando el entorno y las políticas lo permiten. Esta sección asume esa diferencia y cubre la definición de roles, el cambio de rol, las condiciones de la delegación en paralelo y el alcance de la automatización en el lado Codex.</p>
+  <p class="source-line">Fuente: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
-    <div class="kp-title">Qué encontrarás en esta página</div>
+    <div class="kp-title">Qué cubre esta sección</div>
     <ul>
-      <li>1. Definir roles</li>
-      <li>2. Desempeñar/cambiar de rol</li>
-      <li>3. Ejecución paralela</li>
-      <li>4. Automatización/hooks</li>
-      <li>Enlaces de referencia</li>
+      <li>Qué fija un archivo de definición de rol cuando registra juntos rol, entrada, salida y permisos</li>
+      <li>Cómo cambia de rol el PM en secuencia dentro de una sesión y cuándo se permite ceder el trabajo a otro contexto</li>
+      <li>Las colisiones que aparecen al repartir sesiones en varias ventanas cuando branch e index se comparten, y por qué se usa un worktree aparte</li>
+      <li>Cuándo se disparan los ganchos SessionStart y UserPromptSubmit, y por qué el resto de puertas hay que comprobarlas a mano</li>
     </ul>
   </div>
 
@@ -237,6 +229,7 @@ bun scripts/audit.ts</pre>
     <li>⚙️ <a href="06_Practice_Manual_es.html">Cap.6 §1 Referencia Común — 06_Practice_Manual_es.html</a></li>
     <li>⚙️ <a href="06_Practice_Manual_A_es.html">Cap.6 §1-A Enfoque en Claude — 06_Practice_Manual_A_es.html</a></li>
     <li>⚙️ <a href="06_Practice_Manual_B_es.html">Cap.6 §1-B Enfoque en Antigravity — 06_Practice_Manual_B_es.html</a></li>
+    <li>⚙️ <a href="06_Practice_Examples_A_es.html">Capítulo 6 §2 Ejemplos de práctica — 06_Practice_Examples_A_es.html</a></li>
     <li>⚙️ <a href="../tools/00_Tools_Manual_es.html#section-3">Comparación de Herramientas §3 — Codex Desktop App vs Codex CLI</a></li>
   </ul>
 
@@ -250,6 +243,7 @@ bun scripts/audit.ts</pre>
       <a href="06_Practice_Manual_B_es.html" >Antigravity (B)</a>
       <a href="06_Practice_Manual_C_es.html" >Codex (C)</a>
     </div>
+    <a href="06_Practice_Examples_C_es.html" class="next"><div class="dir">Siguiente →</div><div class="ttl">Capítulo 6 §2-C · Práctica</div></a>
   </div>
    <footer>
     Basado en Claude Code 2026-09 / Gemini CLI·Antigravity 2.0 / Codex CLI·Desktop App / Hermes Agent / ai-workspace-standards main (2026-11-21, b71b42ec0) · Material educativo en español<br>

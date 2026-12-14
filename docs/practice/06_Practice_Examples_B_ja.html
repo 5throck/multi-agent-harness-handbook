@@ -89,22 +89,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">第6章 §2-B</div>
   <h1>第6章 §2-B・マルチエージェントチーム実習</h1>
-  <p class="subtitle">空の実習フォルダから始めてAntigravity(Desktop)/Antigravity CLIを中心にシナリオを一つずつ実践していく実習ガイド — Desktopアプリを基準に案内し、続けてCLI対応を紹介する &nbsp;|&nbsp; <a href="06_Practice_Manual_ja.html">← 第6章 §1 リファレンス文書に戻る</a></p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">対象バージョン/範囲</span>: Antigravity CLI (agy) 1.1.0+、Antigravity 2.0 — Antigravityを中心に案内し、Claude Desktop App/Code対応は第6章 §2-Aを参照</p>
-    <p class="source-line"><span class="document-meta-label">このファイルの目的</span>: サブエージェントの定義・呼び出し、順次パイプライン、動的チーム構成・ワークフローの組み合わせ、並列実行をAntigravity(Desktop)/Antigravity CLI中心に手を動かして実践する4段階の実習を提供</p>
-    <p class="source-line"><span class="document-meta-label">リファレンス文書</span>: <a href="06_Practice_Manual_ja.html">第6章 §1 共通</a>・<a href="06_Practice_Manual_A_ja.html">第6章 §1-A Claude詳細</a>・<a href="06_Practice_Manual_B_ja.html">第6章 §1-B Antigravity詳細</a> — 各シナリオからリンクで接続されます</p>
-    <p class="source-line"><span class="document-meta-label">作成日</span>: 2026年7月14日</p>
-  </div>
+  <p class="lead">空の実習フォルダから始めて、Antigravity(Desktop)とAntigravity CLIでマルチエージェントチームの実習を進める。まずサブエージェントの役割をツール中立的な<code>AGENTS.md</code>仕様として書き、同じ仕様をAntigravity系では自然言語の目標として実装する。準備段階で必要なプログラムをインストールしたうえで、初級・中級・上級の順にシナリオをたどる。</p>
 
   <div class="keypoints">
-    <div class="kp-title">このページで扱うこと</div>
+    <div class="kp-title">この実習で行うこと</div>
     <ul>
-      <li>最初のカスタムサブエージェントを作成して呼び出す</li>
-      <li>writer → reviewer 2段階パイプライン</li>
-      <li>リクエストに応じてチーム構成とワークフローが変わる様子を観察する</li>
-      <li>独立タスクの並列実行 — Agent Manager</li>
+      <li>実習専用フォルダを作成し、ツール中立的な<code>AGENTS.md</code>の役割仕様を先に書く</li>
+      <li>初級段階でカスタムサブエージェントを定義し、直接呼び出してみる</li>
+      <li>writerとreviewerを順次のパイプラインでつなぎ、同じチームがリクエストごとに異なる構成で動く様子を観察する</li>
+      <li>独立した作業をAgent Managerで並列実行し、結果を確認して締めくくる</li>
     </ul>
   </div>
 

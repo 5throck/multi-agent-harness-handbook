@@ -54,24 +54,16 @@
 <main>
  <article class="reading">
   <div class="chapter-eyebrow">6장 §1-C</div>
-  <h1>Sub-Agent Usage Details — Codex-Focused</h1>
-  <p class="subtitle">Codex CLI / Codex Desktop App에서 "서브에이전트"에 해당하는 작업을 수행하고, 순차 실행하고, 자동화 단위로 확장하는 방법을 Codex 계열에 한정해 정리한 상세 문서 &nbsp;|&nbsp; 공통 개념은 <a href="06_Practice_Manual.html">6장 §1 레퍼런스</a>에서, Claude 계열은 <a href="06_Practice_Manual_A.html">6장 §1-A</a>에서, Antigravity 계열은 <a href="06_Practice_Manual_B.html">6장 §1-B</a>에서 다룬다.</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">대상 버전</span>: Codex CLI / Codex Desktop App — Claude 대응은 <a href="06_Practice_Manual_A.html">§1-A</a>, Antigravity 대응은 <a href="06_Practice_Manual_B.html">§1-B</a> 참조</p>
-    <p class="source-line"><span class="document-meta-label">참조 문서 URL</span>: <a href="https://developers.openai.com/codex" target="_blank">developers.openai.com/codex</a></p>
-    <p class="source-line"><span class="document-meta-label">문서 수집일</span>: 2026-09-12</p>
-    <p class="source-line"><span class="document-meta-label">버전 확인 방법</span>: Codex CLI: <code>codex --version</code> · Codex Desktop App: 앱 내 정보 화면</p>
-  </div>
-
+  <h1>6장 §1-C · Codex 중심 상세</h1>
+  <p class="lead">Codex 계열에는 Claude의 서브에이전트와 정확히 같은 개념이 없다. 대신 역할 정의 파일을 읽어 PM이 역할을 순차로 수행하고, 환경과 정책이 허용할 때에만 별도 컨텍스트의 서브에이전트에 위임한다. 이 절은 그 차이를 전제로 역할 정의, 역할 전환, 병렬 위임의 조건, 자동화 범위를 Codex 범위에서 정리한다.</p>
+  <p class="source-line">출처: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
-    <div class="kp-title">이 장에서 다루는 것</div>
+    <div class="kp-title">이 절에서 다루는 것</div>
     <ul>
-      <li>1. 역할 정의하기</li>
-      <li>2. 역할 수행/전환하기</li>
-      <li>3. 병렬 실행</li>
-      <li>4. 자동화/훅</li>
-      <li>참고 링크</li>
+      <li>역할, 입력, 출력, 권한을 함께 남기는 역할 정의 파일이 무엇을 정하는지</li>
+      <li>PM이 한 세션에서 역할을 순차로 바꾸는 방식과, 별도 컨텍스트 위임이 허용되는 조건</li>
+      <li>창을 나눠 세션을 병렬로 돌릴 때 branch·index가 공유되어 생기는 충돌과 worktree 분리 이유</li>
+      <li>SessionStart·UserPromptSubmit 훅이 발화하는 조건과, 나머지 게이트를 직접 확인해야 하는 판단</li>
     </ul>
   </div>
 
@@ -229,6 +221,7 @@ bun scripts/audit.ts</pre>
     <li>⚙️ <a href="06_Practice_Manual.html">6장 §1 공통 레퍼런스 — 06_Practice_Manual.html</a></li>
     <li>⚙️ <a href="06_Practice_Manual_A.html">6장 §1-A Claude 중심 — 06_Practice_Manual_A.html</a></li>
     <li>⚙️ <a href="06_Practice_Manual_B.html">6장 §1-B Antigravity 중심 — 06_Practice_Manual_B.html</a></li>
+    <li>⚙️ <a href="06_Practice_Examples_A.html">6장 §2 실습 예시 — 06_Practice_Examples_A.html</a></li>
     <li>⚙️ <a href="../tools/00_Tools_Manual.html#section-3">도구 비교 §3 — Codex Desktop App vs Codex CLI</a></li>
   </ul>
 
@@ -242,6 +235,7 @@ bun scripts/audit.ts</pre>
       <a href="06_Practice_Manual_B.html" >Antigravity (B)</a>
       <a href="06_Practice_Manual_C.html" >Codex (C)</a>
     </div>
+    <a href="06_Practice_Examples_C.html" class="next"><div class="dir">다음 →</div><div class="ttl">6장 §2-C · 실습</div></a>
   </div>
    <footer>
     Claude Code 2026-09 / Gemini CLI·Antigravity 2.0 / Codex CLI·Desktop App / Hermes Agent / ai-workspace-standards main (2026-11-21, b71b42ec0) 기준 · 한국어 교육 자료<br>

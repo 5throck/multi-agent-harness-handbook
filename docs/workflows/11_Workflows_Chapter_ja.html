@@ -64,18 +64,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">第11章</div>
   <h1>ワークフローデザインパターン</h1>
-  <p class="lead">本章では、オーケストレーションパターンを組み合わせて、実世界のドメインで使用される完全なワークフローを設計する方法と、さまざまなケーススタディについて解説します。</p>
+  <p class="lead">本章では、オーケストレーションパターンを組み合わせて、実世界のドメインで使われる完全なワークフローを設計する方法を扱う。パターンをブロック、ワークフローをその組み立て結果と捉え、構成要素と実例をたどったうえで、最後に業務の性質に応じて何を選ぶかを判断する基準を整理する。</p>
 
   <div class="keypoints">
-    <div class="kp-title">本章の内容</div>
+    <div class="kp-title">この章で扱うこと</div>
     <ul>
-      <li>オーケストレーションパターンとワークフローの関係 — パターンはブロック、ワークフローは完成品の組み立て</li>
-      <li>ワークフローを構成する6つの構成要素：ステージ、ブランチ、ファンアウト、ファンイン、ゲート、ループ</li>
-      <li>フロー図付きの5つの実世界ドメインワークフロー事例</li>
-      <li>サブエージェントロスター — 各エージェントの階層、並列実行可能性、書き込み権限</li>
-      <li>ロール境界マトリックス — どのシナリオでどのエージェントを使用するか</li>
-      <li>PMフェーズパイプライン — フェーズ0からフェーズ6までの実行ワークフロー</li>
-      <li>作業の性質に基づいて、どのパターンを選択し組み合わせるかを決定するガイド</li>
+      <li>オーケストレーションパターンを組み合わせて1つの完全な流れにする視点 — パターンとワークフローの関係</li>
+      <li>ワークフローを構成する要素と実世界ドメイン事例のフロー図 — ステージ、ブランチ、ファンアウト、ファンイン、ゲート、ループが事例でどう現れるか</li>
+      <li>ワークフローを動かすガバナンス層としてのサブエージェントロスター、ロール境界マトリックス、PMフェーズパイプライン</li>
+      <li>手順スキーマと選択ガイドから、自らの業務に合うワークフローを選び検証する基準</li>
     </ul>
   </div>
 
@@ -573,7 +570,7 @@
     本章のワークフロー事例は、<a href="../practice/06_Practice_Examples_A_ja.html">第6章演習</a>のD-1（順次パイプライン）とD-2（動的チーム編成）、および<a href="../variant-practice/08_VariantPractice_Examples_ja.html">第8章演習</a>のG-1（co-consult）、G-2（co-deck）を通じて直接体験できます。<a href="../capstone/16_Capstone_ja.html">第16章のキャップストーン演習</a>では、本章の原則に基づいて「独自のワークフロー」を設計します。
   </div>
 
-  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 variant と L3 プロジェクトの所有権を区別する。L3 プロジェクトは独立して発展し、上位テンプレートの更新は明示的な手順で取り込む。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md の適用指示と参照先を確認する。</li><li>L3 プロジェクトは明示的な手順で更新する。</li><li>PR の検査とマージはリポジトリの方針に従う。</li></ul></div>
+  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 variant と L3 プロジェクトの所有権を区別する。L3 プロジェクトは独立して発展し、上位テンプレートの更新は明示的な手順で取り込む。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</text></svg></div><div class="keypoints"><div class="kp-title">チェックリスト</div><ul><li>AGENTS.md の適用指示と参照先を確認する。</li><li>L3 プロジェクトは明示的な手順で更新する。</li><li>PR の検査とマージはリポジトリの方針に従う。</li></ul></div>
   <div class="chapter-nav">
     <a href="../intro/08_Intro_Advanced_Roadmap_ja.html" class="prev">
       <div class="dir">← 前の章</div>

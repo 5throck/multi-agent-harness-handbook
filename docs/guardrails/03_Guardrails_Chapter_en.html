@@ -32,17 +32,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">Chapter 3</div>
   <h1>Guardrails and Permission Models</h1>
-  <p class="lead">You'll get hands-on practice creating and invoking subagents in Chapter 6. But before that, if you don't first decide "what this agent is allowed to do and what it isn't," you'll run into trouble both during practice and in production. This chapter covers how to actually design the "guardrails" briefly mentioned in Chapter 2.</p>
+  <p class="lead">The more autonomy an agent receives, the larger the effect of its mistakes, so what it may and may not do has to be settled first. This chapter covers how to design those boundaries as permissions and approval points. It walks through risk classification, least privilege, human approval gates, isolation, and audit logs in that order.</p>
 
   <div class="keypoints">
-    <div class="kp-title">What This Chapter Covers</div>
+    <div class="kp-title">What this chapter covers</div>
     <ul>
-      <li>Why guardrails matter (the more autonomy you grant, the larger the blast radius of a mistake)</li>
-      <li>How to classify risk into three tiers: read, write, and destructive operations</li>
-      <li>How to grant subagents only minimal permissions using the <code>tools</code> field</li>
-      <li>Designing the points (gates) where an orchestrator must always wait for human approval</li>
-      <li>Why worktrees and sandboxes physically isolate parallel work</li>
-      <li>The minimal logging habits needed to trace "what happened" after an incident</li>
+      <li>Why guardrails become necessary as autonomy grows</li>
+      <li>How to split risk into three tiers of read, write, and destructive operations</li>
+      <li>How to grant only least privilege through the <code>tools</code> field, and how approval points become gates a human must pass</li>
+      <li>The criteria for isolating parallel work with worktrees and sandboxes and keeping incidents traceable through audit logs</li>
     </ul>
   </div>
 

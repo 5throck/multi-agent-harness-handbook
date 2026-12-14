@@ -59,23 +59,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">第6章 §1-B</div>
   <h1>サブエージェント活用詳細(Antigravity中心)</h1>
-  <p class="subtitle">Antigravity CLI(agy)/Antigravity(Desktop)においてサブエージェントを定義し、呼び出し、並列・自動化の単位に拡張する方法をAntigravity系列に限定して整理した詳細ドキュメント &nbsp;|&nbsp; 共通の概念は<a href="06_Practice_Manual_ja.html">第6章 §1リファレンス</a>で、Claude系列は<a href="06_Practice_Manual_A_ja.html">第6章 §1-A Claude中心</a>で扱う。</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">対象バージョン</span>: Antigravity CLI(agy)1.1.0+ / Antigravity 2.0 — Claude版は<a href="06_Practice_Manual_A_ja.html">§1-A</a>を参照</p>
-    <p class="source-line"><span class="document-meta-label">参照ドキュメントURL</span>: <a href="https://antigravity.google/docs/cli/getting-started" target="_blank">antigravity.google/docs/cli/getting-started</a> · <a href="https://antigravity.google/docs/cli/using" target="_blank">antigravity.google/docs/cli/using</a> · <a href="https://antigravity.google/docs/home" target="_blank">Antigravity (Agent Manager)</a></p>
-    <p class="source-line"><span class="document-meta-label">ドキュメント収集日</span>: 2026-07-14</p>
-    <p class="source-line"><span class="document-meta-label">バージョン確認方法</span>: Antigravity CLI:<code>agy --version</code>またはセッション内で<code>/usage</code> · Antigravity Desktop:アプリ内の情報画面</p>
-  </div>
-
+  <p class="lead">Antigravity系列にはサブエージェントの定義ファイルが存在しない。オーケストレーターがゴールを受け取り、実行時に作業を分割してサブエージェントをその場で作る方式なので、この節はAntigravity系列に限り、その委任がどこで起き、どこまで並列に広がるのかを整理する。Claude系列の例をそのまま持ち込むと事実と食い違う箇所も併せて示す。</p>
+  <p class="source-line">出典: <a href="https://antigravity.google/docs/cli/getting-started" target="_blank" rel="noopener noreferrer">antigravity.google/docs/cli/getting-started</a> · <a href="https://antigravity.google/docs/cli/using" target="_blank" rel="noopener noreferrer">antigravity.google/docs/cli/using</a> · <a href="https://antigravity.google/docs/home" target="_blank" rel="noopener noreferrer">Antigravity (Agent Manager)</a></p>
   <div class="keypoints">
-    <div class="kp-title">このページで扱うこと</div>
+    <div class="kp-title">この節で扱うこと</div>
     <ul>
-      <li>1. サブエージェントを定義する</li>
-      <li>2. サブエージェントを呼び出す/委任する</li>
-      <li>3. 並列実行</li>
-      <li>4. 自動化/フック</li>
-      <li>参考リンク</li>
+      <li>定義ファイルを読むのではなく、オーケストレーターが実行時にサブエージェントを作るというモデルの意味</li>
+      <li>Agent Manager経由とCLI経由で作業を委任する経路</li>
+      <li>ワークスペース単位とセッション単位で並列を増やす方法、Local ModeとNew Worktree Modeの選択</li>
+      <li>フックなしで自動化できる範囲と、繰り返し作業をCLIへ移すべき判断</li>
     </ul>
   </div>
 

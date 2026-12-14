@@ -59,23 +59,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">Ch. 6 §1-A</div>
   <h1>Subagent Usage in Detail (Claude Focus)</h1>
-  <p class="subtitle">A detailed document, limited to the Claude family, covering how to define, invoke, and scale subagents into parallel and automated units in Claude Code / Claude Desktop App &nbsp;|&nbsp; See the <a href="06_Practice_Manual_en.html">Ch. 6 §1 reference</a> for common concepts, and <a href="06_Practice_Manual_B_en.html">Ch. 6 §1-B Antigravity Focus</a> for the Antigravity family.</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">Target Version</span>: Claude Code / Claude Desktop App 2026-07 release — see <a href="06_Practice_Manual_B_en.html">§1-B</a> for the Antigravity counterpart</p>
-    <p class="source-line"><span class="document-meta-label">Reference Document URL</span>: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank">code.claude.com/docs/en/sub-agents</a></p>
-    <p class="source-line"><span class="document-meta-label">Document Collection Date</span>: 2026-07-14</p>
-    <p class="source-line"><span class="document-meta-label">How to Check Version</span>: Claude Code/App: <code>claude --version</code></p>
-  </div>
-
+  <p class="lead">The Claude family defines a subagent as a single markdown file and raises it as a separate-context unit of work when needed. This section covers only the Claude side: the definition file format that Claude Desktop App and Claude Code share, the means of invocation, the parallel options, and hook automation. The point is to confirm what the two tools share and where they still differ, not to compare them with other tools.</p>
+  <p class="source-line">Source: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/sub-agents</a></p>
   <div class="keypoints">
-    <div class="kp-title">What this page covers</div>
+    <div class="kp-title">What this section covers</div>
     <ul>
-      <li>1. Defining Subagents</li>
-      <li>2. Invoking/Delegating to Subagents</li>
-      <li>3. Parallel Execution</li>
-      <li>4. Automation/Hooks</li>
-      <li>Reference Links</li>
+      <li>Defining a subagent with one file under <code>.claude/agents/*.md</code>, and what each frontmatter field controls</li>
+      <li>What a prompt must carry when the Agent (Task) tool raises a subagent</li>
+      <li>The two routes to parallelism — Agent Teams and multiple calls in one message — and the collision risk when work runs at the same time</li>
+      <li>Which moments fire a hook on their own, and when the Desktop App still needs a manual check that it ran</li>
     </ul>
   </div>
 

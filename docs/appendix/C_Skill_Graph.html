@@ -41,7 +41,7 @@
   <div class="chapter-eyebrow">참고 C</div>
   <h1>스킬 관계 그래프 — 구조와 운영</h1>
   <p class="lead">스킬이 수십 개를 넘어서면 "어떤 스킬이 무엇을 전제로 하는가"가 조직의 기억 밖으로 사라진다. 이 문서는 10장 §2에서 소개한 스킬 관계 그래프의 구체적 구조 — 데이터 원천, 스키마, 관계 어휘, 생성 파이프라인, 검증과 운영 워크플로우 — 를 하나의 장으로 정리한다.</p>
-  <p class="source-line">출처: ai-workspace-standards ADR-0060 <em>Skill Relationship Graph as Generated Projection</em> (Amendments 1–8) · ADR-0061 <em>Decision Record Standard</em> · <code>scripts/generate-skill-graph.ts</code> v1.7.1</p>
+  <p class="source-line">출처: ai-workspace-standards ADR-0060 <em>Skill Relationship Graph as Generated Projection</em> (Amendments 1–11) · ADR-0061 <em>Decision Record Standard</em> · <code>scripts/generate-skill-graph.ts</code> v2.3.2</p>
 
   <div class="keypoints">
     <div class="kp-title">이 부록에서 다루는 것</div>
@@ -72,7 +72,7 @@
   <p>그래프의 커밋 아티팩트는 두 개다 — 기계용 <code>docs/skill-graph.json</code>과 사람이 읽는 관계 표 <code>docs/skill-graph.md</code>. JSON의 최상위 구조는 <code>{version, nodes[], edges[]}</code>다.</p>
   <div style="position:relative">
   <pre class="code-block">{
-  "version": "1.7",
+  "version": 2,
   "nodes": [
     { "id": "handbook", "type": "skill", "layer": "common" },
     { "id": "handbook-reviewer", "type": "agent", "layer": "common" },
@@ -101,7 +101,7 @@
   <p>노드는 <code>id</code>·<code>type</code>·<code>layer</code>를 갖는다. 타입은 <code>skill</code>, <code>agent</code>, <code>adr</code>, <code>decision</code>, <code>procedure</code>, <code>output_type</code> 등이고, 계층은 <code>L0</code>(워크스페이스 루트), <code>common</code>(공통 템플릿), <code>variant:&lt;name&gt;</code>, <code>L3</code>(개별 프로젝트)다.</p>
 
   <h2 id="a4-edges">엣지 타입 상세</h2>
-  <p>Amendment 1–8에 걸쳐 자란 관계 어휘 전체다. 방향과 대칭성, 원천을 함께 정리한다. 모든 엣지는 <strong>자문적(advisory)</strong> — 라우팅과 계획에 정보를 주지만 실행을 강제로 막지는 않는다.</p>
+  <p>현재 그래프에 등장하는 관계 어휘 전체다. 방향과 대칭성, 원천을 함께 정리한다. 모든 엣지는 <strong>자문적(advisory)</strong> — 라우팅과 계획에 정보를 주지만 실행을 강제로 막지는 않는다.</p>
   <table>
     <thead><tr><th>엣지</th><th>의미</th><th>방향/대칭</th><th>원천</th></tr></thead>
     <tbody>
@@ -115,6 +115,14 @@
       <tr><td><code>supersedes</code></td><td>문서 계승(구 문서 → 신 문서)</td><td>old→new</td><td>문서 메타</td></tr>
       <tr><td><code>references</code></td><td>문서 간 인용</td><td>A→B</td><td>백틱 참조</td></tr>
       <tr><td><code>cites_skill</code></td><td>의사결정 기록이 스킬을 인용</td><td>decision→skill</td><td>결정 기록 본문</td></tr>
+      <tr><td><code>accountable_for</code></td><td>절차의 RACI 책임 에이전트</td><td>agent→procedure</td><td>RACI 매트릭스(<code>raci_matrix</code>)</td></tr>
+      <tr><td><code>step_by_agent</code></td><td>절차 스텝을 담당하는 에이전트</td><td>step→agent</td><td>procedure <code>schema.yaml</code></td></tr>
+      <tr><td><code>step_uses_skill</code></td><td>절차 스텝이 사용하는 스킬</td><td>step→skill</td><td>procedure <code>schema.yaml</code></td></tr>
+      <tr><td><code>produces</code></td><td>절차·스킬이 산출하는 <code>output_type</code></td><td>procedure/skill→output_type</td><td>procedure 스키마(INV-4 규칙)</td></tr>
+      <tr><td><code>in_stage</code></td><td>절차가 속한 스테이지(ADR-0083)</td><td>procedure→stage</td><td>procedure의 <code>stage</code> 필드</td></tr>
+      <tr><td><code>stage_follows</code></td><td>스테이지 실행 순서(선행 → 후행)</td><td>stage→stage</td><td><code>process/stages.yaml</code></td></tr>
+      <tr><td><code>gated_by</code></td><td>스테이지가 통과해야 하는 결정 게이트</td><td>stage→decision_gate</td><td>결정 모델(<code>gate.stage</code>)</td></tr>
+      <tr><td><code>decides_on</code></td><td>결정 게이트가 판정하는 <code>output_type</code></td><td>decision_gate→output_type</td><td>결정 모델(<code>gate.inputs</code>)</td></tr>
     </tbody>
   </table>
   <div class="note">
@@ -133,7 +141,7 @@
   <h2 id="a6-pipeline">생성 파이프라인</h2>
   <p>그래프는 네 지점에서 파이프라인과 맞물린다.</p>
   <ul>
-    <li><code>scripts/generate-skill-graph.ts</code> — 원천을 훑어 <code>skill-graph.json</code>/<code>.md</code>를 생성. 그래프는 스키마 v2이며 노드 id에 스코프가 포함된다(예: <code>skill:co-abap/abap-dev</code>). <code>--scope &lt;name&gt;</code>으로 템플릿별 범위 그래프를 만든다(공통 + 각 variant, 총 15개 스코프).</li>
+    <li><code>scripts/generate-skill-graph.ts</code> — 원천을 훑어 <code>skill-graph.json</code>/<code>.md</code>를 생성. 그래프는 스키마 v2이며 노드 id에 스코프가 포함된다(예: <code>skill:co-abap/abap-dev</code>). <code>--scope &lt;name&gt;</code>으로 템플릿별 범위 그래프를 만든다(루트 + 공통 + 각 variant, 총 18개 스코프).</li>
     <li><code>scripts/verify-skill-graph.ts</code> — 커밋된 그래프가 원천과 일치하는지(드리프트)와 불변식을 검증.</li>
     <li><code>dev-sync.ts</code> 4.65단계 — 매 <code>/sync</code>마다 전 스코프 그래프를 재생성하고 드리프트를 확인. "그래프를 고르는 작업"이 커밋 흐름에 녹아 있다.</li>
     <li><code>new-project.ts</code> 7.6단계 — 새 프로젝트 스캐폴딩 시점에 그 프로젝트의 <code>docs/skill-graph.json</code>을 즉시 생성. 첫 <code>/sync</code>를 기다리게 하지 않는다.</li>
@@ -153,7 +161,7 @@
   <ul>
     <li>결정 기록의 필수 프론트매터와 증거 장부(evidence ledger) 참조 존재 여부</li>
     <li>규칙 ID 형식과 스킬 참조 해결 가능 여부</li>
-    <li><strong>전파 결합 규칙</strong> — L1에 발행된 스킬이 L1에 없는 대상과 관계를 맺는 것을 금지한다. 없으면 하위 복사본마다 매달린 엣지(dangling edge)가 생긴다.</li>
+    <li><strong>전파 결합 규칙</strong> — L1에 발행된 스킬이 L1에 없는 대상과 관계를 맺는 것을 금지한다. 없으면 하위 복사본마다 매달린 엣지(dangling edge)가 생긴다. 이 규칙은 <code>scripts/validate-decisions.ts</code>가 아니라 <code>scripts/validate-skills.ts</code>가 검사하며, 위반은 WARN으로 보고한다(커밋을 막지 않음).</li>
   </ul>
   <p>그래프는 <code>supersedes</code>·<code>cites_skill</code> 엣지로 "이 결정이 어떤 스킬 위에서, 어떤 문서를 계승해서 나왔는지"를 보여준다. 관계가 근거 없이 늘어나는 것을 구조적으로 막는 장치다.</p>
 

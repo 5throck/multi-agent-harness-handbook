@@ -365,6 +365,7 @@
       <tr><td>ドキュメントライター</td><td><code>agents/docs-writer.md</code></td><td><strong>中</strong></td><td>設計後</td><td>.mdファイルのみ</td></tr>
       <tr><td>スキャフォールディング専門家</td><td><code>agents/scaffolding-expert.md</code></td><td>低</td><td>調査フェーズ</td><td>インストールスクリプトのみ（承認後）</td></tr>
       <tr><td>セキュリティ・Git専門家</td><td><code>agents/security-expert.md</code></td><td>中</td><td>レビューフェーズ</td><td>フック設定のみ</td></tr>
+      <tr><td>Skill-Graph Analyst</td><td><code>agents/skill-graph-analyst.md</code></td><td>低</td><td>週次の分析ケイデンス</td><td>チケット発行のみ（L0専用）</td></tr>
     </tbody>
   </table>
   </div>
@@ -402,7 +403,7 @@
     <div class="variant-row"><span class="variant-name">フェーズ3</span><span><strong>設計ハンドオフ</strong>（バリアントごと） — Architectが承認済み計画を実行エージェントに引き渡します。エージェント間の自律的ハンドオフ。<em>ワークフロー: オーケストレーター・ワーカー（ハンドオフ）</em></span></div>
     <div class="variant-row"><span class="variant-name">フェーズ4</span><span><strong>実行</strong>（専門家自律） — Automation Engineerが承認済み計画に従って実装し、Docs Writerがドキュメントを更新します。<em>ワークフロー: パイプライン（順次実行）</em></span></div>
     <div class="variant-row"><span class="variant-name">フェーズ5</span><span><strong>ライフサイクルクロージャ</strong>（PM専用） — PMが変更されたアーティファクトのガバナンス記録を更新します。<em>ワークフロー: オーケストレーター単独（記録）</em></span></div>
-    <div class="variant-row"><span class="variant-name">フェーズ6</span><span><strong>品質保証</strong>（ワークスペース自律） — Auditorが自動的に<code>qa-gate.ts</code>を実行します。最大2回のイテレーション後にPMにエスカレーションします。<em>ワークフロー: 検証してから適用（ループ）</em></span></div>
+    <div class="variant-row"><span class="variant-name">フェーズ6</span><span><strong>品質保証</strong>（ワークスペース自律） — Auditorが自動的に<code>qa-gate.ts</code>を実行します。最大2回のイテレーション後にユーザーへエスカレーションします（ADR-0096）。<em>ワークフロー: 検証してから適用（ループ）</em></span></div>
   </div>
 
   <p>これら7つのフェーズは、§3のワークフロー事例と直接対応しています。例えば、「コードレビュー」事例の全体フローは、フェーズ1-2（分析）→ フェーズ4（レビュー実行）→ フェーズ6（QA）のミニチュアです。実践で新しいワークフローを設計する際、これらのフェーズを念頭に置くことで、「人間ゲートをどこに配置するか」「どのステージが並列実行に安全か」を体系的に決定しやすくなります。</p>
@@ -418,16 +419,17 @@
       <tr><td>読み取り専用タスク（リサーチ、分析、点検）</td><td>worktree推奨</td></tr>
       <tr><td>同時実行の証拠がある単一ファイル書き込み</td><td>worktree推奨。共有チェックアウトに留まる場合は、変更を加えるコマンドの前に必ずverify-branch-before-mutate規律が必要</td></tr>
       <tr><td>PMの事務作業（チケット移動、memoryログのみの変更、CHANGELOG項目）</td><td><strong>決して隔離しない</strong> — 共有チェックアウトに留める。スコープ付きステージングがすでに他セッションの汚れを除外する</td></tr>
+      <tr><td>同時実行の証拠がない単一ファイルの些細な変更</td><td>共有チェックアウトで既存の規律のまま進める</td></tr>
     </tbody>
   </table>
   </div>
-  <p><strong>ランディング — syncスキルのWorktree Landing Variant。</strong>リポジトリツリーの外の兄弟ディレクトリとしてworktreeを作り（<code>git worktree add ../&lt;repo&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt; origin/main</code>）、その中で <code>bun install</code> とすべての書き込みを行い、PR本文は <code>$(git rev-parse --git-dir)/sync-pr-body.md</code> に書く — worktree内ではworktree専用のgitディレクトリに解決されるため、同時実行セッション同士が衝突することはない。続いてsyncパイプラインがworktreeルートからコミット・プッシュ・PR作成を行い、PRが開かれた後にworktreeを取り除き、worktreeのパス・ブランチ・観測された同時実行の証拠をタスクレポートに記録する。</p>
+  <p><strong>ランディング — syncスキルのWorktree Landing Variant。</strong>リポジトリツリーの外の兄弟ディレクトリとしてworktreeを作り（<code>git worktree add ../&lt;repo&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt; origin/main</code>）、その中で <code>bun install</code> とすべての書き込みを行い、PR本文は <code>$(git rev-parse --git-dir)/sync-pr-body.md</code> に書く — worktree内ではworktree専用のgitディレクトリに解決されるため、同時実行セッション同士が衝突することはない。続いてsyncパイプラインがworktreeルートからコミット・プッシュ・PR作成を行い、PRが開かれた後にworktreeを取り除き、worktreeのパス・ブランチ・観測された同時実行の証拠をタスクレポートに記録する。</p>
   <p><strong>チェックアウト復旧 — 5ステップルール。</strong>他セッションが実行途中で共有ツリーをひっくり返したとき:</p>
   <ol>
     <li>強制復元しない: <code>git checkout -f</code> 禁止、<code>git reset --hard</code> 禁止、他セッションの進行中ブランチの付け替え禁止、他セッションのuntrackedファイル削除禁止。</li>
     <li>他セッションの汚れは、必須のチェックアウトを妨げるときだけスタッシュする — スコープを決め名前を付けて（<code>git stash push -m "foreign-&lt;session&gt;-&lt;date&gt;" -- &lt;paths&gt;</code>）。それ以外は触れない。</li>
     <li>他セッションのコミットはそのまま残す: 他セッションのブランチとコミットは、こちらがリベース・リセット・削除してよいものではない。</li>
-    <li><code>origin/main</code> から再分岐する: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;-retry origin/main</code>、そのうえで自分のステージ済み作業を再適用する（または上のルールに従いworktreeへ移る）。</li>
+    <li><code>origin/main</code> から再分岐する: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;-retry origin/main</code>、そのうえで自分のステージ済み作業を再適用する（または上のルールに従いworktreeへ移る）。</li>
     <li>衝突をタスクレポートとセッションメモリブロックに報告する: 誰がひっくり返したか、いつ検知したか、何をスタッシュしたか。</li>
   </ol>
   <div class="note"><strong>新着情報（2026-11）：</strong>セッションごとのworktree規約が採用された（T-20261106-010、設計 <code>2026-11-07-session-worktree-convention-design.md</code>）。フックや機械ゲートではなく、手順と報告義務で強制される — 規約が共有チェックアウトへの留まりを許す場所では、既存の規律がそのまま適用される。</div>
@@ -570,7 +572,7 @@
     本章のワークフロー事例は、<a href="../practice/06_Practice_Examples_A_ja.html">第6章演習</a>のD-1（順次パイプライン）とD-2（動的チーム編成）、および<a href="../variant-practice/08_VariantPractice_Examples_ja.html">第8章演習</a>のG-1（co-consult）、G-2（co-deck）を通じて直接体験できます。<a href="../capstone/16_Capstone_ja.html">第16章のキャップストーン演習</a>では、本章の原則に基づいて「独自のワークフロー」を設計します。
   </div>
 
-  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 variant と L3 プロジェクトの所有権を区別する。L3 プロジェクトは独立して発展し、上位テンプレートの更新は明示的な手順で取り込む。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</text></svg></div><div class="keypoints"><div class="kp-title">チェックリスト</div><ul><li>AGENTS.md の適用指示と参照先を確認する。</li><li>L3 プロジェクトは明示的な手順で更新する。</li><li>PR の検査とマージはリポジトリの方針に従う。</li></ul></div>
+  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 variant と L3 プロジェクトの所有権を区別する。L3 プロジェクトは独立して発展し、上位テンプレートの更新は明示的な手順で取り込む。</p><p>ブランチは <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</text></svg></div><div class="keypoints"><div class="kp-title">チェックリスト</div><ul><li>AGENTS.md の適用指示と参照先を確認する。</li><li>L3 プロジェクトは明示的な手順で更新する。</li><li>PR の検査とマージはリポジトリの方針に従う。</li></ul></div>
   <div class="chapter-nav">
     <a href="../intro/08_Intro_Advanced_Roadmap_ja.html" class="prev">
       <div class="dir">← 前の章</div>

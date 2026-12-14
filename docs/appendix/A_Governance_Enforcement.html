@@ -37,7 +37,7 @@
   <div class="chapter-eyebrow">참고 A</div>
   <h1>거버넌스 강제 계층 — 규칙이 규칙이 되는 법</h1>
   <p class="lead">3장에서 배운 권한 모델은 "무엇을 하면 안 되는가"를 말한다. 이 문서는 그 다음 질문 — "위반을 어떻게 확실히 막는가" — 에 대한 답을 다룬다. 워크스페이스는 같은 규칙을 훅·프롬프트·스킬 세 계층에 걸어 놓아서, 한 계층이 빠져도 다른 계층이 버티게 만든다.</p>
-  <p class="source-line">출처: ai-workspace-standards CONSTITUTION.md §11 · ECC 거버넌스 Phase 1–3 설계(docs/designs/ecc-phase*.md) · <code>scripts/hooks/gateguard-fact-force.ts</code> v1.3.0 · <code>scripts/audit.ts</code> v2.46.0</p>
+  <p class="source-line">출처: ai-workspace-standards CONSTITUTION.md §11 · ECC 거버넌스 Phase 1–3 설계(docs/designs/ecc-phase*.md) · <code>scripts/hooks/gateguard-fact-force.ts</code> v1.3.4 · <code>scripts/audit.ts</code> v2.80.0</p>
 
   <div class="keypoints">
     <div class="kp-title">이 부록에서 다루는 것</div>
@@ -55,8 +55,8 @@
     <thead><tr><th>계층</th><th>수단</th><th>강도</th><th>커버리지</th></tr></thead>
     <tbody>
       <tr><td>1. 훅(Hook)</td><td>결정론적 스크립트(Claude <code>PreToolUse</code>, Gemini <code>BeforeTool</code>)</td><td>최강 — 게이트를 통과하기 전엔 진행 불가</td><td>도구별 이벤트·게이트 지원은 다르다. Codex는 신뢰된 설정에서 SessionStart와 UserPromptSubmit을 지원한다.</td></tr>
-      <tr><td>2. 프롬프트(Prompt)</td><td><code>CLAUDE.md</code>/<code>GEMINI.md</code>/<code>CODEX.md</code>/<code>HERMES.md</code>에 내장된 시스템 지시</td><td>중간 — 에이전트 자기 준수에 의존</td><td>다섯 플랫폼 모두</td></tr>
-      <tr><td>3. 스킬(Skill)</td><td><code>/gateguard</code> 등 온디맨드 수동 호출</td><td>최약(선택적) — 사람이 실행</td><td>다섯 플랫폼 모두</td></tr>
+      <tr><td>2. 프롬프트(Prompt)</td><td><code>CLAUDE.md</code>/<code>GEMINI.md</code>/<code>CODEX.md</code>/<code>HERMES.md</code>/<code>AGENTS.md</code>에 내장된 시스템 지시</td><td>중간 — 에이전트 자기 준수에 의존</td><td>8개 표면(패밀리 5)</td></tr>
+      <tr><td>3. 스킬(Skill)</td><td><code>/gateguard</code> 등 온디맨드 수동 호출</td><td>최약(선택적) — 사람이 실행</td><td>8개 표면(패밀리 5)</td></tr>
     </tbody>
   </table>
   <p>설계 의도는 명확하다. 가장 강한 훅이 플랫폼마다 지원 편차가 크므로, 훅이 없는 환경에서도 프롬프트 계층이 최소한의 방어를 하고, 스킬 계층이 사람 주도 점검 수단을 남긴다. 한 계층의 실패가 전체 실패가 아니다.</p>
@@ -86,7 +86,7 @@
   <p>훅이 "편집 순간"의 게이트라면, 검증 스크립트들은 "커밋·동기화 시점"의 게이트다.</p>
   <ul>
     <li><code>scripts/audit.ts</code> — 워크스페이스 표준 종합 감사기. 구조 검사, 죽은 링크, 인코딩 경계, 프론트매터 스키마 검증, 스펙 레지스트리 검사 등을 수행하며 FAIL이 하나라도 있으면 exit 1</li>
-    <li><code>scripts/qa-gate.ts</code> — Phase 6 품질 게이트. audit.ts를 1단계로 하드 실행하고, 프로젝트 테스트·문서 일관성·거버넌스 레코드 배포 확인을 잇는다. 하나라도 실패하면 파이프라인 정지</li>
+    <li><code>scripts/qa-gate.ts</code> — Phase 6 품질 게이트. audit.ts를 1단계로 하드 실행하고, 프로젝트 테스트·문서 일관성·L0↔L1 미러 패리티·<code>variant.json</code> 스키마 검증을 잇는다. 하나라도 실패하면 파이프라인 정지</li>
     <li><code>scripts/validate-agents.ts</code> / <code>validate-skills.ts</code> / <code>validate-templates.ts</code> — 각각 에이전트·스킬·템플릿의 프론트매터와 거버넌스 레코드(<code>docs/lifecycle/</code>) 검증</li>
     <li><code>scripts/verify-adr-governance.ts</code> — 거버넌스 문서에 참조되지 않은 채 승인된 ADR과, 헌법 원본과의 마커 해시 드리프트를 검출(참고 B에서 자세히)</li>
   </ul>
@@ -103,7 +103,7 @@
   <h2 id="b6-platform">플랫폼별 강제력 차이</h2>
   <p>같은 규칙이어도 플랫폼에 따라 체감이 다르다는 점을 정직하게 인정하는 것이 이 설계의 성숙한 부분이다.</p>
   <ul>
-    <li><strong>Claude Code CLI / Gemini CLI</strong> — 훅 완전 지원. 기계적 차단이 동작한다. 2026-10부터 이 강제가 전문 에이전트 디스패치까지 확장됐다. <code>scripts/hooks/pm-dispatch-gate.ts</code>가 로스터에 등록된 디스패치(Claude Code의 <code>Agent</code> 도구, Gemini CLI의 <code>invoke_subagent</code>)를 가로채고, 신선한 PM 역할 마커(<code>pm-role-bootstrap.ts</code>, 24시간 TTL)가 없으면 Claude Code에서는 사람 확인을 요청하고 Gemini CLI에서는 사유와 함께 거부한다.</li>
+    <li><strong>Claude Code CLI / Gemini CLI</strong> — 훅 완전 지원. 기계적 차단이 동작한다. 2026-10부터 이 강제가 전문 에이전트 디스패치까지 확장됐다. <code>scripts/hooks/pm-dispatch-gate.ts</code>가 로스터에 등록된 디스패치(Claude Code의 <code>Agent</code> 도구, Gemini CLI의 <code>invoke_subagent</code>)를 가로채고, 신선한 PM 역할 마커(<code>pm-role-bootstrap.ts</code>, 7일 TTL + 슬라이딩 갱신)가 없으면 Claude Code에서는 사람 확인을 요청하고 Gemini CLI에서는 사유와 함께 거부한다.</li>
     <li><strong>Claude Desktop App</strong> — 훅이 조건부로 발화. 프롬프트 계층이 주 방어선.</li>
     <li><strong>Antigravity</strong> — 훅 미지원. 오직 프롬프트 지시만 남는다. 여기서 규칙을 무시하면 기계적 차단은 없지만, 그것은 <strong>거버넌스 위반</strong>으로 기록된다.</li>
     <li><strong>Codex (CLI·Desktop App)</strong> — 과거에는 훅 미지원이었다. 대신 <code>CODEX.md</code>가 시스템 프롬프트로 직접 주입되므로 프롬프트 계층이 기본 방어선이다. 2026-10부터 Codex CLI에 훅 인터페이스가 생겼고 워크스페이스는 <code>.codex/hooks.json</code>으로 연결한다 — SessionStart에 <code>pm-role-bootstrap.ts</code>, UserPromptSubmit에 <code>codex-user-prompt-gate.ts</code>. 후자는 신선한 PM 역할 마커 없는 세션의 슬래시 스타일 전문 에이전트 호출을 기계적으로 차단한다. Codex 훅은 신뢰 게이트(trust-gated) 방식(해시 고정, <code>/hooks</code>로 검토 전까지 건너뜀)이고, 사후 검증/QA 훅 스위트는 여전히 Claude/Gemini 전용이므로 이 한 개의 게이트 밖에서는 프롬프트 계층이 여전히 기본 방어선이다. 규칙을 무시해도 기계적 차단은 없지만, 마찬가지로 <strong>거버넌스 위반</strong>으로 기록된다.</li>

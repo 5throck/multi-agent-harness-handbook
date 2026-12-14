@@ -55,7 +55,7 @@
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Consistencia</td><td> un significado tiene un tratamiento.</td></tr><tr><td>Claridad</td><td> una acción principal por pantalla.</td></tr><tr><td>Accesibilidad</td><td> el color no es la única señal.</td></tr><tr><td>Recuperación</td><td> confirma o permite cancelar acciones riesgosas.</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Principio → token semántico → regla de componente → criterio</div><h3>Práctica</h3><p>Nombra un rol en lugar de un color bruto o píxeles arbitrarios. Un cambio de marca o accesibilidad actualizará una definición en vez de reparar cada pantalla.</p><div class="code-block"><pre><code># design-contract.yaml
+</div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>Consistencia</td><td> un significado tiene un tratamiento.</td></tr><tr><td>Claridad</td><td> una acción principal por pantalla.</td></tr><tr><td>Accesibilidad</td><td> el color no es la única señal.</td></tr><tr><td>Recuperación</td><td> confirma o permite cancelar acciones riesgosas.</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Principio → token semántico → regla de componente → criterio</div><h3>Práctica</h3><p>Elige una pantalla y escribe su <code>design-contract.yaml</code>. Registra la tarea principal, la lista de estados, los componentes estándar que usarás y los criterios de aceptación; luego implementa solo con nombres de tokens semánticos, sin valores de color directos.</p><div class="code-block"><pre><code># design-contract.yaml
 screen: report-review
 primary_task: approve-or-return-a-report
 states: [default, loading, empty, error, forbidden]
@@ -86,14 +86,15 @@ acceptance:
 <defs><marker id="color-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
 </svg></div>
 <table><thead><tr><th>Capa</th><th>Propósito</th></tr></thead><tbody><tr><td>Paleta base</td><td>Define escalas; la pantalla no la usa directamente.</td></tr><tr><td>Token semántico</td><td>Expresa el rol de texto, superficie, borde, acción y estado.</td></tr><tr><td>Token de componente</td><td>Define estados de botones, campos y avisos.</td></tr><tr><td>Revisión de accesibilidad</td><td>Comprueba pistas no cromáticas, contraste y foco.</td></tr></tbody></table>
-<div class="flow-box"><strong>Standard:</strong> Paleta base → tokens semánticos → estados de componente → revisión clara/oscura</div>
+<div class="flow-box"><strong>Estándar:</strong> Paleta base → tokens semánticos → estados de componente → revisión clara/oscura</div>
 <h3>Práctica de revisión de estados de color</h3><p>Pide a la IA usar tokens semánticos y no valores de color directos. Revisa estados normal, hover, focus, disabled y error en una pantalla; después verifica que el estado y la siguiente acción sigan claros sin color.</p>
 <div class="code-block"><pre><code>{
   "color": {
-    "brand": { "$value": "#0969da", "$type": "color" },
-    "action-primary": { "$value": "{color.brand}", "$type": "color" },
-    "status-error": { "$value": "#cf222e", "$type": "color" },
-    "focus-ring": { "$value": "{color.action-primary}", "$type": "color" }
+    "primary": { "$value": "{color.blue.500}", "$type": "color" },
+    "primary-hover": { "$value": "{color.blue.600}", "$type": "color" },
+    "danger": { "$value": "{color.red.500}", "$type": "color" },
+    "text": { "$value": "{color.ink.900}", "$type": "color" },
+    "focus-ring": { "$value": "{color.primary}", "$type": "color" }
   }
 }</code></pre><button class="copy-btn" aria-label="Copiar código">Copiar</button></div>
 <h2 id="typography">Sistema de tipografía y fuentes</h2><p>Las fuentes son infraestructura de interfaz para velocidad de lectura y jerarquía. Separa roles de cuerpo, título, apoyo y código; administra familia, peso, tamaño, altura de línea y espaciado como tokens. Define cobertura de glifos y fallback multilingüe.</p><p>El documento debe leerse cuando una fuente web tarda o falla. Revisa fallback del sistema, código monoespaciado, salto de texto largo y tamaños legibles en tablas y botones.</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="Sistema de tipografía y fuentes"><title>Sistema de tipografía y fuentes</title>
@@ -117,7 +118,7 @@ acceptance:
 </div><table><thead><tr><th>Elemento</th><th>Intención</th></tr></thead><tbody><tr><td>1. ¿Se ve la tarea y una acción?</td><td>Para confirmar que el propósito de la pantalla se entiende de un vistazo.</td></tr><tr><td>2. ¿Hay carga, vacío, error y prohibido?</td><td>Para exigir todos los estados y que los borradores de IA no dejen huecos.</td></tr><tr><td>3. ¿Existen pistas no basadas en color y teclado?</td><td>Para garantizar accesibilidad sin depender del color ni del ratón.</td></tr><tr><td>4. ¿Se respetan tokens y contratos?</td><td>Para juzgar la consistencia por contrato, no por gusto.</td></tr></tbody></table><div class="flow-box"><strong>Estándar:</strong> Contrato → borrador de IA → vista por estado → revisión → evidencia</div><div class="quiz"><div class="quiz-title">Autoevaluación</div><ol>
       <li>¿Qué contiene un contrato de pantalla y por qué definirlo antes de redactar?</li><li>¿Por qué diseñar los estados por defecto, carga, vacío, error y prohibido?</li><li>¿Cómo se verifican las pistas no basadas en color y el teclado?</li><li>¿Qué ventajas tienen los tokens y los componentes estándar?</li>
     </ol></div>
-  <div class="chapter-nav"><a class="prev" href="../guardrails/03_Guardrails_Chapter_es.html"><div class="dir">← Anterior</div><div class="ttl">Anterior</div></a><a class="next" href="../i18n/05_I18n_Operations_es.html"><div class="dir">Siguiente →</div><div class="ttl">Siguiente</div></a></div>
+  <div class="chapter-nav"><a class="prev" href="../warm-up/00_Warmup_Tetris_Pacman_es.html"><div class="dir">← Anterior</div><div class="ttl">Ejercicio de Calentamiento · De Tetris a Pac-Man</div></a><a class="next" href="../i18n/05_I18n_Operations_es.html"><div class="dir">Siguiente →</div><div class="ttl">Siguiente</div></a></div>
    <footer>
     Basado en Claude Code 2026-09 / Gemini CLI·Antigravity 2.0 / Codex CLI·Desktop App / Hermes Agent / ai-workspace-standards main (2026-11-21, b71b42ec0) · Material educativo en español<br>
     Recursos oficiales: <a href="https://code.claude.com/docs/en/overview" target="_blank">Claude Code</a> ·

@@ -159,7 +159,7 @@ y presenta una lista de mejoras.</pre>
   <p>La familia Claude admite ejecución en paralelo de dos maneras.</p>
 
   <div class="platform-block claudeapp">
-    <h3><span class="badge badge-claudeapp">Claude Desktop App (Escritorio)</span> Equipos de agentes — en proceso</h3>
+    <h3><span class="badge badge-claudeapp">Claude Desktop App (Escritorio)</span> Equipos de agentes — <code>in-process</code></h3>
     <p>Activar la función experimental de equipos de agentes en Claude Desktop App permite que múltiples compañeros de equipo trabajen en paralelo. Sin embargo, la aplicación de escritorio solo admite <code>teammateMode: in-process</code>, y algunas navegaciones por teclado (como Shift+Abajo) están restringidas. <strong>Claude Code (CLI) también admite el mismo modo <code>in-process</code></strong>, y adicionalmente el CLI permite elegir el modo <code>tmux</code>, que utiliza paneles divididos de tmux.</p>
   </div>
 
@@ -183,8 +183,8 @@ Agent(description="Verificar cobertura de pruebas",
     <tbody>
       <tr>
         <td>Unidad de ejecución en paralelo</td>
-        <td>Equipos de agentes (solo en proceso)</td>
-        <td>Múltiples llamadas Agent en un mensaje / Equipos de agentes (en proceso + tmux)</td>
+        <td>Equipos de agentes (solo <code>in-process</code>)</td>
+        <td>Múltiples llamadas Agent en un mensaje / Equipos de agentes (<code>in-process</code> + tmux)</td>
       </tr>
     </tbody>
   </table>
@@ -210,7 +210,7 @@ Agent(description="Verificar cobertura de pruebas",
   "hooks": {
     "PostToolUse": [
       { "matcher": "Write|Edit",
-        "hooks": [{ "type": "command", "command": "bun scripts/audit.ts" }] }
+        "hooks": [{ "type": "command", "command": "bun scripts/hooks/post-write-lifecycle-check.ts" }] }
     ]
   }
 }</pre>

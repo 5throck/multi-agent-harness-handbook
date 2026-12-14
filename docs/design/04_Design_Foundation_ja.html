@@ -55,7 +55,7 @@
     <rect x="22" y="48" width="118" height="56" rx="10" fill="var(--bg-info)" stroke="var(--border)"/><text x="81" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Intent</text><path d="M142 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="172" y="48" width="118" height="56" rx="10" fill="var(--bg-success)" stroke="var(--border)"/><text x="231" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Rules</text><path d="M292 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="322" y="48" width="118" height="56" rx="10" fill="var(--bg-note)" stroke="var(--border)"/><text x="381" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Components</text><path d="M442 76h20" stroke="var(--accent)" stroke-width="2" marker-end="url(#a1)"/><rect x="472" y="48" width="118" height="56" rx="10" fill="var(--bg-warn)" stroke="var(--border)"/><text x="531" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">Evidence</text>
     <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
   </svg>
-</div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>一貫性</td><td> 同じ意味には同じ表現を使う。</td></tr><tr><td>明確性</td><td> 一画面の主要行動は一つにする。</td></tr><tr><td>アクセシビリティ</td><td> 色だけで状態を伝えない。</td></tr><tr><td>回復性</td><td> 危険な行動には確認または取り消しを置く。</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 原則 → 意味トークン → コンポーネント規則 → 確認基準</div><h3>演習</h3><p>生の色や任意のピクセルではなく役割に名前を付ける。ブランド変更やアクセシビリティ修正では、画面ごとではなく定義を更新できる。</p><div class="code-block"><pre><code># design-contract.yaml
+</div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>一貫性</td><td> 同じ意味には同じ表現を使う。</td></tr><tr><td>明確性</td><td> 一画面の主要行動は一つにする。</td></tr><tr><td>アクセシビリティ</td><td> 色だけで状態を伝えない。</td></tr><tr><td>回復性</td><td> 危険な行動には確認または取り消しを置く。</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 原則 → 意味トークン → コンポーネント規則 → 確認基準</div><h3>演習</h3><p>画面を一つ選び、<code>design-contract.yaml</code>を書く。主要タスク、状態一覧、使う標準コンポーネント、受け入れ基準を記録し、色の値ではなく意味トークン名だけで実装する。</p><div class="code-block"><pre><code># design-contract.yaml
 screen: report-review
 primary_task: approve-or-return-a-report
 states: [default, loading, empty, error, forbidden]
@@ -86,14 +86,15 @@ acceptance:
 <defs><marker id="color-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/></marker></defs>
 </svg></div>
 <table><thead><tr><th>階層</th><th>目的</th></tr></thead><tbody><tr><td>原始パレット</td><td>色の段階だけを定義する。</td></tr><tr><td>意味トークン</td><td>文字、面、境界、行動、状態の役割を表す。</td></tr><tr><td>部品トークン</td><td>ボタン、入力欄、通知の状態を定義する。</td></tr><tr><td>アクセシビリティ確認</td><td>色以外の手掛かり、対比、フォーカスを確認する。</td></tr></tbody></table>
-<div class="flow-box"><strong>Standard:</strong> 原始パレット → 意味トークン → 部品状態 → ライト・ダーク確認</div>
+<div class="flow-box"><strong>標準:</strong> 原始パレット → 意味トークン → 部品状態 → ライト・ダーク確認</div>
 <h3>状態色の確認演習</h3><p>AIには生の色値ではなく意味トークンだけを使うよう依頼する。一画面で通常、hover、focus、disabled、errorを確認し、色を除いても状態と次の行動が分かるかを確認する。</p>
 <div class="code-block"><pre><code>{
   "color": {
-    "brand": { "$value": "#0969da", "$type": "color" },
-    "action-primary": { "$value": "{color.brand}", "$type": "color" },
-    "status-error": { "$value": "#cf222e", "$type": "color" },
-    "focus-ring": { "$value": "{color.action-primary}", "$type": "color" }
+    "primary": { "$value": "{color.blue.500}", "$type": "color" },
+    "primary-hover": { "$value": "{color.blue.600}", "$type": "color" },
+    "danger": { "$value": "{color.red.500}", "$type": "color" },
+    "text": { "$value": "{color.ink.900}", "$type": "color" },
+    "focus-ring": { "$value": "{color.primary}", "$type": "color" }
   }
 }</code></pre><button class="copy-btn" aria-label="コードをコピー">コピー</button></div>
 <h2 id="typography">タイポグラフィとフォントシステム</h2><p>フォントは装飾ではなく、読む速度と情報階層を作るインターフェースである。本文、見出し、補助文、コードの役割を分け、family、weight、size、line-height、letter-spacingをトークンで管理する。</p><p>Webフォントが遅延・失敗しても読めなければならない。fallback、コード用等幅書体、長い翻訳の折返し、表とボタンの可読性を確認する。</p><div class="diagram-frame"><svg viewBox="0 0 640 115" width="100%" role="img" aria-label="タイポグラフィとフォントシステム"><title>タイポグラフィとフォントシステム</title>
@@ -117,7 +118,7 @@ acceptance:
 </div><table><thead><tr><th>確認項目</th><th>意図</th></tr></thead><tbody><tr><td>1. タスクと主要行動が見えるか。</td><td>画面の目的が一目で伝わるか確認するため。</td></tr><tr><td>2. 基本・読込・空・エラー・権限なしを扱うか。</td><td>AI下書きが状態の抜けを残さないよう全状態を要求するため。</td></tr><tr><td>3. 色以外の手掛かりとキーボード操作があるか。</td><td>色やマウスに依らないアクセシビリティを保証するため。</td></tr><tr><td>4. トークンと画面契約を守るか。</td><td>一貫性判断を感覚ではなく契約で行うため。</td></tr></tbody></table><div class="flow-box"><strong>標準:</strong> 要求契約 → AI下書き → 状態プレビュー → 確認 → 証拠</div><div class="quiz"><div class="quiz-title">自己確認</div><ol>
       <li>画面契約には何を含め、下書き前に定めるのはなぜか。</li><li>基本・読込・空・エラー・権限なしの全状態を設計すべき理由は何か。</li><li>色に依らない手掛かりとキーボード操作をどう確認するか。</li><li>トークンと標準コンポーネントを使う利点は何か。</li>
     </ol></div>
-  <div class="chapter-nav"><a class="prev" href="../guardrails/03_Guardrails_Chapter_ja.html"><div class="dir">← 前へ</div><div class="ttl">前へ</div></a><a class="next" href="../i18n/05_I18n_Operations_ja.html"><div class="dir">次へ →</div><div class="ttl">次へ</div></a></div>
+  <div class="chapter-nav"><a class="prev" href="../warm-up/00_Warmup_Tetris_Pacman_ja.html"><div class="dir">← 前へ</div><div class="ttl">ウォームアップ実習 · テトリスからパックマンまで</div></a><a class="next" href="../i18n/05_I18n_Operations_ja.html"><div class="dir">次へ →</div><div class="ttl">次へ</div></a></div>
    <footer>
     Claude Code 2026-09 / Gemini CLI·Antigravity 2.0 / Codex CLI·Desktop App / Hermes Agent / ai-workspace-standards main (2026-11-21, b71b42ec0) 基準 · 日本語教材<br>
     公式リソース: <a href="https://code.claude.com/docs/en/overview" target="_blank">Claude Code</a> ·

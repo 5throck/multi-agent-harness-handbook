@@ -169,7 +169,7 @@
 
   <h2 id="s2-skill-lifecycle">스킬 생애주기</h2>
 
-  <p>스킬은 에이전트가 세션에서 호출할 수 있는 재사용 가능한 동작 단위다. <code>SKILL.md</code> 파일로 정의되며, 플러그인이나 워크스페이스의 <code>.claude/skills/</code>에 배치된다. 스킬의 생애주기는 다음 다섯 단계로 구성된다.</p>
+  <p>스킬은 에이전트가 세션에서 호출할 수 있는 재사용 가능한 동작 단위다. <code>SKILL.md</code> 파일로 정의되며, 워크스페이스에서는 정본(SSOT)인 <code>skills/&lt;name&gt;/SKILL.md</code>에 두고 <code>.claude/</code>·<code>.gemini/</code>·<code>.agents/</code>·<code>.codex/</code>·<code>.hermes/</code>의 스킬 디렉터리는 동기화되는 미러다. 스킬의 생애주기는 다음 다섯 단계로 구성된다.</p>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
     <svg role="img" aria-label="Variant creation flow diagram" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -237,7 +237,7 @@
   <p>검증된 스킬을 에이전트가 실제로 호출할 수 있는 환경에 배포한다. 배포란 구체적으로 다음을 의미한다.</p>
   <ul>
     <li><code>status</code>를 <code>active</code>로 변경하여 에이전트의 자동 선택 대상에 포함</li>
-    <li>필요한 경우 워크스페이스의 <code>.claude/skills/</code> 또는 플러그인 레지스트리에 등록</li>
+    <li>필요한 경우 워크스페이스의 정본 <code>skills/</code>에 등록하고 플랫폼 미러를 동기화</li>
     <li>해당 스킬을 사용하는 에이전트의 프론트매터에 의존성을 명시</li>
   </ul>
   <p>배포 후에는 에이전트 세션에서 스킬이 정상적으로 트리거되고 실행되는지 확인하는 수동 검토를 수행한다.</p>
@@ -375,7 +375,7 @@
   <p>작성 직후의 스크립트는 <code>draft</code> 상태로 간주한다.</p>
 
   <h3 id="s2-script-lint">Lint — 정적 분석</h3>
-  <p>작성된 스크립트에 대해 정적 분석(lint)을 수행한다. TypeScript 기반 워크스페이스에서는 <code>bun run lint</code> 또는 <code>tsc --noEmit</code>를 사용하여 다음을 확인한다.</p>
+  <p>작성된 스크립트에 대해 정적 분석(lint)을 수행한다. TypeScript 기반 워크스페이스에서는 <code>bun run lint:scripts</code> 또는 <code>tsc --noEmit</code>를 사용하여 다음을 확인한다.</p>
   <ul>
     <li>타입 오류 없음</li>
     <li>사용되지 않는 변수나 임포트 없음</li>
@@ -407,7 +407,7 @@
   <ul>
     <li><code>package.json</code>에서 해당 스크립트 항목을 제거</li>
     <li>이 스크립트를 호출하던 다른 스크립트에서 의존성을 제거하고 대체 경로로 업데이트</li>
-    <li>파일 자체는 <code>scripts/_deprecated/</code> 같은 아카이브 디렉터리로 이동하거나, 주석에 <code>@deprecated</code>를 명시하여 보존</li>
+    <li>파일은 디렉터리에 그대로 두고, SCRIPTS.md 행의 <code>status</code>를 <code>deprecated</code>로 바꾸고 <code>removal-date</code>(최소 90일)를 기록하며, 주석에 <code>@deprecated</code>를 명시해 보존</li>
   </ul>
 
   <div class="note">
@@ -422,12 +422,10 @@
   <p>지금까지 세 종류의 생애주기를 파이프라인으로 설명했다. 여기서 헷갈리지 않아야 할 구분이 하나 있다 — <strong>생애주기(lifecycle)</strong>와 <strong>상태(state)</strong>는 다른 개념이다.</p>
   <ul>
     <li><strong>생애주기</strong>는 구성요소가 거치는 <strong>순차적 단계</strong> 전체를 말한다. 에이전트라면 Create → Verify → Operate → Improve → Deprecate의 5단계 파이프라인 자체가 생애주기다.</li>
-    <li>상태는 특정 시점에 그 구성요소가 <strong>어디에 있는지</strong>를 나타내는 스냅샷이다. YAML frontmatter의 <code>status</code> 필드(<code>draft</code>, <code>active</code>, <code>deprecated</code>, <code>retired</code>)가 바로 이 상태 값을 저장하는 메커니즘이다.</li>
+    <li>상태는 특정 시점에 그 구성요소가 <strong>어디에 있는지</strong>를 나타내는 스냅샷이다. YAML frontmatter의 <code>status</code> 필드(<code>draft</code>, <code>active</code>, <code>deprecated</code>, <code>archived</code>)가 바로 이 상태 값을 저장하는 메커니즘이다.</li>
   </ul>
   <p>비유하면 생애주기는 "지하철 노선도"이고 상태는 "현재 열차가 어느 역에 있는지"를 보여주는 실시간 표시판이다. 열차가 어디로 가야 하는지(노선)는 고정되어 있지만, 지금 어디에 있는지(역)는 시시각각 변한다.</p>
   <div class="note">워크플로우 실행 차원의 상태 — 예를 들어 PM이 <a href="../workflows/11_Workflows_Chapter.html">11장</a>에서 정의하는 Phase Pipeline(Phase 0: 요청 수신 → Phase 1: 설계 → … → Phase 6: 동기화 완료) — 은 개별 구성요소의 <code>status</code> 필드와는 또 다른 차원의 상태다. 전자는 "작업이 어느 단계에 있는가"이고, 후자는 "이 구성요소 자체가 생애주기의 어디에 있는가"이다.</div>
-
-  <p>에이전트·스킬·스크립트의 생애주기는 각각 독립적으로 정의되어 있지만, 실제 워크스페이스에서는 밀접하게 연결되어 있다.</p>
 
   <p>에이전트·스킬·스크립트의 생애주기는 각각 독립적으로 정의되어 있지만, 실제 워크스페이스에서는 밀접하게 연결되어 있다.</p>
 

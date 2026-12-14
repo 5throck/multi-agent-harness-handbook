@@ -80,7 +80,7 @@
   <ul>
     <li><strong>LOCKEDの例 — <code>.githooks/pre-commit</code></strong>：このファイルはシークレットスキャンやコミットメッセージ検証といったセキュリティゲートを実行する。プロジェクトごとにこの検証を変えてしまうと組織全体のセキュリティ基準がプロジェクトごとに異なってしまうため、<code>upgrade-project.ts</code>はローカルの修正有無にかかわらず、このファイルを常にL1最新版で上書きする。</li>
     <li><strong>MERGEの例 — <code>CLAUDE.md</code></strong>：このファイルには<code>&lt;!-- WORKSPACE-MANAGED --&gt;...&lt;!-- /WORKSPACE-MANAGED --&gt;</code>で囲まれた区間（例：PMゲートウェイルール）と、その外側のプロジェクト固有ルール（例：「このプロジェクトはドキュメントにドメイン用語集を維持する」）が共存している。アップグレード時にはマーカーの内側だけがL1最新版に置き換えられ、マーカー外側のドメイン用語集ルールはそのまま残る。</li>
-    <li><strong>PRESERVEの例 — <code>docs/context.md</code></strong>：このファイルはプロジェクトが何であるかを説明する文書であるため、L1は存在確認のみを行い、内容には一切関与しない。</li>
+    <li><strong>PRESERVEの例 — <code>README.md</code></strong>：このファイルはプロジェクトが何であるかを説明する文書であるため、L1は存在確認のみを行い、内容には一切関与しない。<code>docs/context.md</code>はPRESERVEではなく、v1.9.0以降<code>VARIANT_DOCS_SYNC</code>（現在はTEMPLATE TREE SYNCパス）がバージョンフッターを比較して新しいテンプレート内容を反映する対象である。</li>
   </ul>
   <p>3つの例を並べて見ると分類基準が明確になる — <strong>変更されるとセキュリティ・ガバナンス事故につながるか（LOCKED）、組織ルールとプロジェクトの文脈が1つのファイル内で共存すべきか（MERGE）、プロジェクトのアイデンティティそのものか（PRESERVE）</strong>。この3つの問いを順に投げかけてみれば、この分類はほとんどすぐに判断できる。</p>
 
@@ -90,7 +90,7 @@
   <h3>frontmatter例</h3>
   <div style="position:relative">
   <pre class="code-block">---
-name: pm                       # pm, code-writer, automation-engineer ...
+name: architect                # architect, code-writer, automation-engineer ...
 tier: high                     # 単一のスカラー宣言（ADR-0102）：コスト上限のみを宣言
                                # モデルへのマッピングはmodelsレジストリが実行時にプラットフォーム別に解決
 ---</pre>
@@ -109,21 +109,22 @@ tier: high                     # 単一のスカラー宣言（ADR-0102）：コ
     </tbody>
   </table>
   </div>
+  <p><strong>最新情報（2026-09）</strong> &mdash; 例示モデルは当時のレジストリ（<code>AGENTS.md</code> &sect;3.6）に従う。HighとMediumはそれぞれ<code>claude-opus-5-5</code>、<code>claude-sonnet-5-5</code>に割り当てられ、Geminiの2行はいずれも<code>gemini-3.8-flash</code>である。プラットフォームパリティも5番目のディレクトリを含み、Hermesプラットフォームとともに<code>.hermes/</code>が加わった（ADR-0088）。2026-10にはLowティアの例が<code>claude-haiku-5-5</code>に変わり（別名<code>haiku</code>は維持）、スキルはモデルIDリテラルをハードコードできなくなった。レジストリIDは<code>docs/workspace-schema.json</code>（<code>models.*</code>）にのみ置き、モデル変更は<code>model-migration</code>スキルで行う。2026-10-23以降、レジストリは7つのプラットフォームを扱う &mdash; Z.AIが<code>zai</code>キーで加わり（Highは<code>glm-5.3</code>、Medium・Lowは<code>glm-5.3-flash</code>、GLMモデルはlow/high/max推論レベルを提供）、<code>hermes</code>はスキーマ専用から完全検証対象に昇格した（claudeモデルIDをそのままマッピングする）。2026-11にはcodex列がGPT-6.x世代へ移動した：<code>gpt-5.6-sol</code>は<code>gpt-6.1-sol</code>、<code>gpt-5.6-terra</code>は<code>gpt-6.1-terra</code>、<code>gpt-5.6-luna</code>は<code>gpt-6-luna</code>に変わった &mdash; Lowティアは6.1ではなく<code>gpt-6-luna</code>に位置する（2026-10-31のOpenAIモデルドキュメントで検証。sol/terra/lunaのパターンは維持し、<code>gpt-6-astra</code>は意図的に不採用）。同じレジストリ配置でzai推論姿勢も一律に宣言された &mdash; すべてのティアでワークスペースディスパッチの推論レベルは<code>high</code> &mdash; そして<code>zcode</code>がzai列でモデルを解決するレジストリ専用プラットフォームとして登録された。</p>
   <p><strong>最新情報（2026-10）</strong> &mdash; 上のfrontmatter例は現在スカラー1行です（ADR-0102、2026-10-26）。エージェントファイルは<code>tier: high|medium|low</code>の1行だけでコスト上限を宣言し、プラットフォーム別のサブキーは持ちません。スキーマの<code>agent_tiers</code>ロスターは削除され、<code>docs/workspace-schema.json</code>の<code>models</code>ブロックだけが唯一のプラットフォーム&rarr;ティア&rarr;モデルマッピングです。<code>validate-model-registry.ts</code> v2は従来形式のプラットフォーム別<code>tier:</code>マップブロックに警告を出し、フリートが収束した後は失敗に変わります。</p>
-  <p><strong>最新情報（2026-11-28）</strong> 履歴: 以下は2026-11-28当時の情報です。現在のモデルは上の表を参照してください。 &mdash; 3つの列が再度リベースされました: z.ai のHighは <code>glm-5.4</code>、codex のHighは <code>gpt-6.2-sol</code>、Antigravity はHigh <code>gemini-4-carbon</code>・Medium <code>gemini-4-hydrogen</code> です（2026-11-28、公式モデルドキュメントで検証。Gemini 4シリーズ）。Low の <code>gemini-3.8-flash</code> は意図的に維持され、このIDはもはやMediumではなくLowにのみ現れます。claude の列は変更なしです。</p>
-  <p>この静的な割り当てが基準線（ベースライン）となるが、実際の実行時にはPMが<strong>Tier Adjustment Rules</strong>を適用して動的にコストを最適化する。基準線がhighのエージェント（architect）は複雑な設計判断を下す必要があるため、最も強力なモデルが必要となる。一方automation-engineerはADR-0036に基づく定型化されたスクリプトを書く役割であるため、lowティアで十分である — 「重い判断」が必要かどうかだけを見ればよいためだ。</p>
+  <p><strong>最新情報（2026-11-28）</strong> 履歴: 以下は2026-11-28当時の情報です。現在のモデルは上の表を参照してください。 &mdash; 3つの列が再度リベースされました: z.ai のHighは <code>glm-5.4</code>、codex のHighは <code>gpt-6.2-sol</code>、Antigravity はHigh <code>gemini-4-carbon</code>・Medium <code>gemini-4-neon</code>・Low <code>gemini-4-hydrogen</code> です（2026-11-28、公式モデルドキュメントで検証。Gemini 4シリーズ）。claude の列は変更なしです。</p>
+  <p>この静的な割り当てが基準線（ベースライン）となるが、実際の実行時にはPMが<strong>Tier Adjustment Rules</strong>を適用して動的にコストを最適化する。基準線がhighのエージェント（architect）は複雑な設計判断を下す必要があるため、最も強力なモデルが必要となる。一方automation-engineerはADR-0036に基づく定型化されたスクリプトを書く役割であるため、基準線はmediumティアである — 「重い判断」が必要かどうかだけを見ればよいためだ。</p>
 
   <h3>Tier Adjustment Rules — 実行時のコスト最適化</h3>
   <p>PMが実行計画を立てる際、基準線から外れるティア調整が可能である。ルールは単純だ。</p>
   <ul>
     <li><strong>ダウングレードは許可される</strong> — PMは単純な作業の場合、エージェントのティアを基準線より下げることができる。例えば基準線がmediumのdocs-writerが「README.mdの誤字を1つ修正する」作業を受けた場合、lowに下げてコストを削減できる。</li>
-    <li><strong>アップグレードは禁止される</strong> — 逆に基準線より高いティアに上げることは<strong>常に禁止</strong>される。lowのautomation-engineerをhighに上げて複雑なアーキテクチャを設計させることはガバナンス違反である。</li>
+    <li><strong>アップグレードは禁止される</strong> — 逆に基準線より高いティアに上げることは<strong>常に禁止</strong>される。mediumのautomation-engineerをhighに上げて複雑なアーキテクチャを設計させることはガバナンス違反である。</li>
     <li><strong>失敗時の復元</strong> — ダウングレードした作業が失敗した場合、PMは必ず該当エージェントの基準線ティアを復元して再試行しなければならない。</li>
   </ul>
   <p>このルールの核心は<strong>「エージェント役割の複雑度の上限は固定だが、下限は状況に応じて調整できる」</strong>という原則である。PMはコスト削減のためにlowに下げることができるが、その作業がlowの能力を超えれば直ちに基準線に戻る。コストへの影響は第6章 §2-A P-2の実習で体感的に確認できる。</p>
 
   <h3>Tier Ceiling Rule</h3>
-  <p>PMゲートウェイワークフロー文書（<code>docs/governance/agents/pm-gateway-workflow.md</code>）のPhase Determination表は、各成果物タイプに許可されたティアの上限を明示している。例えば「スクリプト実装（承認済み計画が存在する）」はPhase 4であり、担当エージェントはautomation-engineer（low）である — ここにhighを割り当てるとTier Ceiling違反となる。一方「新規ファイル設計、スキーマ定義」はPhase 1-2であり、architect（high）が担当する。</p>
+  <p>PMゲートウェイワークフロー文書（<code>docs/governance/agents/pm-gateway-workflow.md</code>）のPhase Determination表は、各成果物タイプに許可されたティアの上限を明示している。例えば「スクリプト実装（承認済み計画が存在する）」はPhase 4であり、担当エージェントはautomation-engineer（medium）である — ここにhighを割り当てるとTier Ceiling違反となる。一方「新規ファイル設計、スキーマ定義」はPhase 1-2であり、architect（high）が担当する。</p>
   <div class="pullquote">
     Tier Ceiling Ruleは「この作業に最も適したティア以上を割り当てるな」ではなく、「このエージェントの定義されたティア以上を使うな」である。役割ベースであって作業ベースではない。
   </div>
@@ -158,6 +159,7 @@ tier: high                     # 単一のスカラー宣言（ADR-0102）：コ
       <tr><td>0</td><td>Create/update design doc → <code>docs/designs/&lt;spec-id&gt;-design.md</code></td><td>architect</td><td>High</td><td>[model]</td><td>NEW</td></tr>
       <tr><td>1</td><td>[task description]</td><td>[specialist]</td><td>High/Medium/Low</td><td>[model]</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>N</td><td><code>/sync "type(scope): message"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
+      <tr><td>N+1</td><td>着地検証 — PR URL、ブランチ、CI状態、コミット済みファイル集合の確認</td><td>pm</td><td>Medium</td><td>inherit（セッションモデルの別名）</td><td></td></tr>
     </tbody>
   </table>
   </div>

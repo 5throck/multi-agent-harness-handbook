@@ -51,7 +51,7 @@
  <article class="reading">
   <div class="chapter-eyebrow">Capítulo 6 §1</div>
   <h1>Capítulo 6 §1 · Uso de equipos multiagente basados en arnés</h1>
-  <p class="lead">Aunque se hable del mismo equipo multiagente, Claude, Antigravity y Codex difieren en la forma de definir e invocar subagentes. Esta sección pone las seis herramientas una al lado de otra en cuatro ejes —definición, invocación, ejecución en paralelo y automatización— y marca solo en qué coinciden y en qué se separan. El detalle de cada herramienta se trata aparte en §1-A a §1-C.</p>
+  <p class="lead">Aunque se hable del mismo equipo multiagente, Claude, Antigravity y Codex difieren en la forma de definir e invocar subagentes. Esta sección pone las seis herramientas (la tabla integra las dos variantes de Codex en una sola columna) una al lado de otra en cuatro ejes —definición, invocación, ejecución en paralelo y automatización— y marca solo en qué coinciden y en qué se separan. El detalle de cada herramienta se trata aparte en §1-A a §1-C.</p>
   <p class="source-line">Fuente: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/sub-agents</a> · <a href="https://antigravity.google/docs/cli/getting-started" target="_blank" rel="noopener noreferrer">antigravity.google/docs/cli/getting-started</a> · <a href="https://antigravity.google/docs/cli/using" target="_blank" rel="noopener noreferrer">antigravity.google/docs/cli/using</a> · <a href="https://antigravity.google/docs/home" target="_blank" rel="noopener noreferrer">Antigravity (Agent Manager)</a> · <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
     <div class="kp-title">Qué cubre esta sección</div>
@@ -63,7 +63,7 @@
     </ul>
   </div>
 
-  <div class="tip-box">En la familia Google se admiten tanto <strong>Gemini CLI</strong> como <strong>Antigravity CLI (<code>agy</code>)/Escritorio</strong>. La práctica de la familia Google de este capítulo está escrita en torno a Antigravity CLI/Escritorio. Gemini CLI sigue siendo compatible mediante las directrices <code>GEMINI.md</code> del workspace y sus hooks (BeforeTool/AfterTool). Para una comparación detallada de las características específicas de cada herramienta, consulte <a href="../tools/00_Tools_Manual_es.html">Comparación de herramientas</a>.</div>
+  <div class="tip-box">En la familia Google se admiten tanto <strong>Gemini CLI</strong> como <strong>Antigravity CLI (<code>agy</code>)/Escritorio</strong>. La práctica de la familia Google de este capítulo está escrita en torno a Antigravity CLI/Escritorio. Gemini CLI sigue siendo compatible mediante las directrices <code>GEMINI.md</code> del workspace y sus hooks (BeforeTool/AfterTool). No obstante, Google AI Pro/Ultra y el Gemini Code Assist gratuito para particulares perdieron el acceso a Gemini CLI el 2026-06-18; solo se mantienen las vías de clave de API de Gemini de pago y de Code Assist Standard/Enterprise. Para una comparación detallada de las características específicas de cada herramienta, consulte <a href="../tools/00_Tools_Manual_es.html">Comparación de herramientas</a>.</div>
 
   <!-- ── Concept/command tree ── -->
   <h2 id="tree">Visión general — Estructura completa</h2>
@@ -79,8 +79,8 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
 │   ├── Antigravity(Escritorio)/CLI    Interfaz del Administrador de agentes (Escritorio) · /goal, /agent, panel /agents (CLI)
 │   └── Codex Desktop App/CLI — Claude usa Agent/Task y Antigravity utiliza Agent Manager o comandos. Codex también puede delegar en subagentes cuando el entorno y la política lo permiten.
 ├── Ejecución en paralelo
-│   ├── Claude Desktop App                  Equipos de agentes (solo en proceso)
-│   ├── Claude Code                 Equipos de agentes (en proceso/tmux) + múltiples llamadas Agent en un mensaje
+│   ├── Claude Desktop App                  Equipos de agentes (solo in-process)
+│   ├── Claude Code                 Equipos de agentes (in-process/tmux) + múltiples llamadas Agent en un mensaje
 │   ├── Antigravity Escritorio       Administrador de agentes — agentes por espacio de trabajo (Modo Local/Nuevo Worktree)
 │   ├── Antigravity CLI             Subagentes en paralelo dentro de una sesión + en paralelo entre sesiones (múltiples terminales)
 │   └── Codex Desktop App/CLI — Las herramientas admiten trabajo paralelo de distintas maneras. Codex también puede delegar en paralelo con contextos separados si el entorno y la política lo permiten.
@@ -202,9 +202,9 @@ Uso de equipos multiagente basados en arnés (basado en la aplicación de escrit
       <tr>
         <td>Unidad de ejecución en paralelo</td>
         <td>Agente independiente por espacio de trabajo</td>
-        <td>Equipos de agentes (solo en proceso)</td>
+        <td>Equipos de agentes (solo <code>in-process</code>)</td>
         <td>Dentro de una sesión + entre sesiones (múltiples terminales)</td>
-        <td>Múltiples llamadas Agent en un mensaje / Equipos de agentes (en proceso + tmux)</td>
+        <td>Múltiples llamadas Agent en un mensaje / Equipos de agentes (<code>in-process</code> + tmux)</td>
         <td>Las herramientas admiten trabajo paralelo de distintas maneras. Codex también puede delegar en paralelo con contextos separados si el entorno y la política lo permiten.</td>
       </tr>
     </tbody>

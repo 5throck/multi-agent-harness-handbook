@@ -96,7 +96,7 @@
   <ul>
     <li>Gestionado vía <code>scripts/ticket.ts</code>, almacenado como archivos rastreados por git en <code>tickets/governance/</code></li>
     <li>Un ticket <code>kind: manual</code> con fecha <code>not_before</code> permanece oculto de <code>list --ready --kind manual</code> hasta que esa fecha pase — una <strong>reserva de maduración (soak)</strong></li>
-    <li>La máquina de estados es <code>backlog → waiting → review → done</code></li>
+    <li>La máquina de estados es <code>backlog → waiting → running → review → done</code>, y <code>failed</code> es el estado final de fallo (al reintentar, el ticket vuelve a <code>waiting</code> y el número de reintentos se acumula en <code>attempts</code>)</li>
     <li>Cuando los tickets listos aparecen al inicio de sesión o en la revisión semanal, el PM resuelve las decisiones puras vía review→done y despacha las necesidades de implementación por la puerta PM normal</li>
   </ul>
   <p>Es un dispositivo que registra el "elegimos no decidir ahora" en sí mismo. No es olvido — es reserva.</p>

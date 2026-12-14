@@ -96,7 +96,7 @@
   <ul>
     <li><code>scripts/ticket.ts</code>로 관리되며 <code>tickets/governance/</code>에 git 추적 파일로 저장</li>
     <li><code>kind: manual</code> 티켓에 <code>not_before</code> 날짜를 달면, 그 날짜가 지나기 전엔 <code>list --ready --kind manual</code>에 나오지 않는다 — <strong>숙성(soak) 예약</strong></li>
-    <li>상태 기계는 <code>backlog → waiting → review → done</code></li>
+    <li>상태 기계는 <code>backlog → waiting → running → review → done</code>이고, <code>failed</code>는 실패 종료 상태다(재시도하면 다시 <code>waiting</code>으로 돌아가고 그 횟수가 <code>attempts</code>에 누적된다)</li>
     <li>세션 시작이나 주간 점검 때 준비된 티켓이 표면화되면, PM은 순수 판단은 스스로 리뷰→완료 처리하고, 구현이 필요한 건 정규 PM 게이트웨이로 배포한다</li>
   </ul>
   <p>"지금 결정하지 않겠다"는 것 자체를 기록으로 남기는 장치다. 망각이 아니라 예약이다.</p>

@@ -138,7 +138,7 @@
     <dd>An agent with a narrow, clearly defined responsibility — such as design, implementation, testing, or security review — whose inputs and outputs are clearly specified.</dd>
 
     <dt>Model Tier <span class="en">Model Tier</span></dt>
-    <dd>The model cost tier (<code>high</code>/<code>medium</code>/<code>low</code>) assigned per agent role. Roles requiring heavy judgment are assigned high; standardized, repetitive work is assigned low — balancing cost and quality. It is specified via the <code>tier</code> field in <code>agents/*.md</code> frontmatter, and the platform translates it into an actual model name via <code>model: inherit</code>.
+    <dd>The model cost tier (<code>high</code>/<code>medium</code>/<code>low</code>) assigned per agent role. Roles requiring heavy judgment are assigned high; standardized, repetitive work is assigned low — balancing cost and quality. It is specified via the <code>tier</code> field in <code>agents/*.md</code> frontmatter; the dispatcher (the PM) translates it into the registry model ID in <code>docs/workspace-schema.json</code> and sets that at dispatch time. <code>model: inherit</code> does not translate a tier — it inherits the parent session's model.
       <span class="see">Details: <a href="../intro/05_Intro_Chapter_en.html#s3">Chapter 7 §3</a>. Note: this is a different concept from the "3-tier" of L0→L1→L2 — don't confuse the two.</span></dd>
   </dl>
 

@@ -169,7 +169,7 @@
 
   <h2 id="s2-skill-lifecycle">Skill Lifecycle</h2>
 
-  <p>A skill is a reusable unit of behavior that an agent can invoke during a session. It is defined by a <code>SKILL.md</code> file and placed either in a plugin or in the workspace's <code>.claude/skills/</code>. A skill's lifecycle consists of the following five stages.</p>
+  <p>A skill is a reusable unit of behavior that an agent can invoke during a session. It is defined by a <code>SKILL.md</code> file; in this workspace the canonical copy (SSOT) lives at <code>skills/&lt;name&gt;/SKILL.md</code>, and the skill directories under <code>.claude/</code>, <code>.gemini/</code>, <code>.agents/</code>, <code>.codex/</code>, and <code>.hermes/</code> are synchronized mirrors. A skill's lifecycle consists of the following five stages.</p>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
     <svg role="img" aria-label="Variant creation flow diagram" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -237,7 +237,7 @@
   <p>Deploy a verified skill into an environment where agents can actually invoke it. Concretely, deployment means the following.</p>
   <ul>
     <li>Changing <code>status</code> to <code>active</code> so it's included among the agent's auto-selection candidates</li>
-    <li>Registering it in the workspace's <code>.claude/skills/</code> or a plugin registry as needed</li>
+    <li>Registering it in the workspace's <code>skills/</code> SSOT and syncing the platform mirrors, or in a plugin registry as needed</li>
     <li>Declaring the dependency in the frontmatter of any agent that uses this skill</li>
   </ul>
   <p>After deployment, perform a manual review to confirm that the skill triggers and executes correctly during an agent session.</p>
@@ -375,7 +375,7 @@
   <p>A script is considered to be in the <code>draft</code> state immediately after being written.</p>
 
   <h3 id="s2-script-lint">Lint — Static Analysis</h3>
-  <p>Run static analysis (lint) on the written script. In a TypeScript-based workspace, use <code>bun run lint</code> or <code>tsc --noEmit</code> to check the following.</p>
+  <p>Run static analysis (lint) on the written script. In a TypeScript-based workspace, use <code>bun run lint:scripts</code> or <code>tsc --noEmit</code> to check the following.</p>
   <ul>
     <li>No type errors</li>
     <li>No unused variables or imports</li>
@@ -407,7 +407,7 @@
   <ul>
     <li>Remove the script's entry from <code>package.json</code></li>
     <li>Remove the dependency from any other script that called it, and update it to use the replacement path</li>
-    <li>Either move the file itself to an archive directory such as <code>scripts/_deprecated/</code>, or preserve it with an <code>@deprecated</code> comment marker</li>
+    <li>Keep the file in the directory, set its <code>SCRIPTS.md</code> row <code>status</code> to <code>deprecated</code> with a <code>removal-date</code> (at least 90 days out), and preserve it with an <code>@deprecated</code> comment marker</li>
   </ul>
 
   <div class="note">
@@ -422,12 +422,10 @@
   <p>So far we've described three kinds of lifecycles as pipelines. There is one distinction here that should not be confused — <strong>lifecycle</strong> and <strong>state</strong> are different concepts.</p>
   <ul>
     <li>A <strong>lifecycle</strong> refers to the entire <strong>sequence of stages</strong> a component passes through. For an agent, the five-stage pipeline itself — Create → Verify → Operate → Improve → Deprecate — is the lifecycle.</li>
-    <li><strong>State</strong> is a snapshot of <strong>where the component currently is</strong> at a given point in time. The <code>status</code> field in YAML frontmatter (<code>draft</code>, <code>active</code>, <code>deprecated</code>, <code>retired</code>) is the mechanism that stores this state value.</li>
+    <li><strong>State</strong> is a snapshot of <strong>where the component currently is</strong> at a given point in time. The <code>status</code> field in YAML frontmatter (<code>draft</code>, <code>active</code>, <code>deprecated</code>, <code>archived</code>) is the mechanism that stores this state value.</li>
   </ul>
   <p>To use an analogy, the lifecycle is a "subway route map," and the state is the real-time display showing "which station the train is currently at." Where the train is headed (the route) is fixed, but where it currently is (the station) changes moment to moment.</p>
   <div class="note">State at the level of workflow execution — for example, the Phase Pipeline defined by the PM in <a href="../workflows/11_Workflows_Chapter_en.html">Chapter 11</a> (Phase 0: request received → Phase 1: design → … → Phase 6: sync complete) — is a different dimension of state from an individual component's <code>status</code> field. The former is "what stage the work is at," while the latter is "where the component itself is in its lifecycle."</div>
-
-  <p>Although the lifecycles of agents, skills, and scripts are each defined independently, they are tightly interconnected in an actual workspace.</p>
 
   <p>Although the lifecycles of agents, skills, and scripts are each defined independently, they are tightly interconnected in an actual workspace.</p>
 

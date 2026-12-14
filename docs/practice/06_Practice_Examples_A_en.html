@@ -665,13 +665,14 @@ handoff_to: reviewer (review follows once the draft is done)
         <ol class="step-list">
           <li>
             <div class="step-content">
-              <strong>① Write the Config File (Terminal) — Create a New <code>.claude/settings.json</code> If You Don't Have One, or Merge These Two Keys If You Do</strong>
+              <strong>① Write the Config File (Terminal) — Back Up Any Existing File, Then Overwrite It with the Content Below</strong>
               <p class="text-dim" style="margin:6px 0;">On macOS/Linux/Git Bash, run the command as-is.</p>
               <div class="warning-box">
                 This command overwrites the entire <code>.claude/settings.json</code> file. If the file already contains other settings, all existing content will be lost, so back it up beforehand or merge the content below manually if you need to keep anything.
               </div>
               <div style="position:relative">
-                <pre class="code-block">cat > .claude/settings.json << 'EOF'
+                <pre class="code-block">mkdir -p .claude
+cat > .claude/settings.json << 'EOF'
 {
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"

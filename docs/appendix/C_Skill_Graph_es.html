@@ -41,7 +41,7 @@
   <div class="chapter-eyebrow">Referencia C</div>
   <h1>Grafo de Relaciones de Habilidades — Estructura y Operación</h1>
   <p class="lead">Cuando las habilidades superan la decena, "qué habilidad presupone qué" desaparece de la memoria organizacional. Este documento consolida en un solo capítulo la estructura concreta del grafo de relaciones de habilidades presentado en el Capítulo 10 §2 — fuentes de datos, esquema, vocabulario de relaciones, pipeline de generación, validación y flujo de trabajo operativo.</p>
-  <p class="source-line">Fuente: ai-workspace-standards ADR-0060 <em>Skill Relationship Graph as Generated Projection</em> (Enmiendas 1–8) · ADR-0061 <em>Decision Record Standard</em> · <code>scripts/generate-skill-graph.ts</code> v1.7.1</p>
+  <p class="source-line">Fuente: ai-workspace-standards ADR-0060 <em>Skill Relationship Graph as Generated Projection</em> (Enmiendas 1–11) · ADR-0061 <em>Decision Record Standard</em> · <code>scripts/generate-skill-graph.ts</code> v2.3.2</p>
 
   <div class="keypoints">
     <div class="kp-title">Qué cubre este apéndice</div>
@@ -72,7 +72,7 @@
   <p>Los artefactos confirmados del grafo son dos — el <code>docs/skill-graph.json</code> legible por máquina y la tabla de relaciones legible por humanos <code>docs/skill-graph.md</code>. La estructura JSON de nivel superior es <code>{version, nodes[], edges[]}</code>.</p>
   <div style="position:relative">
   <pre class="code-block">{
-  "version": "1.7",
+  "version": 2,
   "nodes": [
     { "id": "handbook", "type": "skill", "layer": "common" },
     { "id": "handbook-reviewer", "type": "agent", "layer": "common" },
@@ -101,7 +101,7 @@
   <p>Los nodos llevan <code>id</code>, <code>type</code> y <code>layer</code>. Los tipos incluyen <code>skill</code>, <code>agent</code>, <code>adr</code>, <code>decision</code>, <code>procedure</code> y <code>output_type</code>; las capas son <code>L0</code> (raíz del workspace), <code>common</code> (plantilla común), <code>variant:&lt;name&gt;</code> y <code>L3</code> (proyecto individual).</p>
 
   <h2 id="a4-edges">Tipos de Aristas en Detalle</h2>
-  <p>El vocabulario completo de relaciones crecido a lo largo de las Enmiendas 1–8, con dirección, simetría y fuente. Todas las aristas son <strong>consultivas (advisory)</strong> — informan el enrutamiento y la planificación, pero nunca bloquean la ejecución de forma absoluta.</p>
+  <p>El vocabulario completo de relaciones que aparece en el grafo actual, con dirección, simetría y fuente. Todas las aristas son <strong>consultivas (advisory)</strong> — informan el enrutamiento y la planificación, pero nunca bloquean la ejecución de forma absoluta.</p>
   <table>
     <thead><tr><th>Arista</th><th>Significado</th><th>Dirección/Simetría</th><th>Fuente</th></tr></thead>
     <tbody>
@@ -115,6 +115,14 @@
       <tr><td><code>supersedes</code></td><td>Sucesión de documentos (antiguo → nuevo)</td><td>old→new</td><td>metadatos del documento</td></tr>
       <tr><td><code>references</code></td><td>Cita entre documentos</td><td>A→B</td><td>referencias backtick</td></tr>
       <tr><td><code>cites_skill</code></td><td>Un registro de decisión cita una habilidad</td><td>decision→skill</td><td>cuerpo del registro de decisión</td></tr>
+      <tr><td><code>accountable_for</code></td><td>El agente responsable (RACI) de un procedimiento</td><td>agent→procedure</td><td>matriz RACI (<code>raci_matrix</code>)</td></tr>
+      <tr><td><code>step_by_agent</code></td><td>El agente a cargo de un paso del procedimiento</td><td>step→agent</td><td><code>schema.yaml</code> del procedimiento</td></tr>
+      <tr><td><code>step_uses_skill</code></td><td>La habilidad que invoca un paso del procedimiento</td><td>step→skill</td><td><code>schema.yaml</code> del procedimiento</td></tr>
+      <tr><td><code>produces</code></td><td>Un <code>output_type</code> producido por un procedimiento o habilidad</td><td>procedure/skill→output_type</td><td>esquema del procedimiento (regla INV-4)</td></tr>
+      <tr><td><code>in_stage</code></td><td>La etapa a la que pertenece un procedimiento (ADR-0083)</td><td>procedure→stage</td><td>campo <code>stage</code> del procedimiento</td></tr>
+      <tr><td><code>stage_follows</code></td><td>Orden de ejecución de etapas (predecesora → sucesora)</td><td>stage→stage</td><td><code>process/stages.yaml</code></td></tr>
+      <tr><td><code>gated_by</code></td><td>La puerta de decisión que una etapa debe superar</td><td>stage→decision_gate</td><td>modelo de decisión (<code>gate.stage</code>)</td></tr>
+      <tr><td><code>decides_on</code></td><td>El <code>output_type</code> que una puerta de decisión determina</td><td>decision_gate→output_type</td><td>modelo de decisión (<code>gate.inputs</code>)</td></tr>
     </tbody>
   </table>
   <div class="note">
@@ -133,7 +141,7 @@
   <h2 id="a6-pipeline">Pipeline de Generación</h2>
   <p>El grafo se engarza con el pipeline en cuatro puntos.</p>
   <ul>
-    <li><code>scripts/generate-skill-graph.ts</code> — escanea las fuentes y produce <code>skill-graph.json</code>/<code>.md</code>. El grafo usa el esquema v2 &mdash; los ids de nodo incluyen el ámbito (p. ej. <code>skill:co-abap/abap-dev</code>). <code>--scope &lt;name&gt;</code> crea un grafo de ámbito por plantilla (común + cada variante, 15 ámbitos en total).</li>
+    <li><code>scripts/generate-skill-graph.ts</code> — escanea las fuentes y produce <code>skill-graph.json</code>/<code>.md</code>. El grafo usa el esquema v2 &mdash; los ids de nodo incluyen el ámbito (p. ej. <code>skill:co-abap/abap-dev</code>). <code>--scope &lt;name&gt;</code> crea un grafo de ámbito por plantilla (raíz + común + cada variante, 18 ámbitos en total).</li>
     <li><code>scripts/verify-skill-graph.ts</code> — verifica el grafo confirmado contra sus fuentes (deriva) y las invariantes.</li>
     <li><code>dev-sync.ts</code> paso 4.65 — regenera y comprueba la deriva de todos los grafos de ámbito en cada <code>/sync</code>. Mantener el grafo al día está integrado en el flujo de commits.</li>
     <li><code>new-project.ts</code> paso 7.6 — genera el <code>docs/skill-graph.json</code> del proyecto en el momento del scaffolding, sin esperar al primer <code>/sync</code>.</li>
@@ -153,7 +161,7 @@
   <ul>
     <li>Presencia del frontmatter obligatorio en los registros de decisión y de referencias al libro de evidencias (evidence ledger)</li>
     <li>Formato de los ID de reglas y resolubilidad de las referencias a habilidades</li>
-    <li><strong>Regla de acoplamiento de propagación</strong> — una habilidad publicada en L1 no debe relacionarse con objetivos ausentes de L1. De lo contrario, cada copia descendiente crece con aristas colgantes (dangling edges).</li>
+    <li><strong>Regla de acoplamiento de propagación</strong> — una habilidad publicada en L1 no debe relacionarse con objetivos ausentes de L1. De lo contrario, cada copia descendiente crece con aristas colgantes (dangling edges). Esta regla la comprueba <code>scripts/validate-skills.ts</code>, no <code>scripts/validate-decisions.ts</code>, y la violación se informa como WARN (no bloquea el commit).</li>
   </ul>
   <p>Mediante las aristas <code>supersedes</code> y <code>cites_skill</code>, el grafo muestra "sobre qué habilidades se tomó esta decisión y qué documentos sucedió". Es un dispositivo estructural que impide que las relaciones se acumulen sin fundamento.</p>
 

@@ -37,7 +37,7 @@
   <div class="chapter-eyebrow">Referencia A</div>
   <h1>Capas de Aplicación de Gobernanza — Cómo las Reglas se Vuelven Reglas</h1>
   <p class="lead">El modelo de permisos del Capítulo 3 dice "qué no se debe hacer". Este documento responde a la siguiente pregunta — "¿cómo se previenen de forma fiable las violaciones?" El workspace aplica la misma regla en tres capas — hook, prompt y skill — de modo que cuando una capa no está disponible, otra sostiene la línea.</p>
-  <p class="source-line">Fuente: ai-workspace-standards CONSTITUTION.md §11 · diseños de gobernanza ECC Fase 1–3 (docs/designs/ecc-phase*.md) · <code>scripts/hooks/gateguard-fact-force.ts</code> v1.3.0 · <code>scripts/audit.ts</code> v2.46.0</p>
+  <p class="source-line">Fuente: ai-workspace-standards CONSTITUTION.md §11 · diseños de gobernanza ECC Fase 1–3 (docs/designs/ecc-phase*.md) · <code>scripts/hooks/gateguard-fact-force.ts</code> v1.3.4 · <code>scripts/audit.ts</code> v2.80.0</p>
 
   <div class="keypoints">
     <div class="kp-title">Qué cubre este apéndice</div>
@@ -55,8 +55,8 @@
     <thead><tr><th>Capa</th><th>Medio</th><th>Fuerza</th><th>Cobertura</th></tr></thead>
     <tbody>
       <tr><td>1. Hook</td><td>Scripts deterministas (Claude <code>PreToolUse</code>, Gemini <code>BeforeTool</code>)</td><td>La más fuerte — no se puede avanzar hasta pasar la puerta</td><td>La compatibilidad de eventos y puertas varía según la herramienta. Codex admite SessionStart y UserPromptSubmit con configuración de confianza.</td></tr>
-      <tr><td>2. Prompt</td><td>Instrucciones del sistema embebidas en <code>CLAUDE.md</code>/<code>GEMINI.md</code>/<code>CODEX.md</code>/<code>HERMES.md</code></td><td>Media — depende del auto-cumplimiento del agente</td><td>Las cinco plataformas</td></tr>
-      <tr><td>3. Skill</td><td>Invocación manual bajo demanda como <code>/gateguard</code></td><td>La más débil (opcional) — iniciada por humanos</td><td>Las cinco plataformas</td></tr>
+      <tr><td>2. Prompt</td><td>Instrucciones del sistema embebidas en <code>CLAUDE.md</code>/<code>GEMINI.md</code>/<code>CODEX.md</code>/<code>HERMES.md</code>/<code>AGENTS.md</code></td><td>Media — depende del auto-cumplimiento del agente</td><td>Las ocho superficies (cinco familias)</td></tr>
+      <tr><td>3. Skill</td><td>Invocación manual bajo demanda como <code>/gateguard</code></td><td>La más débil (opcional) — iniciada por humanos</td><td>Las ocho superficies (cinco familias)</td></tr>
     </tbody>
   </table>
   <p>La intención de diseño es clara. La capa más fuerte, los hooks, tiene soporte desigual entre plataformas — donde no hay hooks, la capa de prompt proporciona defensa mínima, y la capa de skill deja una herramienta de inspección iniciada por humanos. El fallo de una capa no es el fallo del todo.</p>
@@ -86,7 +86,7 @@
   <p>Si los hooks son las puertas del "momento de edición", los scripts de validación son las puertas del "momento de commit y sincronización".</p>
   <ul>
     <li><code>scripts/audit.ts</code> — el auditor maestro de estándares del workspace: comprobaciones estructurales, enlaces muertos, vigilancia de codificación, validación de esquemas de frontmatter, comprobaciones del registro de especificaciones, y más; sale con 1 ante cualquier FAIL</li>
-    <li><code>scripts/qa-gate.ts</code> — la puerta de calidad de la Fase 6: ejecuta audit.ts como paso 1 (fallo duro), luego pruebas del proyecto, consistencia documental y verificación del despliegue de registros de gobernanza; cualquier fallo detiene el pipeline</li>
+    <li><code>scripts/qa-gate.ts</code> — la puerta de calidad de la Fase 6: ejecuta audit.ts como paso 1 (fallo duro), luego pruebas del proyecto, consistencia documental, paridad de espejo L0↔L1 y validación del esquema de <code>variant.json</code>; cualquier fallo detiene el pipeline</li>
     <li><code>scripts/validate-agents.ts</code> / <code>validate-skills.ts</code> / <code>validate-templates.ts</code> — validan el frontmatter y los registros de gobernanza (<code>docs/lifecycle/</code>) de agentes, skills y plantillas</li>
     <li><code>scripts/verify-adr-governance.ts</code> — detecta ADR aceptados sin referencias en documentos de gobernanza y deriva de hashes de marcadores frente a las fuentes de la constitución (detallado en el Referencia B)</li>
   </ul>
@@ -103,7 +103,7 @@
   <h2 id="b6-platform">Diferencias de Aplicación por Plataforma</h2>
   <p>Parte de la madurez de este diseño es admitir honestamente que la misma regla se siente distinta según la plataforma.</p>
   <ul>
-    <li><strong>Claude Code CLI / Gemini CLI</strong> — soporte completo de hooks; el bloqueo mecánico funciona. Desde 2026-10 esto se extiende al despacho de especialistas: <code>scripts/hooks/pm-dispatch-gate.ts</code> intercepta los despachos del roster (la herramienta <code>Agent</code> en Claude Code, <code>invoke_subagent</code> en Gemini CLI) y, sin un marcador fresco de rol de PM (<code>pm-role-bootstrap.ts</code>, TTL de 24 h), pide confirmación humana en Claude Code o deniega con una razón en Gemini CLI.</li>
+    <li><strong>Claude Code CLI / Gemini CLI</strong> — soporte completo de hooks; el bloqueo mecánico funciona. Desde 2026-10 esto se extiende al despacho de especialistas: <code>scripts/hooks/pm-dispatch-gate.ts</code> intercepta los despachos del roster (la herramienta <code>Agent</code> en Claude Code, <code>invoke_subagent</code> en Gemini CLI) y, sin un marcador fresco de rol de PM (<code>pm-role-bootstrap.ts</code>, TTL de 7 días con refresco deslizante), pide confirmación humana en Claude Code o deniega con una razón en Gemini CLI.</li>
     <li><strong>Claude Desktop App</strong> — los hooks se activan condicionalmente; la capa de prompt es la línea principal de defensa.</li>
     <li><strong>Antigravity</strong> — sin soporte de hooks; solo quedan las instrucciones del prompt. Ignorar la regla ahí no produce bloqueo mecánico, pero se registra como una <strong>violación de gobernanza</strong>.</li>
     <li><strong>Codex (CLI · Desktop App)</strong> — históricamente sin soporte de hooks: <code>CODEX.md</code> se inyecta directamente como prompt del sistema, por lo que la capa de prompt es la defensa básica. Desde 2026-10 la CLI de Codex cuenta con una superficie de hooks, y el workspace conecta <code>.codex/hooks.json</code> — <code>pm-role-bootstrap.ts</code> en SessionStart y <code>codex-user-prompt-gate.ts</code> en UserPromptSubmit, que bloquea mecánicamente las invocaciones estilo slash de especialistas del roster desde sesiones sin un marcador fresco de rol de PM. Los hooks de Codex están trust-gated (hash fijado, omitidos hasta revisarlos vía <code>/hooks</code>), y la suite de hooks post-write/QA sigue siendo exclusiva de Claude/Gemini, así que fuera de esa única puerta la capa de prompt sigue siendo la defensa básica. Ignorar la regla ahí no produce bloqueo mecánico, pero igualmente se registra como una <strong>violación de gobernanza</strong>.</li>

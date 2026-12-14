@@ -29,7 +29,7 @@
   <div class="nav-title">Capítulo 7 · Introducción a ai-workspace-standards</div>
   <a href="#s1">Qué es el repositorio</a>
   <a href="#s1b">La arquitectura general de un vistazo</a>
-  <a href="#s2">Los cinco archivos principales</a>
+  <a href="#s2">Los seis archivos principales</a>
   <a href="#s3">Plantillas y las 16 variantes</a>
   <a href="#s4">Lista de verificación de inicio de sesión y andamiaje</a>
   <div class="nav-section">Otros capítulos</div>
@@ -49,7 +49,7 @@
     <ul>
       <li>Qué es el repositorio y por qué debe clonarse como raíz del espacio de trabajo</li>
       <li>La estructura de directorios y el orden en que una sesión lee y ejecuta archivos (el flujo de ejecución)</li>
-      <li>El reparto de roles entre los cinco archivos principales, incluido CONSTITUTION.md, y qué verifica la lista de verificación de inicio de sesión</li>
+      <li>El reparto de roles entre los seis archivos principales, incluido CONSTITUTION.md, y qué verifica la lista de verificación de inicio de sesión</li>
       <li>Un criterio para elegir cuál de las variantes de templates/ se ajusta a tu proyecto</li>
     </ul>
   </div>
@@ -62,7 +62,7 @@
     <span class="by">— por qué se clona como la raíz del espacio de trabajo</span></div>
 
   <h2 id="s1b">La arquitectura general de un vistazo</h2>
-  <p>Antes de diseccionar los cinco archivos principales, las variantes y el modelo L0→L1→L2 uno por uno en las secciones siguientes, conviene ver primero el panorama general de dónde se ubican realmente estas piezas en el repositorio y bajo qué nombres, para no perder la orientación. Clonar la raíz del espacio de trabajo produce la siguiente estructura de nivel superior.</p>
+  <p>Antes de diseccionar los seis archivos principales, las variantes y el modelo L0→L1→L2 uno por uno en las secciones siguientes, conviene ver primero el panorama general de dónde se ubican realmente estas piezas en el repositorio y bajo qué nombres, para no perder la orientación. Clonar la raíz del espacio de trabajo produce la siguiente estructura de nivel superior.</p>
 
   <div class="tree-box" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin:16px 0 24px;overflow-x:auto;">
     <div style="position:relative">
@@ -71,6 +71,7 @@
 ├── CLAUDE.md                ← §2: cómo se ejecuta en Claude Code/App
 ├── GEMINI.md                ← §2: cómo se ejecuta en Antigravity CLI/Escritorio
 ├── CODEX.md                 ← §2: cómo se ejecuta en Codex CLI/Desktop App
+├── HERMES.md                ← §2: cómo se ejecuta en Hermes Agent
 ├── AGENTS.md                ← §2: quién hace el trabajo (registro de agentes, original L0)
 ├── agents/                  ← §5: definiciones originales de agentes como pm.md (L0, editar solo aquí)
 │   └── pm.md
@@ -79,13 +80,13 @@
 ├── .codex/                  ← §2: prompts/habilidades/configuración solo para Codex
 ├── .agents/                 ← §2: comandos/habilidades neutrales a la herramienta (para herramientas compatibles con el estándar AGENTS.md)
 ├── scripts/                 ← §4·§5: scripts operativos como new-project.ts, propagate-to-templates.ts
-├── templates/                (L1 + L2 oficiales)
+├── templates/                (L1 + L2 oficiales, 16 variantes)
 │   ├── common/              ← §5: L1 — una instantánea de L0, el punto de partida al crear una variante
 │   │   └── agents/pm.md     ← extends: ../../../agents/pm.md (referencia L0 + elimina secciones solo del espacio de trabajo)
-│   ├── co-develop/          ← §3: variante L2 oficial (desarrollo de software, 6 etapas)
-│   ├── co-design/           ← §3: variante L2 oficial (UI/UX, 5 etapas)
-│   ├── co-work/             ← §3: variante L2 oficial (colaboración/documentos, 6 etapas)
-│   ├── co-security/         ← §3: variante L2 oficial (red team, 6 etapas)
+│   ├── co-develop/          ← §3: variante L2 oficial (desarrollo de software, 7 etapas: Fase 0–6)
+│   ├── co-design/           ← §3: variante L2 oficial (UI/UX, 7 etapas: Fase 0–6)
+│   ├── co-work/             ← §3: variante L2 oficial (colaboración/documentos, 7 etapas: Fase 0–6)
+│   ├── co-security/         ← §3: variante L2 oficial (red team, 7 etapas: Fase 0–6)
 │   ├── co-consult/          ← §3: variante L2 oficial (consultoría, 7 etapas)
 │   ├── co-deck   [stable]     ← §3: variante L2 oficial (conferencias/presentaciones, 11 etapas)
 │   ├── co-game              ← §3: variante L2 oficial (desarrollo de juegos)
@@ -95,6 +96,9 @@
 │   ├── co-price  [beta]     ← §3: variante L2 oficial (simulador de gestión de precios/consultoría)
 │   ├── co-safety [stable]     ← §3: variante L2 oficial (plataforma de cumplimiento EHS/GxP)
 │   ├── co-abap              ← §3: variante L2 oficial (desarrollo SAP ABAP)
+│   ├── co-learning [beta]     ← §3: variante L2 oficial (operación de cursos de IA)
+│   ├── co-architect [beta]     ← §3: variante L2 oficial (colaboración en arquitectura)
+│   ├── co-utility  [beta]     ← §3: variante L2 oficial (adopción de utilidades independientes)
 ├── Projects/                 (L3 — directorios de trabajo de proyecto activos creados vía new-project.ts)
 │   └── &lt;mi-proyecto&gt;/
 │       ├── docs/context.md  ← §4: documento de configuración de este proyecto (el esqueleto vacío de la variante, rellenado)
@@ -106,22 +110,22 @@
 </div>
   </div>
 
-  <p>Lo que vale la pena señalar en este árbol es que las cuatro capas aparecen directamente como la estructura de directorios real. Justo debajo de la raíz (CONSTITUTION.md, CLAUDE.md, GEMINI.md, CODEX.md, AGENTS.md, <code>agents/</code>, <code>scripts/</code>) está L0, <code>templates/common/</code> es L1, <code>templates/co-*/</code> es L2, y <code>Projects/*/</code> — el directorio de trabajo del proyecto real donde los desarrolladores trabajan día a día — es L3. En otras palabras, "L0→L1→L2→L3" no es un diagrama abstracto — es una disposición física que se puede ver con un solo <code>ls</code> en la carpeta clonada.</p>
+  <p>Lo que vale la pena señalar en este árbol es que las cuatro capas aparecen directamente como la estructura de directorios real. Justo debajo de la raíz (CONSTITUTION.md, CLAUDE.md, GEMINI.md, CODEX.md, HERMES.md, AGENTS.md, <code>agents/</code>, <code>scripts/</code>) está L0, <code>templates/common/</code> es L1, <code>templates/co-*/</code> es L2, y <code>Projects/*/</code> — el directorio de trabajo del proyecto real donde los desarrolladores trabajan día a día — es L3. En otras palabras, "L0→L1→L2→L3" no es un diagrama abstracto — es una disposición física que se puede ver con un solo <code>ls</code> en la carpeta clonada.</p>
 
   <p>El orden real en que el trabajo procede sobre esta estructura (el flujo de ejecución) es el siguiente.</p>
   <ol style="margin:0 0 16px 22px;line-height:2;">
     <li><strong>Inicio de sesión.</strong> El agente lee, en orden: CONSTITUTION.md → el docs/context.md del proyecto actual (configuración del proyecto) → AGENTS.md (registro de agentes) → memory/YYYY-MM-DD.md (cubierto en §4).</li>
     <li><strong>Se aplican las reglas de ejecución específicas de la herramienta.</strong> Para Claude Code/App, CLAUDE.md y <code>.claude/</code> gobiernan la ejecución detallada; para Gemini/Antigravity, lo hacen GEMINI.md y <code>.gemini/</code>; para Codex, CODEX.md y <code>.codex/</code>.</li>
-    <li><strong>Cuando se necesita un nuevo proyecto.</strong> <code>scripts/new-project.ts</code> clona toda la configuración de <code>templates/co-&lt;variante&gt;/</code> (L2) en <code>Projects/&lt;nombre&gt;/</code>, creando un directorio de trabajo de proyecto L3. En este punto, <code>templates/co-&lt;variante&gt;/</code> ya se había creado una generación antes al tomar una instantánea de <code>templates/common/</code> (L1).</li>
+    <li><strong>Cuando se necesita un nuevo proyecto.</strong> <code>scripts/new-project.ts</code> copia primero <code>templates/common/</code> (L1) y después aplica la superposición de <code>templates/co-&lt;variante&gt;/</code> (L2) en <code>Projects/&lt;nombre&gt;/</code>, creando un directorio de trabajo de proyecto L3.</li>
     <li><strong>Cuando L0 cambia durante la operación.</strong> <code>scripts/propagate-to-templates.ts</code>, como parte del pipeline <code>/sync</code>, publica automáticamente y de forma continua los cambios de L0 a L1 (<code>templates/common/</code>). Esto no se propaga automáticamente a las instancias L2 ni L3 que ya han nacido. Este es el principio de "bifurcación" cubierto en el Capítulo 10.</li>
   </ol>
   <div class="note">En una frase: <strong>L0 es "justo debajo de la raíz," L1 es "templates/common/," L2 es "templates/co-*/," y L3 es "Projects/*/, el directorio de trabajo del proyecto activo"</strong> — recordar solo estas cuatro coordenadas permite seguir cada explicación del resto de este capítulo contra las ubicaciones reales de las carpetas.</div>
 
-  <h2 id="s2">Los cinco archivos principales</h2>
-  <p>En la raíz del espacio de trabajo hay cinco archivos principales a los que cada proyecto hace referencia en común.</p>
-  <p><code>CONSTITUTION.md</code> es el estándar compartido maestro, el documento que debe leerse primero al inicio de cualquier sesión. Define las reglas de gobernanza, el flujo de trabajo de PR y los principios de arquitectura multiagente para todo el espacio de trabajo. <code>CLAUDE.md</code> contiene el comportamiento concreto para Claude Code/App (ganchos, comandos de barra, reglas de despacho de agentes), <code>GEMINI.md</code> define el comportamiento equivalente para Gemini/Antigravity CLI/Escritorio, y <code>CODEX.md</code> define cómo Codex CLI/Desktop App aplica el mismo estándar mediante prompts y cambio secuencial de roles. <code>AGENTS.md</code> sirve como el registro canónico de agentes disponibles en todo el espacio de trabajo. Este nombre de archivo es el mismo que el estándar abierto AGENTS.md introducido en el Capítulo 2, que se lee en común por más de 30 herramientas incluyendo Claude Code — aunque en este repositorio también hace las veces de un "registro de agentes y referencia de orquestación" más específico.</p>
+  <h2 id="s2">Los seis archivos principales</h2>
+  <p>En la raíz del espacio de trabajo hay seis archivos principales a los que cada proyecto hace referencia en común.</p>
+  <p><code>CONSTITUTION.md</code> es el estándar compartido maestro, el documento que debe leerse primero al inicio de cualquier sesión. Define las reglas de gobernanza, el flujo de trabajo de PR y los principios de arquitectura multiagente para todo el espacio de trabajo. <code>CLAUDE.md</code> contiene el comportamiento concreto para Claude Code/App (ganchos, comandos de barra, reglas de despacho de agentes), <code>GEMINI.md</code> define el comportamiento equivalente para Gemini/Antigravity CLI/Escritorio, y <code>CODEX.md</code> define cómo Codex CLI/Desktop App aplica el mismo estándar mediante prompts y cambio secuencial de roles. <code>HERMES.md</code> es el archivo de instrucciones que Hermes Agent lee al inicio de sesión: mantiene las reglas de comportamiento en línea y delega el contenido de tipo registro a <code>AGENTS.md</code>. <code>AGENTS.md</code> sirve como el registro canónico de agentes disponibles en todo el espacio de trabajo. Este nombre de archivo es el mismo que el estándar abierto AGENTS.md introducido en el Capítulo 2, que se lee en común por numerosas herramientas incluyendo Claude Code — aunque en este repositorio también hace las veces de un "registro de agentes y referencia de orquestación" más específico.</p>
   <p>En este workspace, §0 de AGENTS.md es una excepción: su bootstrap del PM vincula explícitamente a la sesión actual.</p>
-  <p>Para resumir la relación entre estos cinco archivos en una frase: CONSTITUTION.md define "qué debe seguirse," CLAUDE.md/GEMINI.md/CODEX.md definen "cómo se ejecuta eso en cada plataforma," y AGENTS.md define "quién hace el trabajo."</p>
+  <p>Para resumir la relación entre estos seis archivos en una frase: CONSTITUTION.md define "qué debe seguirse," CLAUDE.md/GEMINI.md/CODEX.md/HERMES.md definen "cómo se ejecuta eso en cada plataforma," y AGENTS.md define "quién hace el trabajo."</p>
 
   <p>La tabla ilustra entradas, salidas y permisos de roles; no es un esquema obligatorio. Este workspace usa una tabla de roles y enlaces a agents/*.md.</p>
 
@@ -138,21 +142,21 @@
     </tbody>
   </table>
   </div>
-  <p>Tracemos esta relación usando una regla concreta como ejemplo. Supongamos que hay una regla que dice "los títulos y cuerpos de los PR deben estar escritos en inglés." Esta regla se escribe exactamente una vez, en <code>CONSTITUTION.md</code>. <code>CLAUDE.md</code> define <em>cómo</em> hacer cumplir esta regla en Claude Code — por ejemplo, especificando que el filtro de idioma del comando <code>/sync</code> (language-guard.ts) verifique automáticamente esta regla antes de cada commit. <code>GEMINI.md</code> define cómo se hace cumplir la misma regla en el pipeline del lado de Gemini/Antigravity, y <code>CODEX.md</code> define cómo una sesión de Codex aplica la misma regla mediante prompts y puertas manuales. Y quién realiza realmente esta verificación — qué agente es responsable de este filtro — se registra en el registro de <code>AGENTS.md</code>. Una sola regla aparece en los cinco archivos, cada uno desde un ángulo diferente. Esto no es duplicación; son tres respuestas diferentes a las tres preguntas de "qué, cómo y quién."</p>
-  <p>Debajo de los cinco archivos principales se encuentran carpetas que contienen activos ejecutables. Los comandos, habilidades y prompts se dividen en cinco superficies: <code>.claude/</code> es solo para Claude Code/App, <code>.gemini/</code> es solo para Gemini/Antigravity CLI/Escritorio, <code>.codex/</code> es solo para Codex CLI/Desktop App, <code>.hermes/</code> es solo para Hermes Agent, y <code>.agents/</code> contiene comandos y habilidades <strong>neutrales a la herramienta (neutrales al motor)</strong> no vinculados a una sola herramienta. Por ejemplo, comandos de barra como <code>/sync</code>/<code>/changelog</code> o habilidades como <code>create-variant</code>/<code>upgrade-project</code> existen bajo el mismo nombre en las superficies de plataforma, pero cada implementación difiere ligeramente para coincidir con las convenciones de herramienta de su propia plataforma (sintaxis de la herramienta <code>Agent</code> de Claude Code, enfoque de subagente de Antigravity, prompts y cambio secuencial de roles de Codex, etc.). Las herramientas externas que admiten el estándar AGENTS.md (Codex, Cursor, etc.) harán referencia a la carpeta <code>.agents/</code> cuando abran este repositorio.</p>
+  <p>Tracemos esta relación usando una regla concreta como ejemplo. Supongamos que hay una regla que dice "los títulos y cuerpos de los PR deben estar escritos en inglés." Esta regla se escribe exactamente una vez, en <code>CONSTITUTION.md</code>. <code>CLAUDE.md</code> define <em>cómo</em> hacer cumplir esta regla en Claude Code — por ejemplo, especificando que el filtro de idioma del comando <code>/sync</code> (language-guard.ts) verifique automáticamente esta regla antes de cada commit. <code>GEMINI.md</code> define cómo se hace cumplir la misma regla en el pipeline del lado de Gemini/Antigravity, y <code>CODEX.md</code> define cómo una sesión de Codex aplica la misma regla mediante prompts y puertas manuales. Y quién realiza realmente esta verificación — qué agente es responsable de este filtro — se registra en el registro de <code>AGENTS.md</code>. Una sola regla aparece en los seis archivos, cada uno desde un ángulo diferente. Esto no es duplicación; son tres respuestas diferentes a las tres preguntas de "qué, cómo y quién."</p>
+  <p>Debajo de los seis archivos principales se encuentran carpetas que contienen activos ejecutables. Los comandos, habilidades y prompts se dividen en cinco superficies: <code>.claude/</code> es solo para Claude Code/App, <code>.gemini/</code> es solo para Gemini/Antigravity CLI/Escritorio, <code>.codex/</code> es solo para Codex CLI/Desktop App, <code>.hermes/</code> es solo para Hermes Agent, y <code>.agents/</code> contiene comandos y habilidades <strong>neutrales a la herramienta (neutrales al motor)</strong> no vinculados a una sola herramienta. Por ejemplo, comandos de barra como <code>/sync</code>/<code>/changelog</code> o habilidades como <code>create-variant</code>/<code>upgrade-project</code> existen bajo el mismo nombre en las superficies de plataforma, pero cada implementación difiere ligeramente para coincidir con las convenciones de herramienta de su propia plataforma (sintaxis de la herramienta <code>Agent</code> de Claude Code, enfoque de subagente de Antigravity, prompts y cambio secuencial de roles de Codex, etc.). Las herramientas externas que admiten el estándar AGENTS.md (Codex, Cursor, etc.) harán referencia a la carpeta <code>.agents/</code> cuando abran este repositorio.</p>
 
   <h2 id="s3">Plantillas y las 16 variantes</h2>
   <p>El directorio <code>templates/</code> es una colección de "variantes" de plantillas de proyecto con control de versiones. Cada variante contiene una configuración completa de equipo multiagente para un dominio específico, incluyendo un PM, agentes especialistas y un pipeline de gobernanza por etapas. Las variantes que proporciona el repositorio son las siguientes.</p>
 
   <div class="variant-list">
-    <div class="variant-row"><span class="variant-name">co-develop</span><span>Para desarrollo de software. Un pipeline de gobernanza de 6 etapas compuesto por PM, Arquitecto, Diseñador, Escritor de código, Ejecutor de pruebas y Monitor de seguridad.</span></div>
-    <div class="variant-row"><span class="variant-name">co-design</span><span>Para UI/UX. Un flujo de trabajo iterativo de 5 etapas con Líder de diseño, Investigador de UX, Diseñador visual, Ingeniero de prototipos y otros.</span></div>
-    <div class="variant-row"><span class="variant-name">co-work</span><span>Para colaboración general/trabajo documental. Un flujo de trabajo asíncrono de 6 etapas con Analista, Redactor técnico, Redactor de contenido y otros.</span></div>
-    <div class="variant-row"><span class="variant-name">co-security</span><span>Para red team/pruebas de penetración. Un pipeline de 6 etapas con Líder de red team, Pentester, Modelador de amenazas y otros.</span></div>
-    <div class="variant-row"><span class="variant-name">co-consult</span><span>Flujo de Fase 0–6 para consultoría estratégica: inicio, investigación (Fase 1), análisis (Fase 2), diseño de soluciones y aprobación del usuario (Fase 3), creación de entregables (Fase 4), revisión (Fase 5) y entrega (Fase 6).</span></div>
+    <div class="variant-row"><span class="variant-name">co-develop</span><span>Para desarrollo de software. Un pipeline de gobernanza de 7 etapas (Phase 0–6) compuesto por PM, Arquitecto, Diseñador, Escritor de código, Ejecutor de pruebas y Monitor de seguridad.</span></div>
+    <div class="variant-row"><span class="variant-name">co-design</span><span>Para UI/UX. Un flujo de trabajo iterativo de 7 etapas (Fase 0–6) con Líder de diseño, Investigador de UX, Diseñador visual, Ingeniero de prototipos y otros.</span></div>
+    <div class="variant-row"><span class="variant-name">co-work</span><span>Para colaboración general/trabajo documental. Un flujo de trabajo asíncrono de 7 etapas (Fase 0–6) con Analista, Redactor técnico, Redactor de contenido y otros.</span></div>
+    <div class="variant-row"><span class="variant-name">co-security</span><span>Para red team/pruebas de penetración. Un pipeline de 7 etapas (Fase 0–6) con Líder de red team, Pentester, Modelador de amenazas y otros.</span></div>
+    <div class="variant-row"><span class="variant-name">co-consult</span><span>Flujo de 7 etapas (Fase 0–6) para consultoría estratégica: inicio (Fase 0), investigación y análisis (Fase 1), validación cruzada (Fase 1.5), revisión de diseño y aprobación del usuario (Fase 2), creación de contenido (Fase 3), coordinación y entrega (Fase 4), cierre del ciclo de vida (Fase 5) y QA y finalización (Fase 6).</span></div>
     <div class="variant-row"><span class="variant-name">co-deck</span><span>Para producir materiales de conferencia y presentación. Un pipeline de 11 etapas (Etapa 0–11) liderado por un PM. Automatiza todo el proceso desde la investigación hasta un PDF listo para imprimir: Investigación → Verificador de fuentes (verificación de credibilidad) → Línea argumental → Diseño → Curación de imágenes + Generación de diagramas (en paralelo) → Construcción HTML → Medición de diseño → Exportación a PDF. Admite 6 temas (outline, outlook, pitch, pitch-enhanced, vertical, zen) y 6 estilos (premium-dark, classic, minimal, visual-heavy, academic, white-bubble; solo zen).</span></div>
     <div class="variant-row"><span class="variant-name">co-game</span><span>Para desarrollo de juegos HTML5 Canvas.</span></div>
-    <div class="variant-row"><span class="variant-name">co-export</span><span>Para consultoría de comercio de importación/exportación. PM más 8 especialistas — HS Classification Specialist, FTA Origin Analyst, Customs Duty Drawback Specialist, Export Control Compliance Specialist, Trade Documentation Specialist, Logistics Coordinator, Foreign Regulatory Intelligence Analyst y Market Entry Strategist.</span></div>
+    <div class="variant-row"><span class="variant-name">co-export</span><span>Para consultoría de comercio de importación/exportación. PM más 9 especialistas — HS Classification Specialist, FTA Origin Analyst, Customs Duty Drawback Specialist, Export Control Compliance Specialist, Trade Documentation Specialist, Logistics Coordinator, Foreign Regulatory Intelligence Analyst, Halal Certification Specialist y Market Entry Strategist.</span></div>
     <div class="variant-row"><span class="variant-name">co-hr</span><span>Para relaciones laborales y RR. HH. Cumplimiento de legislación laboral de la jurisdicción objetivo (mediante perfiles por país), además de consultoría en HRM/HRD, diseño organizacional y gestión del cambio.</span></div>
     <div class="variant-row"><span class="variant-name">co-news</span><span>Para periodismo de negocios/finanzas sobre empresas cotizadas. PM (Editor Jefe) más 6 especialistas — Financial Analyst, Legal Researcher, Fact-Checker, Reporter, Style Editor y Visual Editor. Sintetiza divulgaciones financieras del regulador e investigación de derecho mercantil en reportajes verificados mediante el mecanismo de perfiles por país (docs/countries/) — con el perfil KR esto se apoya en divulgaciones de empresas cotizadas coreanas (DART).</span></div>
     <div class="variant-row"><span class="variant-name">co-price <span class="badge" >beta</span></span><span>Para simulación de gestión de precios y consultoría. Incluye un conjunto de datos de muestra K-Beauty y cubre estrategia de precios, simulación y entregables de consultoría.</span></div>
@@ -164,14 +168,14 @@
     </div>
   <p>La disponibilidad depende de la variante. co-utility es solo para adopción. Consulte templates/README.md para el estado actual.</p>
 
-  <p>Cada variante se versiona con la etiqueta git <code>template-vX.Y.Z</code>, y <code>bun scripts/validate-templates.ts</code> verifica el cumplimiento estructural — la completitud del frontmatter de los agentes, las secciones requeridas, la coherencia con el registro de AGENTS.md y la paridad de plataformas entre <code>.claude/</code>, <code>.gemini/</code>, <code>.agents/</code>, <code>.codex/</code> y <code>.hermes/</code>.</p>
+  <p>La línea de plantillas completa se versiona con la etiqueta git <code>template-vX.Y.Z</code> (una sola etiqueta sobre <code>templates/VERSION</code>, no una etiqueta por variante), y <code>bun scripts/validate-templates.ts</code> verifica el cumplimiento estructural — la completitud del frontmatter de los agentes, las secciones requeridas, la coherencia con el registro de AGENTS.md y la paridad de plataformas entre <code>.claude/</code>, <code>.gemini/</code>, <code>.agents/</code>, <code>.codex/</code> y <code>.hermes/</code>.</p>
   <p>Como sugiere el nombre <code>templates/</code>, lo que este repositorio distribuye en última instancia es <strong>plantilla base</strong> — un punto de partida que ya tiene las definiciones del rol de PM, el pipeline de gobernanza y la conexión de comandos/habilidades específicos de plataforma que de otro modo tendría que escribir desde cero para cada proyecto. Pero a diferencia de la plantilla base habitual de "cópiala y cada uno la adapta a su manera," este repositorio expone explícitamente, como una estructura en capas, <em>de dónde proviene ese punto de partida y cómo se actualiza</em>. Ese es el modelo L0 → L1 → L2 → L3 cubierto en la siguiente sección.</p>
   <p>Asigne modelos según el tier de cada rol. En la raíz del workspace, architect es High y tanto PM como automation-engineer son Medium. El tier del PM que dirige la sesión es un mínimo de capacidad; se puede usar un modelo superior.</p>
   <div class="note">Este <strong>nivel de costo de modelo (high/medium/low)</strong> comparte solo la sensación de "niveles" de su nombre con el <strong>L0 → L1 → L2 → L3 de 4 niveles</strong> (la jerarquización de de dónde provienen los archivos y cómo fluyen) cubierto en el Capítulo 10 — por lo demás son conceptos diferentes. Uno es "qué modelo asignar a un agente," y el otro es "dónde vive el original de un archivo."</div>
 
   <h2 id="s4">Lista de verificación de inicio de sesión y andamiaje</h2>
-  <p>CONSTITUTION.md define el orden que toda sesión debe seguir al inicio. Primero, establecer la ruta de los ganchos de git con <code>git config core.hooksPath .githooks</code>, luego leer el propio CONSTITUTION.md, luego leer el <code>docs/context.md</code> (documento de configuración del proyecto) del proyecto en el que se está trabajando. A continuación, verificar <code>AGENTS.md</code> (registro de agentes) para los agentes disponibles, comprobar si queda contexto de una sesión anterior en <code>memory/YYYY-MM-DD.md</code>, y finalmente cargar las habilidades que especifique docs/context.md.</p>
-  <p>El flujo para crear un nuevo proyecto es conceptualmente simple. Ejecute el script <code>bun scripts/new-project.ts</code> con un nombre de proyecto y la variante deseada, y toda la configuración de esa variante se clona en un repositorio git completamente independiente. Este repositorio está separado de la raíz del espacio de trabajo, pero desde su nacimiento ya ha heredado los estándares compartidos de CONSTITUTION.md. El equipo luego hace evolucionar el equipo rellenando el <code>docs/context.md</code> propio del proyecto y cualquier anulación de CLAUDE.md/GEMINI.md/CODEX.md a nivel de proyecto.</p>
+  <p>CONSTITUTION.md define el orden que toda sesión debe seguir al inicio. Primero, establecer la ruta de los ganchos de git con <code>git config core.hooksPath .githooks</code>, luego leer el propio CONSTITUTION.md, luego leer el <code>docs/context.md</code> (documento de configuración del proyecto) del proyecto en el que se está trabajando. A continuación, verificar <code>AGENTS.md</code> (registro de agentes) para los agentes disponibles, leer <code>memory/MEMORY.md</code> (índice del historial de sesiones) y finalmente cargar las habilidades que especifique docs/context.md. En la raíz del workspace, por último, ejecutar <code>bun scripts/ticket.ts list --ready --kind manual</code> para revisar el paso 6, el backlog de gobernanza, y avisar al usuario si hay decisiones diferidas vencidas.</p>
+  <p>El flujo para crear un nuevo proyecto es conceptualmente simple. Ejecute el script <code>bun scripts/new-project.ts</code> con un nombre de proyecto y la variante deseada, y sobre la configuración común de L1 se aplica la superposición de esa variante, produciendo un repositorio git completamente independiente. Este repositorio está separado de la raíz del espacio de trabajo, pero desde su nacimiento ya ha heredado los estándares compartidos de CONSTITUTION.md. El equipo luego hace evolucionar el equipo rellenando el <code>docs/context.md</code> propio del proyecto y cualquier anulación de CLAUDE.md/GEMINI.md/CODEX.md a nivel de proyecto.</p>
 
   <div class="tree-box" style="background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:16px 20px;margin:16px 0 24px;overflow-x:auto;">
     <div style="position:relative">
@@ -180,7 +184,7 @@
 </div>
   </div>
 
-  <p>La sintaxis completa y todas las opciones (<code>--platform</code>, <code>--version</code>) se practican de forma práctica en <a href="../variant-practice/08_VariantPractice_Manual_es.html#section-2">Capítulo 8 §1 · Comandos de andamiaje de proyecto</a>.</p>
+  <p>La sintaxis completa y las opciones principales (<code>--variant</code>, <code>--platform</code>, <code>--version</code>, <code>--description</code>, <code>--type</code>, <code>--country</code>, etc.) se practican de forma práctica en <a href="../variant-practice/08_VariantPractice_Manual_es.html#section-2">Capítulo 8 §1 · Comandos de andamiaje de proyecto</a>.</p>
 
   <div class="note">
     <svg role="img" aria-label="Session startup file reading sequence diagram" viewBox="0 0 700 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:640px;display:block;margin:0 auto;">

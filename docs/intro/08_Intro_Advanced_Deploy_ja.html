@@ -134,9 +134,9 @@ L3 — Projects/&lt;name&gt;/（稼働中のプロジェクト作業ディレク
       <th >同期方式</th>
     </tr></thead>
     <tbody>
-      <tr><td ><code>CLAUDE.md</code> / <code>GEMINI.md</code></td><td >ワークスペースルート</td><td >手動伝播 + <code>validate-templates.ts</code></td></tr>
+      <tr><td ><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code> / <code>HERMES.md</code></td><td >ワークスペースルート</td><td ><code>propagate-to-templates.ts --governance-l1</code> による自動伝播 + <code>validate-templates.ts</code></td></tr>
       <tr><td ><code>agents/*.md</code></td><td >ワークスペースルート <code>agents/</code></td><td ><code>bun run agent:verify</code></td></tr>
-      <tr><td ><code>AGENTS.md</code></td><td >ワークスペースルート</td><td ><code>bun run agent:verify</code></td></tr>
+      <tr><td ><code>AGENTS.md</code></td><td >ワークスペースルート</td><td ><code>propagate-to-templates.ts</code> による自動伝播（L0→L1） + <code>bun run agent:verify</code></td></tr>
       <tr><td ><code>variant.json</code></td><td ><code>templates/co-&lt;name&gt;/</code> 自身</td><td >当該バリアント（variant）自体が原本</td></tr>
     </tbody>
   </table>
@@ -151,7 +151,7 @@ L3 — Projects/&lt;name&gt;/（稼働中のプロジェクト作業ディレク
   <ul>
     <li><strong>LOCKEDで固定するもの</strong>（<code>.githooks/*</code>、<code>.gitattributes</code>、<code>.gitleaks.toml</code>） — 第3章のガードレールにおける最低限のセキュリティラインに相当するファイル群である。プロジェクトごとに異なる理由がなく、むしろ異なればセキュリティ事故につながるため、カスタマイズの余地をそもそも与えない。</li>
     <li><strong>MERGEで半分だけ開放するもの</strong>（<code>CLAUDE.md</code>/<code>GEMINI.md</code>、<code>.gitignore</code>、<code>agents/pm.md</code>） — <code>WORKSPACE-MANAGED</code>マーカーで囲まれた区間のみをL1が引き続き管理し、マーカーの外側はプロジェクトが自由に書く。「共通ルールは上から、プロジェクトの文脈は下から」を一つのファイルの中で同時に満たす折衷案である。</li>
-    <li><strong>PRESERVEで完全に開放するもの</strong>（<code>README.md</code>、<code>docs/context.md</code>、<code>src/</code>） — L1はこれらのファイルの存在だけを確認し、内容には関与しない。プロジェクトの独自性を担う領域だからである。</li>
+    <li><strong>PRESERVEで完全に開放するもの</strong>（<code>README.md</code>、<code>README_ko.md</code>、<code>CHANGELOG.md</code>、<code>src/</code>） — L1はこれらのファイルの存在だけを確認し、内容には関与しない。プロジェクトの独自性を担う領域だからである。<code>docs/context.md</code>はPRESERVEではない — v1.9.0以降<code>VARIANT_DOCS_SYNC</code>がバージョンフッターを比較して新しいテンプレート内容を反映し（プロジェクト固有の区間は保持）、v1.22.0以降その処理はTEMPLATE TREE SYNCパスに統合された。</li>
   </ul>
   <p>新しいバリアント（variant）を設計する際（第8章・第13章）、この3つの範疇のうちどこに新しいファイルを配置するかをあらかじめ決めておけば、後になって「なぜこのファイルはアップグレードのたびに上書きされるのか」といった疑問がそもそも生じない。判断基準は単純である — <strong>セキュリティ・ガバナンスのように組織全体で必ず同一でなければならないものはLOCKED、組織のルールとプロジェクトの文脈が共存すべきものはMERGE、プロジェクト固有のものはPRESERVE</strong>に分類する。</p>
 

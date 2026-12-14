@@ -1,5 +1,14 @@
 ## [Unreleased]
 
+### Changed
+- Every chapter, section, appendix and practice page now opens with one shape: eyebrow → title → 2–3 sentence overview → one-line source → "이 장에서 다루는 것" (ko/en/es/ja). The `subtitle` and `document-meta` blocks are gone, and key points were rewritten as descriptive phrases instead of copied section headings.
+- Per-page metadata (target version, reference URLs, collection date, version-check method, purpose, authored date) moved out of the pages into `data/document-meta.json`. `check-document-meta` is part of `bun run ci` and fails if a page renders that metadata again.
+- Practice and detail pages carry a December 2026 review date.
+
+### Fixed
+- Full-audit factual corrections: Codex has no separate-context subagents, the practice no longer creates its lab inside the `setup/` clone and initialises git before `git worktree`, GateGuard state persistence (removed in v1.3.0), Japanese FAQ chapter labels, the variant 13/14 co-retail premise, the `quality_gates` migration claim, `/sync` merge authority, SVG `aria-label`s, the squeezed session-worktree table column, and video durations.
+- Appendix E now links forward to appendix F.
+
 ## Unreleased
 
 - Make handbook navigation and content readable on phones with an accessible sidebar drawer.

@@ -125,7 +125,7 @@
         <line x1="330" y1="174" x2="330" y2="140" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
       </g>
     </svg>
-  <p class="fig-caption">Figura 13-1. Los datos de los grupos Process, Governance y Execution convergen en el Graph como un único conocimiento ejecutable conectado.</p>
+  <p class="fig-caption">Figura 15-1. Los datos de los grupos Process, Governance y Execution convergen en el Graph como un único conocimiento ejecutable conectado.</p>
   </div>
 
   <p>La estratificación también es explícita. El AI Workspace posee esquemas y contratos (capas L0·L1), el Domain Operating Model define los principios operativos de cada dominio sobre ellos, una Template (<code>templates/co-*/</code>) empaqueta exactamente un dominio, y un Project (L3) lo instancia para trabajo real. Así se anidan la jerarquía L0→L1→L2→L3 del Capítulo 7 y el modelo de operación de dominio.</p>
@@ -183,7 +183,7 @@ stages:
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">Ejemplo de co-deck — los límites no coinciden ordenadamente con phase</text>
       </g>
     </svg>
-  <p class="fig-caption">Figura 13-2. phase es el orden de ejecución del PM común a todas las variantes; stage es el flujo de trabajo de dominio que difiere por variante — ambos ejes son independientes.</p>
+  <p class="fig-caption">Figura 15-2. phase es el orden de ejecución del PM común a todas las variantes; stage es el flujo de trabajo de dominio que difiere por variante — ambos ejes son independientes.</p>
   </div>
 
   <h3>Primero la máquina, luego el refinamiento humano</h3>
@@ -255,10 +255,10 @@ gates:
         <text x="505" y="100" text-anchor="middle" font-size="9" fill="var(--text-dim)">"2026-09-20 veredicto: proceed"</text>
       </g>
     </svg>
-  <p class="fig-caption">Figura 13-3. Una compuerta es la declaración de una regla que debe aprobarse; un registro de decisión es el rastro del veredicto realmente emitido.</p>
+  <p class="fig-caption">Figura 15-3. Una compuerta es la declaración de una regla que debe aprobarse; un registro de decisión es el rastro del veredicto realmente emitido.</p>
   </div>
 
-  <p>Con esta migración, el campo en prosa <code>quality_gates</code> se eliminó por completo de los procedimientos de las nueve plantillas governed: los criterios de calidad dejaron de ser frases dispersas y se convirtieron en datos con nombre, decisor, entradas y resultados.</p>
+  <p>Con esta migración, el campo en prosa <code>quality_gates</code> se eliminó por completo de los procedimientos de ocho de las nueve plantillas governed. En co-deck permanece en dos procedimientos active (<code>lecture-deck-production</code>, <code>slidedata-derived-doc-sync</code>): los criterios de calidad dejaron de ser frases dispersas y se convirtieron en datos con nombre, decisor, entradas y resultados.</p>
 
   <h2 id="s5">Graph — el Domain Execution Graph</h2>
   <p>El cuarto grupo es la capa de relaciones. El grafo de relaciones de habilidades (<code>docs/skill-graph.json</code>) que conociste en la Referencia C es una proyección regenerada desde los archivos fuente en cada <code>/sync</code> — nunca un almacén primario. El Domain Execution Graph es un <strong>perfil de vocabulario</strong> superpuesto: el grafo gana un marcador <code>graph_profile: "deg/v2"</code> más nuevos tipos de nodos y aristas.</p>

@@ -171,7 +171,7 @@ OpenAI family
   <hr>
 
   <h2 id="section-3">3. Codex Desktop App と Codex CLI</h2>
-  <p>現在の Codex は独立したコンテキストのサブエージェントをサポートし、環境と設定が許す場合は並列委任も可能です。順次の役割切り替えも選択できます。利用可能な機能と権限は現在のセッションとリポジトリ方針で確認します。</p>
+  <p>Codex には独立したコンテキストのサブエージェントがありません。役割ファイルを読み、順に役割を演じます。並列はセッション間(ウィンドウ/ターミナル、worktree)でのみ可能です。利用可能な機能と権限は現在のセッションとリポジトリ方針で確認します。</p>
   <p>この workspace の Codex は信頼済み設定で SessionStart と UserPromptSubmit フックに対応します。Claude のすべてのイベントやゲートが同じとは限らないため、CODEX.md と実行ログを確認します。</p>
   <p>役割定義は agents/&lt;name&gt;.md に置けます。委任前に入力・出力・権限を明確にし、共有ファイルの書き込み範囲を分離します。</p>
   <p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">サブエージェントの公式ドキュメント</a></p>
@@ -198,7 +198,7 @@ OpenAI family
         <td>（Agent Managerがワークスペースごとに運用。分離はワークスペース/プロジェクト単位で、個別のエージェント定義ファイルという概念ではない。）</td>
         <td><code>.claude/agents/*.md</code>（事前定義）</td>
         <td>オーケストレータが目標から動的に生成（事前定義不要）</td>
-        <td>Codex は環境と方針が許せば独立したコンテキストのサブエージェントと並列委任に対応する。順次の役割切り替えも可能。</td>
+        <td>独立したコンテキストのサブエージェントはなし — <code>agents/&lt;name&gt;.md</code> を読み取り専用の役割コンテキストとして読み、順に演じる</td>
       </tr>
       <tr>
         <td>サブエージェント呼び出し方法</td>
@@ -206,7 +206,7 @@ OpenAI family
         <td>Agent Managerがワークスペースごとにエージェントを作成</td>
         <td><code>Agent</code>/<code>Task</code>ツール</td>
         <td><code>/goal</code>（完了まで実行）またはデフォルトのステップバイステップ確認。<code>/agent</code>でバックグラウンド委譲</td>
-        <td>Codex は環境と方針が許せば独立したコンテキストのサブエージェントと並列委任に対応する。順次の役割切り替えも可能。</td>
+        <td>呼び出しメカニズムはなし — PM が役割ファイルを読み、その役割を順に演じる</td>
       </tr>
       <tr>
         <td>並列実行単位</td>
@@ -214,7 +214,7 @@ OpenAI family
         <td>ワークスペースごとの独立エージェント（ローカルモード / 新規ワークツリーモード）</td>
         <td>1メッセージ内の複数<code>Agent</code>呼び出し / Agent Teams</td>
         <td>セッション内（オーケストレータが複数サブエージェントを並列実行）+ セッション間（複数ターミナル）</td>
-        <td>委任と並列処理の対応を現在の環境で確認し、共有ファイルの書き込み範囲を分離する。</td>
+        <td>セッション間(複数のウィンドウ/ターミナル、worktree)のみ。共有ファイルの書き込み範囲を分離する。</td>
       </tr>
       <tr>
         <td>非インタラクティブ/自動実行</td>
@@ -267,7 +267,7 @@ OpenAI family
     <li><strong>複数の異なるプロジェクトを同時に管理したい場合。</strong>Antigravity (Desktop)のAgent Manager（ワークスペースごとの分離）はまさにこのシナリオのために設計されています。</li>
     <li>信頼済み設定では SessionStart と UserPromptSubmit フックを使用できる。他のゲートと実際の実行は設定とログを確認する。</li>
     <li><strong>サブエージェントを一つ一つ定義せず、オーケストレータに自律的に分割させたい場合。</strong>Antigravity CLI (<code>agy</code>)は目標から動的にサブエージェントを生成します。ただし、きめ細かな制御はやや限定的です。</li>
-    <li>Codex は環境と方針が許せば独立したコンテキストのサブエージェントと並列委任に対応する。順次の役割切り替えも可能。</li>
+    <li>Codex には独立したコンテキストのサブエージェントがない。役割ファイルを読み、順に役割を演じる。並列はセッション間(ウィンドウ/ターミナル、worktree)でのみ可能。</li>
   </ol>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">

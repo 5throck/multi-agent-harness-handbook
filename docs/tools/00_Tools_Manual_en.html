@@ -171,7 +171,7 @@ OpenAI family
   <hr>
 
   <h2 id="section-3">3. Codex Desktop App vs Codex CLI</h2>
-  <p>Current Codex supports subagents with separate contexts and can delegate work in parallel when the environment and configuration permit. Sequential role switching is also an option. Check the active session and repository policy for available capabilities and permissions.</p>
+  <p>Codex has no subagents with separate contexts. It reads role files and performs roles sequentially, and parallelism is possible only across sessions (windows/terminals, worktrees). Check the active session and repository policy for available capabilities and permissions.</p>
   <p>In this workspace Codex supports SessionStart and UserPromptSubmit hooks in trusted configurations. Do not assume every Claude event or gate has an equivalent: check CODEX.md and actual execution logs.</p>
   <p>Role definitions can live in agents/&lt;name&gt;.md. Define inputs, outputs, and permissions before delegation, and isolate write scopes for shared files.</p>
   <p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Official subagents documentation</a></p>
@@ -198,7 +198,7 @@ OpenAI family
         <td>(Agent Manager operates per workspace. Isolation is by workspace/project rather than by a separate agent-definition-file concept.)</td>
         <td><code>.claude/agents/*.md</code> (predefined)</td>
         <td>Orchestrator creates them dynamically from the goal (no predefinition needed)</td>
-        <td>Codex supports subagents with separate contexts and parallel delegation when the environment and policy permit. Sequential role switching is also an option.</td>
+        <td>No separate-context subagent — <code>agents/&lt;name&gt;.md</code> is read as read-only role context and performed sequentially</td>
       </tr>
       <tr>
         <td>Subagent invocation method</td>
@@ -206,7 +206,7 @@ OpenAI family
         <td>Agent Manager creates an agent per workspace</td>
         <td><code>Agent</code>/<code>Task</code> tool</td>
         <td><code>/goal</code> (run-to-completion) or default step-by-step confirmation; <code>/agent</code> for background delegation</td>
-        <td>Codex supports subagents with separate contexts and parallel delegation when the environment and policy permit. Sequential role switching is also an option.</td>
+        <td>No invocation mechanism — the PM reads the role file and performs that role sequentially</td>
       </tr>
       <tr>
         <td>Parallel execution unit</td>
@@ -214,7 +214,7 @@ OpenAI family
         <td>Independent agent per workspace (Local Mode / New Worktree Mode)</td>
         <td>Multiple <code>Agent</code> calls in one message / Agent Teams</td>
         <td>Within-session (orchestrator runs multiple subagents in parallel) + across-session (multiple terminals)</td>
-        <td>Verify delegation and parallel execution in the active environment, and isolate write scopes for shared files.</td>
+        <td>Across sessions only (multiple windows/terminals, worktrees). Isolate write scopes for shared files.</td>
       </tr>
       <tr>
         <td>Non-interactive/automated execution</td>
@@ -267,7 +267,7 @@ OpenAI family
     <li><strong>If you want to supervise several different projects at once.</strong> Antigravity (Desktop)'s Agent Manager (isolation per workspace) is designed exactly for this scenario.</li>
     <li>Trusted configurations support SessionStart and UserPromptSubmit hooks. Check configuration and logs for other gates and actual execution.</li>
     <li><strong>If you want an orchestrator to split things up on its own without defining subagents one by one.</strong> Antigravity CLI (<code>agy</code>) dynamically creates subagents just from a goal. In exchange, fine-grained control is relatively limited.</li>
-    <li>Codex supports subagents with separate contexts and parallel delegation when the environment and policy permit. Sequential role switching is also an option.</li>
+    <li>Codex has no separate-context subagents; it reads role files and performs roles sequentially. Parallelism is possible only across sessions (windows/terminals, worktrees).</li>
   </ol>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">

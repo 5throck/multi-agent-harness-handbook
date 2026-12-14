@@ -435,7 +435,7 @@
   <h2 id="procedure-schema">手順スキーマ — ワークフローの宣言的SSOT (ADR-0063)</h2>
   <p>この章のパターンが「事例」なら、手順スキーマはその事例を <strong>機械が読める宣言</strong> に引き上げる装置だ。variantテンプレートの <code>procedures/&lt;name&gt;/schema.yaml</code> にワークフロー段階を <code>{id, agent_key, skill_key, output_type, description}</code> として記録し、段階間の関係は <code>follows</code>·<code>enables</code>·<code>composes_with</code> 型で宣言する(参照C参照)。</p>
   <ul>
-    <li><strong>検証はリポジトリ整合性検査</strong> — <code>scripts/validate-procedures.ts</code> がスキーマ形状、列挙型、閉じた <code>_output-types.yaml</code> 語彙、そしてすべての <code>agent_key</code>/<code>skill_key</code> が実在のエージェントファイル・スキルディレクトリに解決されるかを検査する。<code>/sync</code> は失敗時に停止する</li>
+    <li><strong>検証はリポジトリ整合性検査</strong> — <code>scripts/validate-procedures.ts</code> がスキーマ形状、列挙型、閉じた <code>_output-types.yaml</code> 語彙、そしてすべての <code>agent_key</code>/<code>skill_key</code> が実在のエージェントファイル・スキルディレクトリに解決されるかを検査する。手動の点検またはテスト計画から実行する（<code>/sync</code> パイプラインが自動で呼び出すことはない）</li>
     <li><strong>グラフとの接続</strong> — 手順から導出されるグラフノード(<code>procedure</code>、<code>output_type</code>)とエッジ(<code>step_uses_skill</code>、<code>step_by_agent</code>、<code>produces</code>)は <strong>生成プロジェクション</strong> だ。手で編集することは禁じられ、手順を直して再生成する</li>
     <li><strong>カバレッジは (agent_key, phase) 単位</strong> — エージェントフロントマターの <code>phases:</code> が必要なペアを宣言すると、実際の手順段階がそのペアを覆うかを <code>scripts/procedure-coverage.ts</code> が報告する。ギャップは決して自動填充されず、<code>--tickets</code> が決定論的キー(<code>&lt;variant&gt;:&lt;agent_key&gt;:&lt;phase&gt;</code>)のガバナンスチケットを登録して人が判断する</li>
   </ul>

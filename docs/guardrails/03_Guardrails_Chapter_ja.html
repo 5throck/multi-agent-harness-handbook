@@ -142,7 +142,7 @@
 
   <h2 id="s4">人による承認ゲート</h2>
   <p>第2章では、オーケストレーターを「ユーザーとの確認が必要な地点(ゲート)で進行を止める役割」と定義した。ガードレール設計で最も重要な問いは、「そのゲートを正確にどこに置くか」である。頻繁に止まりすぎるとエージェントに仕事を任せる意味がなくなり、止まらなさすぎると破壊的作業まで静かに通り過ぎてしまう。</p>
-  <p>実務で検証された基準は単純である。§2の「破壊的/外部影響」段階に当たる作業の直前では必ず止まり、それより下の段階は事後レビューで十分とする。例えば<code>/sync</code>パイプラインはコミット・プッシュ・PR作成までは自動で進めるが、PRを実際にマージしたりプロダクションにデプロイしたりする段階では別途人の承認を要求するよう設計されている。「どこまでは信頼して任せ、どこからは必ず人が見るか」という境界線を明示的に引いておくことが、ゲート設計の核心である。</p>
+  <p>実務で検証された基準は単純である。§2の「破壊的/外部影響」段階に当たる作業の直前では必ず止まり、それより下の段階は事後レビューで十分とする。例えば<code>/sync</code>パイプラインはコミット・プッシュ・PR作成までは自動で進め、PRのマージはADR-0105のゲート条件（自プロジェクトの自動化IDまたはユーザーによる作成、保護パスに未接触、検査の通過）をすべて満たす場合にのみ自動で行い、条件外のPRと保護パスに触れたPRは人がマージする。プロダクションへのデプロイは別途人の承認を要求するよう設計されている。「どこまでは信頼して任せ、どこからは必ず人が見るか」という境界線を明示的に引いておくことが、ゲート設計の核心である。</p>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
     <div>承認ゲート動作フローチャート</div>
@@ -224,7 +224,7 @@
   <p>worktree(分離されたgit作業ディレクトリ)や別のsandbox環境で各エージェントを実行すれば、たとえ一つのエージェントが誤った判断をしても、その影響が自分の作業空間の外に漏れ出ることはない。複数のエージェントを並列で動かすときは、「同じ空間を共有させるか、物理的に分けるか」を常に先に決めておかなければならない。</p>
 
   <h2 id="s6">監査ログと可観測性</h2>
-  <p>ガードレールが事前予防だとすれば、監査ログは事後追跡である。完璧なガードレールは存在しないため、事故が起きたときに「いつ、どのエージェントが、どのツールで、何をしたか」を遡って確認できる最小限の記録が必ず必要となる。第7章で扱った<code>memory/MEMORY.md</code>がセッション間のコンテキストを記録する用途であれば、<code>TaskCompleted</code>フックで実行される<code>audit.ts</code>のような監査スクリプトは、「規則に反する変更がなかったか」を毎回機械的に検査する可観測性の装置である。参考までに、このワークスペースのフック配線（2026-08-24時点）を整理すると、<code>PreToolUse</code>では<code>gateguard-fact-force.ts</code>（Edit|Write|MultiEdit）と<code>agent-model-gate.ts</code>（Agent）が、<code>PostToolUse</code>（Write|Edit）と<code>TeammateIdle</code>では<code>post-write-lifecycle-check.ts</code>が動作し、<code>audit.ts</code>はタスク完了時点（<code>TaskCompleted</code>）で実行される。</p>
+  <p>ガードレールが事前予防だとすれば、監査ログは事後追跡である。完璧なガードレールは存在しないため、事故が起きたときに「いつ、どのエージェントが、どのツールで、何をしたか」を遡って確認できる最小限の記録が必ず必要となる。第7章で扱った<code>memory/YYYY-MM-DD.md</code>がセッション間のコンテキストを記録する用途であれば、<code>TaskCompleted</code>フックで実行される<code>audit.ts</code>のような監査スクリプトは、「規則に反する変更がなかったか」を毎回機械的に検査する可観測性の装置である。参考までに、このワークスペースのフック配線（2026-08-24時点）を整理すると、<code>PreToolUse</code>では<code>gateguard-fact-force.ts</code>（Edit|Write|MultiEdit）と<code>agent-model-gate.ts</code>（Agent）が、<code>PostToolUse</code>（Write|Edit）と<code>TeammateIdle</code>では<code>post-write-lifecycle-check.ts</code>が動作し、<code>audit.ts</code>はタスク完了時点（<code>TaskCompleted</code>）で実行される。</p>
   <div class="warn">Claude Desktop App のフック実行は断続的に観察されているため、実際のイベントと監査結果を確認する。この workspace の Codex は信頼済み設定で <code>SessionStart</code> と <code>UserPromptSubmit</code> に対応する。他のゲートはプラットフォームと設定に依存するため CODEX.md と実行ログを確認し、必要な検査を行う。</div>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">

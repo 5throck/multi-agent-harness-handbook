@@ -68,7 +68,7 @@
     <li>このファイルが公開する <strong>スキーマ・インターフェース・型</strong> は何か</li>
     <li>ユーザーの指示はこの作業に <strong>スコープ制約</strong> を課しているか</li>
   </ul>
-  <p>調査が終わると <code>[GATEGUARD] Pre-edit investigation complete</code> ブロックにリスク度と推奨を構造化して出力する。動作モードは二つ — <strong>askモード</strong>(Claudeのデフォルト)はエージェントが調査結果を提示するまで進行を保留し、<strong>denyモード</strong>(Geminiのデフォルト、Claudeは <code>--mode deny</code> で選択)は終了コード2で編集自体をハードブロックする。セッション状態は <code>.gateguard-state/</code> にPIDキーのJSONで残り、フックプロセスの再起動にも耐える。<code>memory/</code>、<code>CHANGELOG.md</code> などの安全パスは免除だ。</p>
+  <p>調査が終わると <code>[GATEGUARD] Pre-edit investigation complete</code> ブロックにリスク度と推奨を構造化して出力する。動作モードは二つ — <strong>askモード</strong>(Claudeのデフォルト)はエージェントが調査結果を提示するまで進行を保留し、<strong>denyモード</strong>(Geminiのデフォルト、Claudeは <code>--mode deny</code> で選択)は終了コード2で編集自体をハードブロックする。状態は呼び出し単位(per-invocation)でのみ保持され、呼び出しをまたぐ状態はない(Phase 3のPIDキー永続化 <code>.gateguard-state/</code> はv1.3.0で撤回された — 下のPhase 3の注記を参照)。<code>memory/</code>、<code>CHANGELOG.md</code> などの安全パスは免除だ。</p>
   <div class="note">
     GateGuardの核心的洞察は「エージェントのミスの大半は調査不足から来る」というものだ。編集前に誰がこのファイルを使っているか確認するだけで、スキーマを壊す編集のかなりの部分が事前に filtering される。ルール違反を不可能にするのではなく、<strong>きちんと考えないまま進むこと</strong> を不可能にする仕掛けだ。
   </div>
@@ -78,7 +78,7 @@
   <ul>
     <li><strong>Phase 1 — コアインフラ(P0)</strong>: 3層モデルの確立、GateGuardのフック+プロンプト+スキル実装、エージェント/スキルフロントマターのJSONスキーマ、プロンプト防御の基準線(エンコーディング警戒・濫用パターン検知)、CONSTITUTION §11の新設</li>
     <li><strong>Phase 2 — 強化(P1)</strong>: コマンドフロントマタースキーマ、GateGuard <code>--mode ask|deny</code> の設定化、Gemini <code>AfterTool</code> 連携(<code>post-write-lifecycle-check.ts</code>)、フック信頼性のサブプロセス単体テスト</li>
-    <li><strong>Phase 3 — 成熟(P2)</strong>: PIDキー状態の永続化(<code>.gateguard-state/</code>)、audit.tsの自動エンコーディング警戒(CRLF・ホモグリフ・ゼロ幅文字)、<code>GOVERNED_CONFIG_PATHS</code> による <code>CLAUDE.md</code>・<code>CONSTITUTION.md</code>・<code>package.json</code> など高価値設定ファイルの編集ゲーティング</li>
+    <li><strong>Phase 3 — 成熟(P2)</strong>: PIDキー状態の永続化(<code>.gateguard-state/</code> — Phase 3で導入後v1.3.0で撤回、現在は呼び出し単位の状態のみ)、audit.tsの自動エンコーディング警戒(CRLF・ホモグリフ・ゼロ幅文字)、<code>GOVERNED_CONFIG_PATHS</code> による <code>CLAUDE.md</code>・<code>CONSTITUTION.md</code>・<code>package.json</code> など高価値設定ファイルの編集ゲーティング</li>
   </ul>
   <p>教訓はシンプルだ — ガバナンスもソフトウェアだ。初版で完成を目指さず、コア→強化→成熟の反復で実際のブロック事例を吸収しながら育てる。</p>
 

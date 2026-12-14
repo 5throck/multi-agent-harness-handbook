@@ -105,8 +105,9 @@ git config --global user.email "you@example.com"</pre>
     <li><code>gh auth status</code> 実行時に「Logged in」と表示されることを確認</li>
   </ul>
 
-  <h2 id="s6">6. プロジェクト環境設定（リポジトリのクローン後）</h2>
-  <p><strong>co-develop</strong> および <strong>co-consult</strong> variantを使用する場合:</p>
+  <h2 id="s6">6. プロジェクト環境設定（ワークショップのプロジェクトリポジトリ）</h2>
+  <p>以下のコマンドは<strong>setupリポジトリではなく、ワークショップのプロジェクトリポジトリのルート</strong>で実行します。setupリポジトリには<code>.env.sample</code>がありません。</p>
+  <p><strong>co-develop</strong> および <strong>co-consult</strong> variantを使用する場合 — プロジェクトのルートで:</p>
   <div style="position:relative">
     <pre class="code-block">cp .env.sample .env
 # .envファイルを開いて必要な値を入力してください</pre>
@@ -117,17 +118,17 @@ git config --global user.email "you@example.com"</pre>
     <li>必要なAPIキー / 設定値の入力完了</li>
   </ul>
 
-  <p><strong>co-develop</strong> Pythonプロジェクト — <strong>uv</strong> を使用（必須）:</p>
+  <p><strong>co-consult</strong> variantのPython依存関係 — <strong>uv</strong> を使用:</p>
   <div style="position:relative">
-    <pre class="code-block">uv sync          # pyproject.tomlに基づく依存関係のインストール
-# または requirements.txt を使用する場合:
-uv pip install -r requirements.txt</pre>
+    <pre class="code-block">uv venv                                       # プロジェクトのルートに .venv を作成
+uv pip install -r python/requirements.txt</pre>
     <button class="copy-btn">コピー</button>
   </div>
   <ul class="chk-list">
     <li><code>uv</code> がインストールされ、使用可能であることを確認（<code>uv --version</code>）</li>
-    <li><code>uv</code> によるPython依存関係のインストール完了</li>
+    <li><code>uv</code> による <code>python/requirements.txt</code> の依存関係のインストール完了</li>
   </ul>
+  <p><strong>co-develop</strong> にはPythonの依存関係ファイル（<code>python/</code>、<code>requirements.txt</code>、<code>pyproject.toml</code>）がないため、この手順は不要です。</p>
 
   <div class="note"><strong>Docker</strong>は任意です。運営者から別途案内があった場合のみインストールしてください。macOS/Linuxではインストールスクリプトに <code>--docker</code> フラグ、Windowsでは <code>-Docker</code> フラグを追加します。
   <ul class="chk-list" style="margin-top:8px;"><li><em>（任意）</em> Dockerのインストールとデーモンの起動確認</li></ul></div>

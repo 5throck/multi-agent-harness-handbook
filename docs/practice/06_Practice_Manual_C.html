@@ -55,30 +55,30 @@
  <article class="reading">
   <div class="chapter-eyebrow">6장 §1-C</div>
   <h1>6장 §1-C · Codex 중심 상세</h1>
-  <p class="lead">Codex 계열에는 Claude의 서브에이전트와 정확히 같은 개념이 없다. 대신 역할 정의 파일을 읽어 PM이 역할을 순차로 수행하고, 환경과 정책이 허용할 때에만 별도 컨텍스트의 서브에이전트에 위임한다. 이 절은 그 차이를 전제로 역할 정의, 역할 전환, 병렬 위임의 조건, 자동화 범위를 Codex 범위에서 정리한다.</p>
+  <p class="lead">Codex 계열에는 Claude의 서브에이전트와 정확히 같은 개념이 없다. 대신 역할 정의 파일을 읽어 PM이 역할을 순차로 수행하고, 별도 컨텍스트의 서브에이전트는 없으므로 병렬은 세션 간(창·터미널, worktree)으로만 가능하다. 이 절은 그 차이를 전제로 역할 정의, 역할 전환, 세션 간 병렬의 조건, 자동화 범위를 Codex 범위에서 정리한다.</p>
   <p class="source-line">출처: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
     <div class="kp-title">이 절에서 다루는 것</div>
     <ul>
       <li>역할, 입력, 출력, 권한을 함께 남기는 역할 정의 파일이 무엇을 정하는지</li>
-      <li>PM이 한 세션에서 역할을 순차로 바꾸는 방식과, 별도 컨텍스트 위임이 허용되는 조건</li>
+      <li>PM이 한 세션에서 역할을 순차로 바꾸는 방식과, 세션 간 병렬이 가능한 조건</li>
       <li>창을 나눠 세션을 병렬로 돌릴 때 branch·index가 공유되어 생기는 충돌과 worktree 분리 이유</li>
       <li>SessionStart·UserPromptSubmit 훅이 발화하는 조건과, 나머지 게이트를 직접 확인해야 하는 판단</li>
     </ul>
   </div>
 
-  <div class="warning-box">Codex는 별도 컨텍스트의 서브에이전트를 지원한다. 이 실습은 역할 정의를 읽고 순차적으로 수행하는 대안도 보여준다. 사용 가능한 기능과 역할 호출 방식은 현재 환경과 저장소 정책을 확인한다.</div>
+  <div class="warning-box">Codex에는 별도 컨텍스트의 서브에이전트가 없다. 역할 정의 파일을 읽고 순차로 수행하며, 병렬은 세션 간(창·터미널, worktree)으로만 가능하다. 사용 가능한 기능과 역할 호출 방식은 현재 환경과 저장소 정책을 확인한다.</div>
 
   <hr>
 
   <!-- ── 섹션 1 ── -->
   <h2 id="section-1">1. 역할 정의하기</h2>
 
-  <p>역할 정의 파일은 역할, 입력, 출력과 권한을 명확히 한다. PM은 지침과 환경에 따라 이를 직접 읽거나 적절한 서브에이전트에 전달할 수 있다.</p>
+  <p>역할 정의 파일은 역할, 입력, 출력과 권한을 명확히 한다. PM은 이 파일을 직접 읽고 그 역할을 수행한다.</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> agents/&lt;name&gt;.md — 읽기 전용 역할 컨텍스트</h3>
-    <p>역할 정의 파일은 역할, 입력, 출력과 권한을 명확히 한다. PM은 지침과 환경에 따라 이를 직접 읽거나 적절한 서브에이전트에 전달할 수 있다.</p>
+    <p>역할 정의 파일은 역할, 입력, 출력과 권한을 명확히 한다. PM은 이 파일을 직접 읽고 그 역할을 수행한다.</p>
     <div style="position:relative">
   <pre class="code-block">agents/reviewer.md 내용 (Claude용과 동일한 형식일 수 있음):
 ---
@@ -126,11 +126,11 @@ description: 텍스트 파일의 오탈자와
   <!-- ── 섹션 2 ── -->
   <h2 id="section-2">2. 역할 수행/전환하기</h2>
 
-  <p>순차적 역할 전환은 한 세션에서 작업을 처리하는 한 방법이다. 현재 Codex에서는 환경과 정책이 허용하면 별도 컨텍스트의 서브에이전트를 사용할 수도 있다.</p>
+  <p>순차적 역할 전환은 Codex에서 한 세션의 작업을 처리하는 유일한 방법이다. 별도 컨텍스트의 서브에이전트가 없으므로 병렬은 세션 간(창·터미널, worktree)으로만 가능하다.</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — PM의 순차 역할 전환</h3>
-    <p>이 예에서는 PM이 정의 파일을 읽고 역할을 순차 수행한다. Codex는 환경과 정책이 허용하면 독립된 컨텍스트의 서브에이전트에 병렬 위임할 수도 있다.</p>
+    <p>이 예에서는 PM이 정의 파일을 읽고 역할을 순차 수행한다. Codex는 서브에이전트에 위임할 수 없으므로, 병렬이 필요하면 창이나 터미널을 나눠 세션을 병렬로 돌린다.</p>
     <div style="position:relative">
   <pre class="code-block">사용자: "src/auth/login.ts의 세션 만료
 처리 로직을 검토하고, 버그가 있으면
@@ -151,16 +151,16 @@ PM 내부 진행 (한 세션 안에서 순차):
     <p>Codex Desktop App과 완전히 같은 순차 역할 전환 방식이다. 터미널에서 자연어로 요청하면 동일한 방식으로 PM이 역할을 갈아입으며 작업한다.</p>
   </div>
 
-  <div class="warning-box">순차적 역할 전환은 한 세션에서 작업을 처리하는 한 방법이다. 현재 Codex에서는 환경과 정책이 허용하면 별도 컨텍스트의 서브에이전트를 사용할 수도 있다.</div>
+  <div class="warning-box">순차적 역할 전환은 Codex에서 한 세션의 작업을 처리하는 유일한 방법이다. 별도 컨텍스트의 서브에이전트가 없으므로 병렬은 세션 간(창·터미널, worktree)으로만 가능하다.</div>
 
   <hr>
 
   <!-- ── 섹션 3 ── -->
   <h2 id="section-3">3. 병렬 실행</h2>
 
-  <p>병렬 위임은 환경과 도구에서 지원될 때 사용할 수 있다. 각 작업의 쓰기 범위와 공용 상태를 분리하고 프로젝트 정책을 따른다.</p>
+  <p>Codex의 병렬은 세션 간(창·터미널, worktree)으로만 가능하다. 각 작업의 쓰기 범위와 공용 상태를 분리하고 프로젝트 정책을 따른다.</p>
 
-  <div class="warning-box">병렬 위임은 환경과 도구에서 지원될 때 사용할 수 있다. 각 작업의 쓰기 범위와 공용 상태를 분리하고 프로젝트 정책을 따른다.</div>
+  <div class="warning-box">Codex의 병렬은 세션 간(창·터미널, worktree)으로만 가능하다. 각 작업의 쓰기 범위와 공용 상태를 분리하고 프로젝트 정책을 따른다.</div>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — 여러 창으로 세션 간 병렬</h3>
@@ -178,8 +178,8 @@ PM 내부 진행 (한 세션 안에서 순차):
     <tbody>
       <tr>
         <td>병렬 실행 단위</td>
-        <td>환경과 정책이 허용하면 세션 내 서브에이전트 병렬 위임 또는 별도 창의 세션을 사용할 수 있다.</td>
-        <td>환경과 정책이 허용하면 세션 내 서브에이전트 병렬 위임 또는 별도 터미널의 세션을 사용할 수 있다.</td>
+        <td>세션 내 서브에이전트 병렬 위임은 없다. 별도 창의 세션 간 병렬만 사용할 수 있다.</td>
+        <td>세션 내 서브에이전트 병렬 위임은 없다. 별도 터미널의 세션 간 병렬만 사용할 수 있다.</td>
       </tr>
     </tbody>
   </table>

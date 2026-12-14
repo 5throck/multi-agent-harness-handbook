@@ -68,7 +68,7 @@
     <li>이 파일이 내보내는 <strong>스키마·인터페이스·타입</strong>은 무엇인가</li>
     <li>사용자 지시가 이 작업에 <strong>범위 제약</strong>을 걸고 있는가</li>
   </ul>
-  <p>조사가 끝나면 <code>[GATEGUARD] Pre-edit investigation complete</code> 블록에 위험도와 권고를 구조화해 출력한다. 동작 모드는 둘이다 — <strong>ask 모드</strong>(Claude 기본)는 에이전트가 조사 결과를 제시할 때까지 진행을 유예하고, <strong>deny 모드</strong>(Gemini 기본, Claude는 <code>--mode deny</code>로 선택)는 종료 코드 2로 편집 자체를 하드 차단한다. 세션 상태는 <code>.gateguard-state/</code>에 PID 키 JSON으로 남아 훅 프로세스가 재시작돼도 유지된다. <code>memory/</code>, <code>CHANGELOG.md</code> 같은 안전 경로는 면제다.</p>
+  <p>조사가 끝나면 <code>[GATEGUARD] Pre-edit investigation complete</code> 블록에 위험도와 권고를 구조화해 출력한다. 동작 모드는 둘이다 — <strong>ask 모드</strong>(Claude 기본)는 에이전트가 조사 결과를 제시할 때까지 진행을 유예하고, <strong>deny 모드</strong>(Gemini 기본, Claude는 <code>--mode deny</code>로 선택)는 종료 코드 2로 편집 자체를 하드 차단한다. 상태는 호출 단위(per-invocation)로만 유지되며, 교차 호출 상태는 없다(Phase 3의 PID 키 영속화는 v1.3.0에서 철회됐다 — 아래 Phase 3 각주 참조). <code>memory/</code>, <code>CHANGELOG.md</code> 같은 안전 경로는 면제다.</p>
   <div class="note">
     GateGuard의 핵심 통찰은 "에이전트의 실수 대부분은 조사 부족에서 온다"는 것이다. 파일을 고치기 전에 누가 이 파일을 쓰는지만 확인해도, 스키마를 깨뜨리는 편집의 상당수가 사전에 걸러진다. 규칙을 어기지 못하게 막는 게 아니라, <strong>제대로 생각하지 못하게 두지 않는</strong> 장치다.
   </div>
@@ -78,7 +78,7 @@
   <ul>
     <li><strong>Phase 1 — 코어 인프라(P0)</strong>: 3계층 모델 정립, GateGuard 훅+프롬프트+스킬 구현, 에이전트/스킬 프론트매터 JSON 스키마, 프롬프트 방어 기선(인코딩 경계·남용 패턴 감지), CONSTITUTION §11 신설</li>
     <li><strong>Phase 2 — 강화(P1)</strong>: 커맨드 프론트매터 스키마, GateGuard <code>--mode ask|deny</code> 설정화, Gemini <code>AfterTool</code> 연동(<code>post-write-lifecycle-check.ts</code>), 훅 신뢰성 서브프로세스 단위 테스트</li>
-    <li><strong>Phase 3 — 성숙(P2)</strong>: PID 키 상태 영속화(<code>.gateguard-state/</code>), audit.ts의 자동 인코딩 경계(CRLF·호몰글리프·제로폭 문자), <code>GOVERNED_CONFIG_PATHS</code>로 <code>CLAUDE.md</code>·<code>CONSTITUTION.md</code>·<code>package.json</code> 등 고가치 설정 파일 편집 게이팅</li>
+    <li><strong>Phase 3 — 성숙(P2)</strong>: PID 키 상태 영속화(<code>.gateguard-state/</code> — Phase 3에서 도입 후 v1.3.0에서 철회, 현재는 호출 단위 상태만 유지), audit.ts의 자동 인코딩 경계(CRLF·호몰글리프·제로폭 문자), <code>GOVERNED_CONFIG_PATHS</code>로 <code>CLAUDE.md</code>·<code>CONSTITUTION.md</code>·<code>package.json</code> 등 고가치 설정 파일 편집 게이팅</li>
   </ul>
   <p>교훈은 단순하다 — 거버넌스도 소프트웨어다. 첫 판에 완성을 목표하지 말고, 코어 → 강화 → 성숙의 반복으로 실제 차단 사례를 흡수하며 키운다.</p>
 

@@ -123,7 +123,7 @@
         <line x1="330" y1="174" x2="330" y2="140" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
       </g>
     </svg>
-  <p class="fig-caption">Figure 13-1. Data from the Process, Governance, and Execution groups comes together in the Graph as one connected body of executable knowledge.</p>
+  <p class="fig-caption">Figure 15-1. Data from the Process, Governance, and Execution groups comes together in the Graph as one connected body of executable knowledge.</p>
   </div>
 
   <p>The layering is explicit too. The AI Workspace owns schemas and contracts (layers L0·L1), the Domain Operating Model defines each domain's operating principles on top of them, a Template (<code>templates/co-*/</code>) packages exactly one domain, and a Project (L3) instantiates it for real work. This is how the L0→L1→L2→L3 hierarchy from Chapter 7 and the Domain Operating Model nest into each other.</p>
@@ -181,7 +181,7 @@ stages:
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">co-deck example — boundaries do not line up neatly with phase</text>
       </g>
     </svg>
-  <p class="fig-caption">Figure 13-2. phase is the PM execution order common to every variant; stage is the domain workflow that differs per variant — the two axes are independent.</p>
+  <p class="fig-caption">Figure 15-2. phase is the PM execution order common to every variant; stage is the domain workflow that differs per variant — the two axes are independent.</p>
   </div>
 
   <h3>Machine first, human refinement</h3>
@@ -253,10 +253,10 @@ gates:
         <text x="505" y="100" text-anchor="middle" font-size="9" fill="var(--text-dim)">"2026-09-20 verdict: proceed"</text>
       </g>
     </svg>
-  <p class="fig-caption">Figure 13-3. A gate is the declaration of a rule that must be passed; a decision record is the trace of the verdict actually made.</p>
+  <p class="fig-caption">Figure 15-3. A gate is the declaration of a rule that must be passed; a decision record is the trace of the verdict actually made.</p>
   </div>
 
-  <p>With this migration, the prose <code>quality_gates</code> field was removed entirely from the procedures of the nine governed templates: quality criteria stopped being scattered sentences and became data with a name, a decider, inputs, and outcomes.</p>
+  <p>With this migration, the prose <code>quality_gates</code> field was removed entirely from the procedures of eight of the nine governed templates. In co-deck it remains in two active procedures (<code>lecture-deck-production</code>, <code>slidedata-derived-doc-sync</code>): quality criteria stopped being scattered sentences and became data with a name, a decider, inputs, and outcomes.</p>
 
   <h2 id="s5">Graph — the Domain Execution Graph</h2>
   <p>The fourth group is the relationship layer. The skill relationship graph (<code>docs/skill-graph.json</code>) you met in Reference C is a projection regenerated from source files at every <code>/sync</code> — never a primary store. The Domain Execution Graph is a <strong>vocabulary profile</strong> layered on top of it: the graph gains a <code>graph_profile: "deg/v2"</code> marker plus new node and edge types.</p>

@@ -105,8 +105,9 @@ git config --global user.email "you@example.com"</pre>
     <li><code>gh auth status</code> 실행 시 "Logged in" 표시 확인</li>
   </ul>
 
-  <h2 id="s6">6. 프로젝트 환경 설정 (저장소 클론 후)</h2>
-  <p><strong>co-develop</strong> 및 <strong>co-consult</strong> variant 사용 시:</p>
+  <h2 id="s6">6. 프로젝트 환경 설정 (워크숍 프로젝트 저장소 기준)</h2>
+  <p>아래 명령은 <strong>setup 저장소가 아니라 워크숍 프로젝트 저장소의 루트</strong>에서 실행하세요. setup 저장소에는 <code>.env.sample</code>이 없습니다.</p>
+  <p><strong>co-develop</strong> 및 <strong>co-consult</strong> variant 사용 시 — 프로젝트 루트에서:</p>
   <div style="position:relative">
     <pre class="code-block">cp .env.sample .env
 # .env 파일을 열어 필요한 값을 채워 넣으세요</pre>
@@ -117,17 +118,17 @@ git config --global user.email "you@example.com"</pre>
     <li>필요한 API Key / 설정값 입력 완료</li>
   </ul>
 
-  <p><strong>co-develop</strong> Python 프로젝트 — <strong>uv</strong> 사용 (필수):</p>
+  <p><strong>co-consult</strong> variant의 Python 의존성 — <strong>uv</strong> 사용:</p>
   <div style="position:relative">
-    <pre class="code-block">uv sync          # pyproject.toml 기반 의존성 설치
-# 또는 requirements.txt를 사용하는 경우:
-uv pip install -r requirements.txt</pre>
+    <pre class="code-block">uv venv                                       # 프로젝트 루트에 .venv 생성
+uv pip install -r python/requirements.txt</pre>
     <button class="copy-btn">복사</button>
   </div>
   <ul class="chk-list">
     <li><code>uv</code> 설치 및 사용 가능 확인 (<code>uv --version</code>)</li>
-    <li><code>uv</code>로 Python 의존성 설치 완료</li>
+    <li><code>uv</code>로 <code>python/requirements.txt</code> 의존성 설치 완료</li>
   </ul>
+  <p><strong>co-develop</strong>에는 Python 의존성 파일(<code>python/</code>·<code>requirements.txt</code>·<code>pyproject.toml</code>)이 없어 이 단계가 필요 없습니다.</p>
 
   <div class="note"><strong>Docker</strong>는 선택 사항이다. 운영자가 별도로 안내하는 경우에만 설치하세요. macOS/Linux는 설치 스크립트에 <code>--docker</code> 플래그, Windows는 <code>-Docker</code> 플래그를 추가한다.
   <ul class="chk-list" style="margin-top:8px;"><li><em>(선택)</em> Docker 설치 및 데몬 실행 확인</li></ul></div>

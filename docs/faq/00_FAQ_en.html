@@ -42,7 +42,7 @@
   <h2 id="setup">Setup & Environment</h2>
 
   <div class="q">I ran the Chapter 6 §2 setup script, but some items show ❌.</div>
-  <p class="faq-answer">Regardless of OS, <code>setup-common.ts</code> re-validates the checklist. On Windows, first confirm you ran the script with <strong>administrator privileges</strong>; on macOS/Linux, check that you didn't forget optional flags like <code>--wezterm</code>/<code>--docker</code>. Installation logs are saved to <code>%USERPROFILE%\workshop-setup-logs\</code> on Windows.</p>
+  <p class="faq-answer">Regardless of OS, <code>setup-common.ts</code> re-validates the checklist. On Windows, first confirm you ran the script with <strong>administrator privileges</strong>; on macOS/Linux, check that you didn't forget the install script's optional flags (<code>--wezterm</code>/<code>--docker</code>). Installation logs are saved to <code>%USERPROFILE%\workshop-setup-logs\</code> on Windows.</p>
   <span class="see">Details: <a href="../practice/06_Practice_Examples_A_en.html#setup">Chapter 6 §2-A Setup</a></span>
 
   <div class="q">I'm trying to install the Antigravity CLI globally via npm, but it doesn't work.</div>
@@ -116,7 +116,7 @@
     <span class="see">Details: <a href="../intro/08_Intro_Advanced_Roadmap_en.html#variant-deploy">Chapter 10 §5 Advanced Roadmap</a></span></p>
 
   <div class="q">Creating a new variant fails <code>agent:verify</code> validation or <code>validate-templates</code>.</div>
-  <p class="faq-answer">The most common cause is a failure to maintain **symmetry** between agent declarations. For example, if the <code>researcher</code> agent's <code>handoff_to</code> lists <code>writer</code>, then the <code>writer</code> agent's <code>handoff_from</code> must also define <code>researcher</code> as a matching pair. Also check for JSON syntax errors in <code>variant.json</code> or missing required fields (such as the agent list).</p>
+  <p class="faq-answer">The most common cause is a <strong>dangling handoff reference</strong> — a handoff pointing at an agent that does not exist. For example, if the <code>researcher</code> agent's <code>handoff_to</code> lists <code>writer</code> but no agent file by that name exists, the reference check fails. The symmetry rule (matching <code>handoff_to</code> with a reciprocal <code>handoff_from</code>) is a recommendation, not an automated check, so it is worth aligning the pair when you tidy up declarations. Also check for JSON syntax errors in <code>variant.json</code> or missing required fields (such as the agent list).</p>
   <span class="see">Details: <a href="../variant-advanced/13_VariantAdvanced_Chapter_en.html">Chapter 13 §Creating a New Variant</a></span>
 
   <div class="q">How do you verify that an agent team you designed and built yourself consistently performs at the intended quality in production?</div>
@@ -126,8 +126,8 @@
   <h2 id="cost">Cost & Performance</h2>
 
   <div class="q">How much does running a multi-agent team cost in tokens?</div>
-  <p class="faq-answer">Cost is determined by the number of agents × each agent's model tier × execution frequency. The model tiering (<code>tier: high/medium/low</code>) described in Chapter 7 is the key cost-control mechanism. For example, running all 10 agents of the co-consult variant on high can consume tens of thousands of tokens in a single session, but lowering the actual implementation roles to medium/low can cut costs by 40-60%. Claude Code's <code>/cost</code> command lets you check cumulative token usage for the current session in real time.</p>
-  <span class="see">Details: <a href="../intro/05_Intro_Chapter_en.html#s3">Chapter 7 §Templates and the 13 Variants</a></span>
+  <p class="faq-answer">Cost is determined by the number of agents × each agent's model tier × execution frequency. The model tiering (<code>tier: high/medium/low</code>) described in Chapter 7 is the key cost-control mechanism. For example, running all 12 agents of the co-consult variant on high can consume tens of thousands of tokens in a single session, but lowering the actual implementation roles to medium/low can cut costs by 40-60%. Claude Code's <code>/cost</code> command lets you check cumulative token usage for the current session in real time.</p>
+  <span class="see">Details: <a href="../intro/05_Intro_Chapter_en.html#s3">Chapter 7 §Templates and the 16 Variants</a></span>
 
   <div class="q">Agent responses suddenly become slow or time out.</div>
   <p class="faq-answer">When the context window fills up, model processing speed drops sharply. Claude Code lets you compress conversation length with the <code>/compact</code> command. Also, when running multiple agents in parallel, API requests can queue up and cause delays — in this case, switch to sequential execution or lower your WIP limit to reduce the number of concurrent runs.</p>
@@ -135,7 +135,7 @@
 
   <div class="q">Running a multi-agent loop or long workflow costs too many API tokens. How do I optimize it?</div>
   <p class="faq-answer">First, assign distinct **model tiers** per agent role. Use medium/low models for simple file writes or test execution, and reserve high-tier models for overall flow control or comprehensive design — this alone can cut costs by 40% or more. Second, keep the conversation context stable so prompt caching works — avoid changing the system prompt and maintain a continuous session. Third, set clear hard limits, such as <code>Max Turns</code>, so the conversation between the orchestrator and specialists doesn't spin indefinitely.</p>
-  <span class="see">Details: <a href="../intro/05_Intro_Chapter_en.html#s3">Chapter 7 §Templates and the 13 Variants</a></span>
+  <span class="see">Details: <a href="../intro/05_Intro_Chapter_en.html#s3">Chapter 7 §Templates and the 16 Variants</a></span>
 
   <h2 id="platform">Platform-Specific Issues</h2>
 

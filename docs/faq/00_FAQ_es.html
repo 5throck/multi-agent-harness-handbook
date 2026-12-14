@@ -42,7 +42,7 @@
   <h2 id="setup">Configuración y Entorno</h2>
 
   <div class="q">Ejecuté el script de configuración del Capítulo 6 §2, pero algunos elementos muestran ❌.</div>
-  <p class="faq-answer">Independientemente del sistema operativo, <code>setup-common.ts</code> revalida la lista de verificación. En Windows, primero confirme que ejecutó el script con <strong>privilegios de administrador</strong>; en macOS/Linux, verifique que no olvidó opciones opcionales como <code>--wezterm</code>/<code>--docker</code>. Los registros de instalación se guardan en <code>%USERPROFILE%\workshop-setup-logs\</code> en Windows.</p>
+  <p class="faq-answer">Independientemente del sistema operativo, <code>setup-common.ts</code> revalida la lista de verificación. En Windows, primero confirme que ejecutó el script con <strong>privilegios de administrador</strong>; en macOS/Linux, verifique que no olvidó las opciones opcionales del script de instalación (<code>--wezterm</code>/<code>--docker</code>). Los registros de instalación se guardan en <code>%USERPROFILE%\workshop-setup-logs\</code> en Windows.</p>
   <span class="see">Detalles: <a href="../practice/06_Practice_Examples_A_es.html#setup">Capítulo 6 §2-A Configuración</a></span>
 
   <div class="q">Estoy intentando instalar Antigravity CLI globalmente mediante npm, pero no funciona.</div>
@@ -116,7 +116,7 @@
     <span class="see">Detalles: <a href="../intro/08_Intro_Advanced_Roadmap_es.html#variant-deploy">Capítulo 10 §5 Hoja de Ruta Avanzada</a></span></p>
 
   <div class="q">Crear una nueva variante falla la validación de <code>agent:verify</code> o <code>validate-templates</code>.</div>
-  <p class="faq-answer">La causa más común es no mantener la **simetría** entre las declaraciones de agentes. Por ejemplo, si el <code>handoff_to</code> del agente <code>researcher</code> lista <code>writer</code>, entonces el <code>handoff_from</code> del agente <code>writer</code> también debe definir <code>researcher</code> como par correspondiente. También verifique si hay errores de sintaxis JSON en <code>variant.json</code> o campos obligatorios faltantes (como la lista de agentes).</p>
+  <p class="faq-answer">La causa más común es una <strong>referencia handoff colgante (dangling handoff)</strong>, es decir, una referencia a un agente que no existe. Por ejemplo, si el <code>handoff_to</code> del agente <code>researcher</code> lista <code>writer</code> pero no existe ningún archivo de agente con ese nombre, la comprobación de referencias falla. La regla de simetría (emparejar <code>handoff_to</code> con un <code>handoff_from</code> recíproco) es una recomendación, no una comprobación automática, así que conviene alinear el par al ordenar las declaraciones. También verifique si hay errores de sintaxis JSON en <code>variant.json</code> o campos obligatorios faltantes (como la lista de agentes).</p>
   <span class="see">Detalles: <a href="../variant-advanced/13_VariantAdvanced_Chapter_es.html">Capítulo 13 §Crear una Nueva Variante</a></span>
 
   <div class="q">¿Cómo se verifica que un equipo de agentes diseñado y construido por uno mismo consistentemente funcione a la calidad prevista en producción?</div>
@@ -126,8 +126,8 @@
   <h2 id="cost">Costo y Rendimiento</h2>
 
   <div class="q">¿Cuánto cuesta ejecutar un equipo multiagente en tokens?</div>
-  <p class="faq-answer">El costo se determina por la cantidad de agentes × el nivel de modelo de cada agente × la frecuencia de ejecución. La jerarquía de niveles de modelo (<code>tier: high/medium/low</code>) descrita en el Capítulo 7 es el mecanismo clave de control de costos. Por ejemplo, ejecutar los 10 agentes de la variante co-consult en nivel alto puede consumir decenas de miles de tokens en una sola sesión, pero reducir los roles de implementación real a medio/bajo puede recortar los costos entre un 40-60%. El comando <code>/cost</code> de Claude Code permite verificar el uso acumulado de tokens para la sesión actual en tiempo real.</p>
-  <span class="see">Detalles: <a href="../intro/05_Intro_Chapter_es.html#s3">Capítulo 7 §Plantillas y las 13 Variantes</a></span>
+  <p class="faq-answer">El costo se determina por la cantidad de agentes × el nivel de modelo de cada agente × la frecuencia de ejecución. La jerarquía de niveles de modelo (<code>tier: high/medium/low</code>) descrita en el Capítulo 7 es el mecanismo clave de control de costos. Por ejemplo, ejecutar los 12 agentes de la variante co-consult en nivel alto puede consumir decenas de miles de tokens en una sola sesión, pero reducir los roles de implementación real a medio/bajo puede recortar los costos entre un 40-60%. El comando <code>/cost</code> de Claude Code permite verificar el uso acumulado de tokens para la sesión actual en tiempo real.</p>
+  <span class="see">Detalles: <a href="../intro/05_Intro_Chapter_es.html#s3">Capítulo 7 §Plantillas y las 16 Variantes</a></span>
 
   <div class="q">Las respuestas de los agentes de repente se vuelven lentas o agotan el tiempo de espera.</div>
   <p class="faq-answer">Cuando la ventana de contexto se llena, la velocidad de procesamiento del modelo disminuye drásticamente. Claude Code permite comprimir la longitud de la conversación con el comando <code>/compact</code>. Además, al ejecutar múltiples agentes en paralelo, las solicitudes a la API pueden acumularse y causar retrasos — en este caso, cambie a ejecución secuencial o reduzca su límite WIP para disminuir el número de ejecuciones concurrentes.</p>
@@ -135,7 +135,7 @@
 
   <div class="q">Ejecutar un ciclo multiagente o un flujo de trabajo largo consume demasiados tokens de API. ¿Cómo lo optimizo?</div>
   <p class="faq-answer">Primero, asigne **niveles de modelo** distintos por rol de agente. Use modelos medio/bajo para escrituras simples de archivos o ejecución de pruebas, y reserve modelos de nivel alto para el control general del flujo o el diseño integral — esto por sí solo puede reducir los costos en un 40% o más. Segundo, mantenga el contexto de la conversación estable para que funcione el caché de prompts — evite cambiar el prompt del sistema y mantenga una sesión continua. Tercero, establezca límites estrictos claros, como <code>Max Turns</code>, para que la conversación entre el orquestador y los especialistas no gire indefinidamente.</p>
-  <span class="see">Detalles: <a href="../intro/05_Intro_Chapter_es.html#s3">Capítulo 7 §Plantillas y las 13 Variantes</a></span>
+  <span class="see">Detalles: <a href="../intro/05_Intro_Chapter_es.html#s3">Capítulo 7 §Plantillas y las 16 Variantes</a></span>
 
   <h2 id="platform">Problemas Específicos de Plataforma</h2>
 

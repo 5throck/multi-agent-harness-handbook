@@ -104,7 +104,7 @@
   </div>
 
   <div class="note" >
-    This exercise illustrates tool-neutral role specifications and sequential role execution. Codex also supports subagent delegation with separate contexts when the environment and policy permit.
+    This exercise illustrates tool-neutral role specifications and sequential role execution. Codex has no separate-context subagent: it reads role files and performs roles sequentially, and parallelism is possible only across sessions (windows/terminals, worktrees).
   </div>
 
   <div class="warning-box">
@@ -209,6 +209,12 @@ git -C ./setup status --short</pre>
   <div style="position:relative">
   <p>If you reopened the terminal, first change to the cloned <code>setup</code> directory.</p>
   <pre class="code-block">bun setup-common.ts</pre>
+  <button class="copy-btn">Copy</button>
+</div>
+
+  <p>When verification is done, leave the installation repository. Create the practice folder <code>harness-lab/</code> in a working directory outside <code>setup/</code>, not inside it.</p>
+  <div style="position:relative">
+  <pre class="code-block">cd ..</pre>
   <button class="copy-btn">Copy</button>
 </div>
 
@@ -319,6 +325,18 @@ EOF</pre>
             </div>
           </div>
         </li>
+        <li>
+          <div class="step-content">
+            <strong>④ Initialize the Repository and Make the First Commit</strong>
+            <p>P-1 creates worktrees from a commit. <code>git worktree add</code> needs a committed HEAD, so initialize <code>harness-lab/</code> as a Git repository and put the files created above into the first commit. Without a first commit, <code>git rev-parse --verify HEAD</code> fails in P-1.</p>
+            <div style="position:relative">
+              <pre class="code-block">git init
+git add AGENTS.md agents/reviewer.md
+git commit -m "Add role specification"</pre>
+              <button class="copy-btn">Copy</button>
+            </div>
+          </div>
+        </li>
       </ol>
 
       <div class="platform-block codexapp">
@@ -339,7 +357,7 @@ EOF</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                In this example the PM reads <code>agents/reviewer.md</code> as role context for a read-only review. A separate subagent may also be used where the environment and policy permit.
+                In this example the PM reads <code>agents/reviewer.md</code> as role context for a read-only review. Codex has no separate subagent, so the PM performs the review itself.
               </div>
             </div>
           </li>
@@ -374,7 +392,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Using the G-1 role specifications, observe a writer draft followed by a reviewer critique. This example illustrates sequential role switching in one session; Codex may also delegate to subagents with separate contexts when the environment and policy permit.
+        Using the G-1 role specifications, observe a writer draft followed by a reviewer critique. This example illustrates sequential role switching in one session. Codex reads role files and performs roles sequentially; parallelism is possible only across sessions (windows/terminals, worktrees).
       </div>
 
       <div class="note">
@@ -403,7 +421,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">Final output</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">complete</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">This diagram illustrates sequential roles in one session. Separate subagent delegation is also possible in supported environments.</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">This diagram illustrates sequential roles in one session. For parallelism, split the work across sessions.</p>
       </div>
 
       <div class="cmd-list">
@@ -496,13 +514,13 @@ EOF</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                The PM consults <code>agents/writer.md</code> to create <code>draft.txt</code>, then reviews it using <code>agents/reviewer.md</code>. Explicitly wait for the draft before review. Separate subagents may also be used where the environment and policy permit.
+                The PM consults <code>agents/writer.md</code> to create <code>draft.txt</code>, then reviews it using <code>agents/reviewer.md</code>. Explicitly wait for the draft before review. Codex has no separate subagent, so the PM performs both roles sequentially.
               </div>
             </div>
           </li>
         </ol>
         <div class="warning-box">
-          Specify order for dependent work. Independent tasks can be delegated in parallel when the environment and policy permit.
+          Specify order for dependent work. Independent tasks can run in parallel only across sessions (separate windows or terminals).
         </div>
         <div class="tip-box">
           <strong>Verifying the Result</strong> — the chat should show tool calls in this order: reading <code>agents/writer.md</code> → writing draft.txt → reading <code>agents/reviewer.md</code> → review result. After completion, also open <code>harness-lab/draft.txt</code> to confirm the draft was actually saved.
@@ -522,7 +540,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Vary the request and observe role selection and order. Independent reviews may be delegated in parallel when the environment and policy permit.
+        Vary the request and observe role selection and order. Independent reviews can run in parallel only by splitting sessions.
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -584,7 +602,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">Result</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">2x sequential</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">This diagram is a sequential example. Independent reviews may be delegated in parallel when the environment and policy permit.</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">This diagram is a sequential example. Independent reviews run in parallel by splitting sessions.</text>
         </svg>
       </div>
 
@@ -619,7 +637,7 @@ EOF</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                After the draft is ready, review grammar and logic using the reviewer role. Choose sequential execution or permitted parallel delegation.
+                After the draft is ready, review grammar and logic using the reviewer role. Codex runs them sequentially; split sessions when parallelism is needed.
               </div>
             </div>
           </li>
@@ -656,7 +674,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        For two independent drafts, separate sessions are one option. Supported environments can also delegate to subagents in parallel. Avoid conflicting writes to shared files.
+        For two independent drafts, use separate sessions. Codex has no separate-context subagent, so parallelism is possible only across sessions. Avoid conflicting writes to shared files.
       </div>
 
       <div class="cmd-list">
@@ -681,7 +699,7 @@ git worktree list</pre><button class="copy-btn">Copy</button></div>
       </div>
 
       <div class="related-cmds">
-        <strong>See Also:</strong> <a href="06_Practice_Manual_C_en.html#section-3">Ch.6 §1-C Codex Detail — Parallel Delegation and Environment-Specific Alternatives</a>
+        <strong>See Also:</strong> <a href="06_Practice_Manual_C_en.html#section-3">Ch.6 §1-C Codex Detail — Cross-Session Parallelism and Environment-Specific Alternatives</a>
       </div>
 
     </div>

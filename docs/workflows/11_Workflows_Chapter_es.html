@@ -257,8 +257,8 @@
       <strong>② Guión</strong>: Planifica el flujo general del contenido y la estructura de diapositivas.<br>
       <strong>③ Diseño</strong>: Selecciona el diseño visual y el tema.<br>
       <strong>④ Curación de Imágenes + Generación de Diagramas (Fan-out)</strong>: Genera ilustraciones y diagramas <em>simultáneamente</em> para ahorrar tiempo.<br>
-      <strong>⑤⑥⑦ Construir · Medir · Exportar (Pipeline)</strong>: Procesamiento secuencial desde construcción HTML → medición de disposición → exportación PDF.<br>
-      <strong>⑧⑨⑩⑩ Revisión Final (Verificar-Luego-Aplicar)</strong>: Revisión cruzada del PDF completado, luego la <span class="wf-gate">puerta de aprobación humana</span>.
+      <strong>Construir · Medir · Muestra</strong>: Construya el HTML, mida el diseño y cree un PDF de muestra.<br>
+      <strong>Revisión final (verificar y aplicar)</strong>: Revise la muestra y obtenga la aprobación del usuario antes de generar y comprobar el PDF completo.
     </p>
     <svg role="img" aria-label="Workflow case diagram" viewBox="0 0 660 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
       <g font-family="-apple-system,Segoe UI,Noto Sans KR,sans-serif" font-size="10" fill="var(--text)">
@@ -278,12 +278,12 @@
         <line x1="405" y1="46" x2="420" y2="46" stroke="var(--text-dim)" stroke-width="1" marker-end="url(#wfArrow)"/>
         <rect x="425" y="30" width="60" height="32" rx="5" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1"/><text x="455" y="50" text-anchor="middle" font-weight="700" fill="var(--accent)">Construir</text>
         <line x1="485" y1="46" x2="495" y2="46" stroke="var(--text-dim)" stroke-width="1" marker-end="url(#wfArrow)"/>
-        <rect x="500" y="30" width="55" height="32" rx="5" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1"/><text x="527" y="50" text-anchor="middle" font-weight="700" fill="var(--accent)">PDF</text>
+        <rect x="500" y="30" width="55" height="32" rx="5" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1"/><text x="527" y="50" text-anchor="middle" font-weight="700" fill="var(--accent)">Muestra</text>
         <line x1="555" y1="46" x2="570" y2="46" stroke="var(--text-dim)" stroke-width="1" marker-end="url(#wfArrow)"/>
         <rect x="575" y="32" width="50" height="26" rx="13" fill="var(--accent-green)" opacity="0.2" stroke="var(--accent-green)" stroke-width="1.2"/><text x="600" y="50" text-anchor="middle" font-weight="700" fill="var(--accent-green)" font-size="9.5">Humano</text>
       </g>
     </svg>
-    <p style="font-size:13px;color:var(--text-dim)">variante: este es exactamente el pipeline de 11 etapas (Etapa 0-11) de <code>co-deck</code>. Puede experimentarlo directamente con una presentación de globalización de la cocina coreana en el <a href="../variant-practice/08_VariantPractice_Examples_es.html">ejercicio (G-2) del Capítulo 8 §2</a>.</p>
+    <p style="font-size:13px;color:var(--text-dim)">Este diagrama agrupa de forma simplificada las etapas de co-deck. Consulte las definiciones actuales para las etapas reales y la aprobación de muestra antes de generar el PDF completo. <a href="../variant-practice/08_VariantPractice_Examples_es.html">ejercicio del capítulo 8 §2 (G-2)</a>.</p>
   </div>
 
   <!-- Case 4: Issue Triage -->
@@ -364,7 +364,7 @@
       <tr><td>Auditor de Consistencia</td><td><code>agents/auditor.md</code></td><td>Medio</td><td>QA independiente</td><td>Ninguno</td></tr>
       <tr><td>Gestor del Ciclo de Vida</td><td><code>agents/lifecycle-manager.md</code></td><td>Medio</td><td>Gobernanza bajo demanda</td><td>Solo documentos de gobernanza (solo L0)</td></tr>
       <tr><td>Arquitecto de Plantillas</td><td><code>agents/architect.md</code></td><td>Alto</td><td>Fase de diseño</td><td>Ninguno</td></tr>
-      <tr><td>Ingeniero de Automatización</td><td><code>agents/automation-engineer.md</code></td><td>Bajo</td><td>Secuencial</td><td>Scripts de automatización TypeScript (.ts)</td></tr>
+      <tr><td>Ingeniero de Automatización</td><td><code>agents/automation-engineer.md</code></td><td>Medio</td><td>Secuencial</td><td>Scripts de automatización TypeScript (.ts)</td></tr>
       <tr><td>Escritor de Documentación</td><td><code>agents/docs-writer.md</code></td><td><strong>Medio</strong></td><td>Post-diseño</td><td>Solo archivos .md</td></tr>
       <tr><td>Experto en Generación</td><td><code>agents/scaffolding-expert.md</code></td><td>Bajo</td><td>Fase de investigación</td><td>Solo scripts de instalación (post-aprobación)</td></tr>
       <tr><td>Experto en Seguridad y Git</td><td><code>agents/security-expert.md</code></td><td>Medio</td><td>Fase de revisión</td><td>Solo configuración de hooks</td></tr>

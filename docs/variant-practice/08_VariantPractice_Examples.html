@@ -134,10 +134,13 @@
             <strong>연습용 저장소 클론</strong>
             <p>실제 작업 중인 워크스페이스와 절대 겹치지 않는 별도 폴더에 클론한다.</p>
             <div style="position:relative">
-              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo
-cd ai-workspace-standards-demo</pre>
+              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo</pre>
               <button class="copy-btn">복사</button>
             </div>
+            <p>대상 경로가 이미 있거나 복제가 실패하면 중단하고 기존 파일을 보존한다. 복제 성공 후 원격 주소를 확인한 다음 별도 단계에서 이동한다.</p>
+            <div style="position:relative"><pre class="code-block">git -C ai-workspace-standards-demo remote get-url origin</pre><button class="copy-btn">복사</button></div>
+            <p>원격 주소가 <code>https://github.com/5throck/ai-workspace-standards.git</code>과 일치하지 않으면 중단한다.</p>
+            <div style="position:relative"><pre class="code-block">cd ai-workspace-standards-demo</pre><button class="copy-btn">복사</button></div>
           </div>
         </li>
         <li>
@@ -234,7 +237,7 @@ cat docs/reports/*.md   # 산출된 보고서 확인</pre>
     <div class="card-body">
 
       <div class="situation">
-        강의·발표 자료 제작용 variant인 <code>co-deck</code>를 활용해, "한식 세계화 전략"을 주제로 발표용 슬라이드 덱을 자동 생성해본다. <code>co-deck</code>는 Research → Source Verifier(신뢰도 검증) → Storyline → Design → Image Curation + Diagram Generation(병렬) → HTML Build → Layout Measure → PDF Export까지 11단계 파이프라인을 자동화하는 beta variant다. G-1의 co-consult와는 완전히 다른 구조를 가진 베리언트(variant)가 어떻게 다른 형태의 결과물을 만들어내는지 비교해보는 것이 목표다.
+        강의·발표 자료 제작용 variant인 <code>co-deck</code>를 활용해, "한식 세계화 전략"을 주제로 발표용 슬라이드 덱을 자동 생성해본다. <code>co-deck</code>는 Research → Source Verifier(신뢰도 검증) → Storyline → Design → Image Curation + Diagram Generation(병렬) → HTML Build → Layout Measure → PDF Export까지 11단계 파이프라인을 자동화하는 stable variant다. G-1의 co-consult와는 완전히 다른 구조를 가진 베리언트(variant)가 어떻게 다른 형태의 결과물을 만들어내는지 비교해보는 것이 목표다.
       </div>
 
       <div class="cmd-list">
@@ -389,10 +392,10 @@ find . -maxdepth 3 -type f | head -40</pre>
         <code>physical-ai-market-research/agents/</code>와 <code>korean-cuisine-globalization/agents/</code>를 나란히 열어 파일 개수를 세어 보면 차이가 뚜렷하다 — co-consult는 10명의 전문 에이전트로 구성된 Phase 0~6 컨설팅 워크플로우, co-deck은 Research·Design·HTML Build·PDF Export 등을 담당하는 전문 에이전트들로 구성된 11단계 파이프라인이라 에이전트 수와 <code>docs/context.md</code>의 phase 구성이 서로 다르다. "variant 이름과 배지만으로는 짐작하기 어려운 실제 구조 차이"를 스캐폴딩 결과물로 직접 비교해볼 수 있다.
       </div>
       <div class="tip-box">
-        <strong>G-1의 co-consult 산출물을 G-2의 co-deck 입력으로 연결하는 것도 가능하다.</strong> Physical AI 시장조사에서 완성된 마크다운 보고서를 그대로 co-deck에 넘기면, 동일한 내용의 발표자료를 자동 생성할 수 있다. 이것이 컨설팅 파이프라인(co-consult) + 프레젠테이션 파이프라인(co-deck)의 <strong>풀 파이프라인</strong> 연동 방식이다 — 주제 입력 후 약 30~45분이면 발표 가능한 HTML 완성물이 나온다.
+        <strong>G-1의 산출물을 G-2 입력으로 활용할 수 있다.</strong> co-consult 보고서와 출처를 검토한 다음 co-deck 프로젝트에서 <code>deliverables/&lt;project&gt;/research_notes.md</code>를 새로 준비한다. co-deck의 연구·디자인 단계와 사용자 승인 게이트를 거쳐 결과물을 확인한다.
       </div>
       <div class="warning-box">
-        co-deck은 아직 <code>beta</code> variant다 — 7장 §3에서 다룬 바와 같이, 정식 variant보다 구조가 자주 바뀔 수 있으므로 실무 프로젝트보다는 이런 학습·실험 용도로 먼저 접해보는 것을 권장한다.
+        co-deck은 현재 stable variant다. 실제 프로젝트 적용 전 현재 템플릿의 상태와 승인 게이트를 확인한다.
       </div>
 
     </div>

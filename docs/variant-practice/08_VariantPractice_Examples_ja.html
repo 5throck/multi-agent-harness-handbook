@@ -134,10 +134,13 @@
             <strong>演習用リポジトリをクローンする</strong>
             <p>実際に作業中のワークスペースと重複しない別のフォルダにクローンします。</p>
             <div style="position:relative">
-              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo
-cd ai-workspace-standards-demo</pre>
+              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo</pre>
               <button class="copy-btn">Copy</button>
             </div>
+            <p>対象が既に存在する場合やクローンに失敗した場合は中止し、既存ファイルを保持します。成功後、リモートを確認してから別の手順で移動します。</p>
+            <div style="position:relative"><pre class="code-block">git -C ai-workspace-standards-demo remote get-url origin</pre><button class="copy-btn">コピー</button></div>
+            <p>リモートが<code>https://github.com/5throck/ai-workspace-standards.git</code>と一致しない場合は中止します。</p>
+            <div style="position:relative"><pre class="code-block">cd ai-workspace-standards-demo</pre><button class="copy-btn">コピー</button></div>
           </div>
         </li>
         <li>
@@ -234,7 +237,7 @@ find deliverables/reports -type f -name "*.md"</pre>
     <div class="card-body">
 
       <div class="situation">
-        講義/プレゼン資料作成用Variantである<code>co-deck</code>を使用して、「韓国料理グローバル化戦略」をテーマにしたプレゼンテーションスライドデッキを自動生成します。<code>co-deck</code>は11段階パイプライン — Research → Source Verifier（信頼性確認）→ Storyline → Design → Image Curation + Diagram Generation（並列）→ HTML Build → Layout Measure → PDF Export を自動化するベータVariantです。G-1のco-consultとは全く異なる構造のVariantが、どのように異なる種類の納品物を生み出すかを比較することを目指します。
+        講義/プレゼン資料作成用Variantである<code>co-deck</code>を使用して、「韓国料理グローバル化戦略」をテーマにしたプレゼンテーションスライドデッキを自動生成します。<code>co-deck</code>は11段階パイプライン — Research → Source Verifier（信頼性確認）→ Storyline → Design → Image Curation + Diagram Generation（並列）→ HTML Build → Layout Measure → PDF Export を自動化するstable Variantです。G-1のco-consultとは全く異なる構造のVariantが、どのように異なる種類の納品物を生み出すかを比較することを目指します。
       </div>
 
       <div class="cmd-list">
@@ -389,10 +392,10 @@ Time: 15〜20分（約12〜15スライド）</div>
         <code>physical-ai-market-research/agents/</code>と<code>korean-cuisine-globalization/agents/</code>を並べて開き、ファイル数を数えてみてください — 差は歴然です。co-consultは10人の専門エージェントからなるPhase 0〜6のコンサルティングワークフローであり、co-deckはResearch、Design、HTML Build、PDF Exportなどを担当する専門エージェントからなる11段階パイプラインであるため、エージェント数と<code>docs/context.md</code>のフェーズ構成が大きく異なります。Variant名とバッジだけでは推測できない「実際の構造の違い」をスキャフォールドの出力を通じて直接比較できます。
       </div>
       <div class="tip-box">
-        <strong>G-1のco-consultの出力をG-2のco-deckの入力として流し込むことも可能です。</strong>Physical AI市場調査で完成したMarkdownレポートをそのままco-deckに渡すことで、同じ内容のプレゼンテーションデッキを自動生成できます。これがコンサルティングパイプライン（co-consult）とプレゼンテーションパイプライン（co-deck）が<strong>フルパイプライン</strong>として接続される仕組みです — トピック入力からプレゼン可能なHTML納品物まで約30〜45分で完成します。
+        <strong>G-1の成果をG-2の入力に活用できます。</strong> co-consultの報告書と出典を確認し、co-deckプロジェクトで<code>deliverables/&lt;project&gt;/research_notes.md</code>を新規作成します。調査・デザイン工程とユーザー承認ゲートを経て成果を確認します。
       </div>
       <div class="warning-box">
-        co-deckはまだ<code>beta</code>Variantです — 第7章 §3で説明したように、公式Variantよりも構造が変更される頻度が高いため、本番プロジェクトではなく、まずは学習/実験目的で試すことを推奨します。
+        co-deckは現在stable variantです。プロジェクトに適用する前に、現在のテンプレートの状態と承認ゲートを確認します。
       </div>
 
     </div>

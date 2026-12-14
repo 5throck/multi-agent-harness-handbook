@@ -134,10 +134,13 @@
             <strong>Clone a practice repository</strong>
             <p>Clone into a separate folder that never overlaps with the workspace you're actually working in.</p>
             <div style="position:relative">
-              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo
-cd ai-workspace-standards-demo</pre>
+              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo</pre>
               <button class="copy-btn">Copy</button>
             </div>
+            <p>Stop if the destination exists or the clone fails; preserve existing files. After a successful clone, verify its remote before changing directories in a separate step.</p>
+            <div style="position:relative"><pre class="code-block">git -C ai-workspace-standards-demo remote get-url origin</pre><button class="copy-btn">Copy</button></div>
+            <p>Stop if the remote does not match <code>https://github.com/5throck/ai-workspace-standards.git</code>.</p>
+            <div style="position:relative"><pre class="code-block">cd ai-workspace-standards-demo</pre><button class="copy-btn">Copy</button></div>
           </div>
         </li>
         <li>
@@ -234,7 +237,7 @@ find deliverables/reports -type f -name "*.md"</pre>
     <div class="card-body">
 
       <div class="situation">
-        Using <code>co-deck</code>, the variant for producing lecture/presentation material, auto-generate a presentation slide deck on the topic of "Korean Cuisine Globalization Strategy." <code>co-deck</code> is a beta variant that automates an 11-stage pipeline — Research → Source Verifier (reliability check) → Storyline → Design → Image Curation + Diagram Generation (parallel) → HTML Build → Layout Measure → PDF Export. The goal is to compare how a variant with a completely different structure from G-1's co-consult produces a different kind of deliverable.
+        Using <code>co-deck</code>, the variant for producing lecture/presentation material, auto-generate a presentation slide deck on the topic of "Korean Cuisine Globalization Strategy." <code>co-deck</code> is a stable variant that automates an 11-stage pipeline — Research → Source Verifier (reliability check) → Storyline → Design → Image Curation + Diagram Generation (parallel) → HTML Build → Layout Measure → PDF Export. The goal is to compare how a variant with a completely different structure from G-1's co-consult produces a different kind of deliverable.
       </div>
 
       <div class="cmd-list">
@@ -389,10 +392,10 @@ Time: 15–20 minutes (approx. 12–15 slides)</div>
         Open <code>physical-ai-market-research/agents/</code> and <code>korean-cuisine-globalization/agents/</code> side by side and count the files — the difference is stark. co-consult is a Phase 0-6 consulting workflow made up of 10 specialist agents, while co-deck is an 11-stage pipeline made up of specialist agents handling Research, Design, HTML Build, PDF Export, and more — so the agent count and the phase composition in <code>docs/context.md</code> differ substantially. You can directly compare "the real structural differences you couldn't guess from the variant name and badge alone" through the scaffolding output.
       </div>
       <div class="tip-box">
-        <strong>It's also possible to feed G-1's co-consult output into G-2's co-deck as input.</strong> Handing the completed Markdown report from the Physical AI market research straight to co-deck lets it auto-generate a presentation deck with the same content. This is how the consulting pipeline (co-consult) and the presentation pipeline (co-deck) connect as a <strong>full pipeline</strong> — from topic input to a presentation-ready HTML deliverable in about 30–45 minutes.
+        <strong>G-1 output can inform G-2.</strong> Review the co-consult report and its sources, then prepare a new <code>deliverables/&lt;project&gt;/research_notes.md</code> in the co-deck project. Follow the research and design stages and user approval gates before reviewing the result.
       </div>
       <div class="warning-box">
-        co-deck is still a <code>beta</code> variant — as covered in Ch.7 §3, its structure may change more frequently than an official variant, so it's recommended to try it for learning/experimentation purposes first rather than in production projects.
+        co-deck is currently a stable variant. Check the current template status and approval gates before applying it to a project.
       </div>
 
     </div>

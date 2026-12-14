@@ -106,7 +106,7 @@
         <div class="cmd-chips">
           <span class="cmd-chip cmd-chip--label">variant.json</span>
           <span class="cmd-chip cmd-chip--label">README_ko.md</span>
-          <span class="cmd-chip cmd-chip--label">docs/adr/</span>
+          <span class="cmd-chip cmd-chip--label">HERMES.md</span>
         </div>
       </div>
 
@@ -140,9 +140,9 @@
             <rect x="40" y="128" width="9" height="9" rx="2" fill="var(--accent-green)"/>
             <text x="54" y="136" font-size="9" fill="var(--text-dim)">完全なドキュメント</text>
 
-            <text x="40" y="154" font-size="11" fill="var(--text)" font-weight="600">docs/adr/</text>
+            <text x="40" y="154" font-size="11" fill="var(--text)" font-weight="600">HERMES.md</text>
             <rect x="40" y="160" width="9" height="9" rx="2" fill="var(--accent-green)"/>
-            <text x="54" y="168" font-size="9" fill="var(--text-dim)">アーキテクチャ決定記録</text>
+            <text x="54" y="168" font-size="9" fill="var(--text-dim)">Hermes Agentの指示ファイル</text>
 
             <text x="40" y="186" font-size="11" fill="var(--text)" font-weight="600">.claude/ / .gemini/</text>
             <rect x="40" y="192" width="9" height="9" rx="2" fill="var(--accent-green)"/>
@@ -178,15 +178,15 @@
             <!-- File list right -->
             <text x="390" y="90" font-size="11" fill="var(--accent-amber)" font-weight="600">variant.json</text>
             <rect x="390" y="96" width="9" height="9" rx="2" fill="var(--accent-red)"/>
-            <text x="404" y="104" font-size="9" fill="var(--text-dim)">未整備または最小構成</text>
+            <text x="404" y="104" font-size="9" fill="var(--text-dim)">生成されるがTODOフィールドあり</text>
 
             <text x="390" y="122" font-size="11" fill="var(--accent-amber)" font-weight="600">README.md / README_ko.md</text>
             <rect x="390" y="128" width="9" height="9" rx="2" fill="var(--accent-amber)"/>
             <text x="404" y="136" font-size="9" fill="var(--text-dim)">ドラフトまたは未作成</text>
 
-            <text x="390" y="154" font-size="11" fill="var(--accent-amber)" font-weight="600">docs/adr/</text>
+            <text x="390" y="154" font-size="11" fill="var(--accent-amber)" font-weight="600">HERMES.md</text>
             <rect x="390" y="160" width="9" height="9" rx="2" fill="var(--accent-red)"/>
-            <text x="404" y="168" font-size="9" fill="var(--text-dim)">ディレクトリなし</text>
+            <text x="404" y="168" font-size="9" fill="var(--text-dim)">スキャフォールドでは未生成</text>
 
             <text x="390" y="186" font-size="11" fill="var(--text)" font-weight="600">.claude/ / .gemini/</text>
             <rect x="390" y="192" width="9" height="9" rx="2" fill="var(--accent-green)"/>
@@ -211,7 +211,7 @@
         <li>
           <div class="step-content">
             <strong>2つのディレクトリの内容を並べて比較する</strong>
-            <p>公式variantであるco-workと、まだプロトタイプ段階のco-retailのトップレベルのファイル一覧を比較する。</p>
+            <p>公式variantであるco-workと、まだプロトタイプ段階のco-retailのトップレベルのファイル一覧を比較する。以下のコマンドはプロセス置換 <code>&lt;(...)</code> を使うため、bash/Git Bash を前提とする。</p>
             <div style="position:relative">
               <pre class="code-block">diff &lt;(ls templates/co-work/) &lt;(ls Projects/co-retail/)</pre>
               <button class="copy-btn">Copy</button>
@@ -221,9 +221,9 @@
         <li>
           <div class="step-content">
             <strong>公式テンプレートにのみ存在する項目を確認する</strong>
-            <p>通常、<code>variant.json</code>、<code>README.md</code>/<code>README_ko.md</code>、<code>docs/adr/</code>は公式テンプレートには存在するが、Phase Aプロトタイプ段階ではまだ欠落しているか空のままである。まず、公式テンプレート（co-work）側にこれらのファイルが実際に存在することを確認する。</p>
+            <p><code>variant.json</code>は両側に存在するが、Phase A側では<code>TODO:</code>フィールドが残った状態であり、<code>README.md</code>/<code>README_ko.md</code>と<code>HERMES.md</code>は公式テンプレートにはあるがPhase Aのスキャフォールドではまだ生成されない。まず、公式テンプレート（co-work）側にこれらのファイルが実際に存在することを確認する。</p>
             <div style="position:relative">
-              <pre class="code-block">ls templates/co-work/variant.json templates/co-work/README_ko.md templates/co-work/docs/adr/</pre>
+              <pre class="code-block">ls templates/co-work/variant.json templates/co-work/README_ko.md templates/co-work/HERMES.md</pre>
               <button class="copy-btn">Copy</button>
             </div>
             <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;">次に、co-retailプロトタイプのフォルダ一覧を確認し、上記ファイルがまだ存在しないことを確認する。</p>
@@ -236,7 +236,7 @@
       </ol>
 
       <div class="flow-box">
-        <code>variant.json</code>には、variantを公式のスキャフォールディングターゲットとして登録するために必要なメタデータ（version、skill_manifest、script_manifest）が含まれている。Phase Aプロトタイプ段階ではこのファイルが存在しない、あるいは最小限の内容しかないのは正常であり、この差異自体が「まだ昇格されていない」という信号となる。
+        <code>variant.json</code>には、variantを公式のスキャフォールディングターゲットとして登録するために必要なメタデータ（version、skill_manifest、script_manifest）が含まれている。Phase Aのスキャフォールドもこのファイルを生成するが、<code>description</code>や<code>variant_type</code>などは<code>TODO:</code>のまま生成される — この<code>TODO</code>が残っていること自体が「まだ昇格されていない」という信号となる。
       </div>
 
       <div class="tip-box">
@@ -280,12 +280,13 @@
           <div class="step-content">
             <strong>PROMOTION_CHECKLIST.mdの項目を確認する</strong>
             <p>チェックリストには一般に「必須検証スクリプトが通過すること」「プラットフォームパリティが確保されていること」「エージェントのフロントマターが完了していること」などの項目が含まれる。co-retailの場合、第13章§2のPhase A経路で作成した<code>researcher.md</code>と<code>writer.md</code>にすべての必須フィールドが揃っているかを再確認するところから始める。2つのスクリプトは異なる内容をチェックするため、それぞれ別々に実行し結果を個別に確認する。</p>
-            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>① エージェントフロントマター完全性チェック</strong> — name、tier、handoffなどの必須フィールドがすべて入力されていることを確認する。</p>
+            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>① エージェント定義チェック</strong> — <code>bun run agent:verify</code>は<code>agents/</code>の定義と<code>AGENTS.md</code>・<code>docs/context.md</code>のロスターが同期しているかを、<code>bun run validate-agents</code>は必須フィールドとライフサイクルフロントマター（<code>docs/lifecycle/agents/</code>の記録を含む）を検査する。</p>
             <div style="position:relative">
-              <pre class="code-block">bun run agent:verify</pre>
+              <pre class="code-block">bun run agent:verify
+bun run validate-agents</pre>
               <button class="copy-btn">Copy</button>
             </div>
-            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>② スキルマニフェストチェック</strong> — variantが参照するスキルが実際に存在し、5つのプラットフォーム（.claude/.gemini/.agents/.codex/.hermes）に均等にデプロイされていることを確認する。</p>
+            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>② スキルチェック</strong> — スキルの<code>SKILL.md</code>フロントマターの必須フィールドとガバナンス記録（<code>docs/lifecycle/skills/</code>）を検査する。5つのプラットフォーム（<code>.claude</code>/<code>.gemini</code>/<code>.agents</code>/<code>.codex</code>/<code>.hermes</code>）への配備パリティはこのスクリプトではなく<code>validate-templates.ts</code>が検査する。</p>
             <div style="position:relative">
               <pre class="code-block">bun scripts/validate-skills.ts</pre>
               <button class="copy-btn">Copy</button>
@@ -299,11 +300,21 @@
             <div style="position:relative">
               <pre class="code-block">{
   "name": "co-retail",
-  "inherits_common": "1.0.0",
-  "skill_manifest": {
-    "variant_specific": ["campaign-research", "copywriting"]
+  "description": "Retail domain agent team",
+  "status": "beta",
+  "version": "0.1.0",
+  "inherits_common": "templates/common",
+  "lifecycle": {
+    "statusSince": "2026-07-14",
+    "lastTransition": "draft -> beta on 2026-07-14"
   },
-  "script_manifest": []
+  "skill_manifest": {
+    "variant_specific": [
+      { "name": "campaign-research", "used_by_agents": ["researcher"], "phases": [1] },
+      { "name": "copywriting", "used_by_agents": ["writer"], "phases": [3] }
+    ]
+  },
+  "script_manifest": { "local": [] }
 }</pre>
               <button class="copy-btn">Copy</button>
             </div>
@@ -405,13 +416,14 @@
         <li>
           <div class="step-content">
             <strong>プラットフォームパリティを手動で確認する</strong>
-            <p>diffを使用して、<code>.claude/</code>・<code>.gemini/</code>・<code>.agents/</code>・<code>.codex/</code>のcommands/skills/promptsディレクトリ一覧が対応していることを確認する（Claude/Gemini/Antigravity/Codex/Hermesの5プラットフォームパリティ &mdash; Hermesは<code>.hermes/skills/</code>ミラーで参加）。</p>
+            <p>commandsは<code>.claude/commands</code>がSSOTであり、<code>.gemini/commands</code>と<code>.codex/prompts</code>が1:1の名前ミラーである（<code>.agents/</code>にcommandsディレクトリはない）。skillsは<code>.claude/skills</code>を基準に、<code>.gemini/skills</code>・<code>.agents/skills</code>・<code>.codex/skills</code>・<code>.hermes/skills</code>の5つのミラーが対応する必要がある。以下のコマンドはプロセス置換 <code>&lt;(...)</code> を使うため、bash/Git Bash を前提とする。</p>
             <div style="position:relative">
               <pre class="code-block">diff &lt;(ls templates/co-retail/.claude/commands/) &lt;(ls templates/co-retail/.gemini/commands/)
-diff &lt;(ls templates/co-retail/.gemini/commands/) &lt;(ls templates/co-retail/.agents/commands/)
+diff &lt;(ls templates/co-retail/.claude/commands/) &lt;(ls templates/co-retail/.codex/prompts/)
 diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.gemini/skills/)
-diff &lt;(ls templates/co-retail/.gemini/skills/) &lt;(ls templates/co-retail/.agents/skills/)
-diff &lt;(ls templates/co-retail/.agents/skills/) &lt;(ls templates/co-retail/.codex/skills/)</pre>
+diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.agents/skills/)
+diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.codex/skills/)
+diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.hermes/skills/)</pre>
               <button class="copy-btn">Copy</button>
             </div>
           </div>
@@ -429,7 +441,7 @@ diff &lt;(ls templates/co-retail/.agents/skills/) &lt;(ls templates/co-retail/.c
       </ol>
 
       <div class="flow-box">
-        パイプラインのreconcileステップは、共通ファイル（L0/common）と同一のファイルを<code>Projects/co-retail/</code>から削除することで重複を除去する。ただし、スキルディレクトリは意図的にこのreconcileステップから除外されているため、昇格後に<code>.claude/skills/</code>と<code>.gemini/skills/</code>にスキルが引き続き残っていることを別途確認する必要がある。
+        パイプラインのreconcileステップは、共通ファイル（L0/common）と同一のファイルを<code>Projects/co-retail/</code>から削除することで重複を除去する。ただし、国スコープ（country-scoped）スキルはレジストリが管理する共通資産として昇格対象から除外されるため、昇格後に<code>.claude/skills/</code>・<code>.gemini/skills/</code>・<code>.agents/skills/</code>・<code>.codex/skills/</code>・<code>.hermes/skills/</code>にvariant固有のスキルが引き続き残っていることを別途確認する必要がある。
       </div>
 
       <div class="note">

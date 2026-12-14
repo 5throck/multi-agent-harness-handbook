@@ -96,7 +96,7 @@
   <ul>
     <li><code>scripts/ticket.ts</code> で管理され、<code>tickets/governance/</code> にgit追跡ファイルとして保存</li>
     <li><code>kind: manual</code> チケットに <code>not_before</code> 日付を付けると、その日が来るまで <code>list --ready --kind manual</code> に現れない — <strong>熟成(soak)予約</strong></li>
-    <li>状態機械は <code>backlog → waiting → review → done</code></li>
+    <li>状態機械は <code>backlog → waiting → running → review → done</code> であり、<code>failed</code> は失敗の終了状態である(再試行すると <code>waiting</code> に戻り、その回数が <code>attempts</code> に積み上がる)</li>
     <li>セッション開始や週次点検で準備完了チケットが表面化すると、PMは純粋な判断は自ら review→done とし、実装が必要なものは正規のPMゲートウェイへディスパッチする</li>
   </ul>
   <p>「今は決定しない」ということ自体を記録として残す装置だ。忘却ではなく予約だ。</p>

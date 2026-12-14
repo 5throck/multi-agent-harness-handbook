@@ -365,6 +365,7 @@
       <tr><td>Documentation Writer</td><td><code>agents/docs-writer.md</code></td><td><strong>Medium</strong></td><td>설계 이후</td><td>.md 파일만</td></tr>
       <tr><td>Scaffolding Expert</td><td><code>agents/scaffolding-expert.md</code></td><td>Low</td><td>리서치 단계</td><td>설치 스크립트만 (승인 후)</td></tr>
       <tr><td>Security &amp; Git Expert</td><td><code>agents/security-expert.md</code></td><td>Medium</td><td>리뷰 단계</td><td>훅 설정만</td></tr>
+      <tr><td>Skill-Graph Analyst</td><td><code>agents/skill-graph-analyst.md</code></td><td>Low</td><td>주간 분석 케이던스</td><td>티켓 발행만 (L0 전용)</td></tr>
     </tbody>
   </table>
   </div>
@@ -402,7 +403,7 @@
     <div class="variant-row"><span class="variant-name">Phase 3</span><span><strong>설계 인계</strong>(variant별) — Architect가 승인된 계획을 실행 에이전트에 인계. 에이전트 간 자율 핸드오프. <em>워크플로우: 오케스트레이터-워커(핸드오프)</em></span></div>
     <div class="variant-row"><span class="variant-name">Phase 4</span><span>실행(전문가 자율) — Automation Engineer가 승인된 계획대로 구현, Docs Writer가 문서 업데이트. <em>워크플로우: 파이프라인(순차 실행)</em></span></div>
     <div class="variant-row"><span class="variant-name">Phase 5</span><span><strong>라이프사이클 종료</strong>(PM 전담) — PM이 변경된 아티팩트의 거버넌스 기록 업데이트. <em>워크플로우: 오케스트레이터 단독(기록)</em></span></div>
-    <div class="variant-row"><span class="variant-name">Phase 6</span><span><strong>품질 보증</strong>(워크스페이스 자율) — Auditor가 <code>qa-gate.ts</code> 자동 실행. 최대 2회 반복 후 PM 에스컬레이션. <em>워크플로우: 검증-후-적용(루프)</em></span></div>
+    <div class="variant-row"><span class="variant-name">Phase 6</span><span><strong>품질 보증</strong>(워크스페이스 자율) — Auditor가 <code>qa-gate.ts</code> 자동 실행. 최대 2회 반복 후 사용자에게 에스컬레이션한다(ADR-0096). <em>워크플로우: 검증-후-적용(루프)</em></span></div>
   </div>
 
   <p>이 7단계 페이즈는 §3의 워크플로우 사례와 직접 대응된다. 예를 들어 "코드 리뷰" 사례의 전체 흐름은 Phase 1~2(분석) → Phase 4(검토 실행) → Phase 6(QA)의 축소판이다. 실무에서 새 워크플로우를 설계할 때 이 페이즈를 염두에 두면 "어디에 인간 게이트를 둘 것인가"와 "병렬 실행이 안전한 단계는 어디인가"를 더 체계적으로 결정할 수 있다.</p>
@@ -418,16 +419,17 @@
       <tr><td>읽기 전용 작업(리서치, 분석, 점검)</td><td>worktree 권장</td></tr>
       <tr><td>동시성 증거가 있는 단일 파일 쓰기</td><td>worktree 권장. 공유 체크아웃에 남을 경우 모든 변경 명령 전에 verify-branch-before-mutate 규율이 필요하다</td></tr>
       <tr><td>PM 부기작업(티켓 이동, memory 로그만 변경, CHANGELOG 항목)</td><td><strong>절대 격리하지 않음</strong> — 공유 체크아웃에 남는다. 스코프 스테이징이 이미 외부 더러움을 제외한다</td></tr>
+      <tr><td>동시성 증거가 없는 단일 파일의 사소한 변경</td><td>공유 체크아웃에서 기존 규율대로 진행</td></tr>
     </tbody>
   </table>
   </div>
-  <p><strong>랜딩 — sync 스킬의 Worktree Landing Variant.</strong> 저장소 트리 밖의 형제 디렉터리로 worktree를 만들고(<code>git worktree add ../&lt;repo&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt; origin/main</code>), 그 안에서 <code>bun install</code>과 모든 쓰기를 수행하며, PR 본문은 <code>$(git rev-parse --git-dir)/sync-pr-body.md</code>에 쓴다 — worktree 안에서는 worktree 전용 git dir로 해석되므로 동시 세션끼리 절대 충돌하지 않는다. 이어서 sync 파이프라인이 worktree 루트에서 커밋·푸시·PR 생성을 수행하고, PR이 열린 뒤 worktree를 제거하며, worktree 경로·브랜치·관찰된 동시성 증거를 작업 보고서에 기록한다.</p>
+  <p><strong>랜딩 — sync 스킬의 Worktree Landing Variant.</strong> 저장소 트리 밖의 형제 디렉터리로 worktree를 만들고(<code>git worktree add ../&lt;repo&gt;-worktrees/&lt;slug&gt; -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt; origin/main</code>), 그 안에서 <code>bun install</code>과 모든 쓰기를 수행하며, PR 본문은 <code>$(git rev-parse --git-dir)/sync-pr-body.md</code>에 쓴다 — worktree 안에서는 worktree 전용 git dir로 해석되므로 동시 세션끼리 절대 충돌하지 않는다. 이어서 sync 파이프라인이 worktree 루트에서 커밋·푸시·PR 생성을 수행하고, PR이 열린 뒤 worktree를 제거하며, worktree 경로·브랜치·관찰된 동시성 증거를 작업 보고서에 기록한다.</p>
   <p><strong>체크아웃 복구 — 5단계 규칙.</strong> 외부 세션이 실행 도중에 공유 트리를 뒤집었을 때:</p>
   <ol>
     <li>강제 복원하지 않는다: <code>git checkout -f</code> 금지, <code>git reset --hard</code> 금지, 다른 세션의 진행 중 브랜치 재지정 금지, 외부 untracked 파일 삭제 금지.</li>
     <li>외부 더러움은 필수 체크아웃을 막을 때만 스태시한다 — 스코프를 정하고 이름을 붙여서(<code>git stash push -m "foreign-&lt;session&gt;-&lt;date&gt;" -- &lt;paths&gt;</code>). 그렇지 않으면 건드리지 않는다.</li>
     <li>외부 커밋은 그대로 둔다: 다른 세션의 브랜치와 커밋은 우리가 리베이스·리셋·삭제할 것이 아니다.</li>
-    <li><code>origin/main</code>에서 다시 분기한다: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;-retry origin/main</code>, 그리고 자기 스테이지 작업을 다시 적용하거나(위 규칙에 따라 worktree로 옮기거나) 한다.</li>
+    <li><code>origin/main</code>에서 다시 분기한다: <code>git fetch origin &amp;&amp; git checkout -b pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;-retry origin/main</code>, 그리고 자기 스테이지 작업을 다시 적용하거나(위 규칙에 따라 worktree로 옮기거나) 한다.</li>
     <li>충돌을 작업 보고서와 세션 메모리 블록에 보고한다: 누가 뒤집었는지, 언제 감지했는지, 무엇을 스태시했는지.</li>
   </ol>
   <div class="note"><strong>새 소식(2026-11):</strong> 세션별 worktree 규약이 채택되었다(T-20261106-010, 설계 <code>2026-11-07-session-worktree-convention-design.md</code>). 훅이나 기계 게이트가 아니라 절차와 보고 의무로 강제된다 — 규약이 공유 체크아웃에 남는 것을 허용하는 곳에서는 기존 규율이 그대로 적용된다.</div>
@@ -570,7 +572,7 @@
 이 장의 워크플로우 사례는 <a href="../practice/06_Practice_Examples_A.html">6장 실습</a>의 D-1(순차 파이프라인), D-2(동적 팀 구성), <a href="../variant-practice/08_VariantPractice_Examples.html">8장 실습</a>의 G-1(co-consult), G-2(co-deck)에서 직접 경험할 수 있다. <a href="../capstone/16_Capstone.html">16장 캡스톤 실습</a>에서는 이 장의 원칙을 바탕으로 "나만의 워크플로우"를 직접 설계한다.
   </div>
 
-  <h2 id="standards-operations">표준 운영 원칙: 얇은 지시, 명확한 소유권, PR 기반 변경</h2><p>AGENTS.md는 전체 규칙을 복제하는 파일이 아니라 얇은 디스패처다. 핵심 금지 사항과 읽을 문서의 포인터만 두고, 상세 거버넌스는 단일 출처 문서로 분리한다. 스킬은 L0 표준, L1 템플릿, L2 variant와 L3 프로젝트의 소유권을 구분한다. L3 프로젝트는 독립적으로 발전하며 상위 템플릿 갱신은 명시적 절차로 적용한다.</p><p>브랜치는 <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 형식으로 만들고, <code>/sync</code>가 만든 변경도 반드시 PR로 검토·CI 검증·병합한다.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 → PR"><title>AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 → PR</text></svg></div><div class="keypoints"><div class="kp-title">체크리스트</div><ul><li>AGENTS.md의 적용 지침과 참조 문서를 확인한다.</li><li>L3 프로젝트는 명시적 절차로 갱신한다.</li><li>PR 검사와 병합은 저장소 정책을 따른다.</li></ul></div>
+  <h2 id="standards-operations">표준 운영 원칙: 얇은 지시, 명확한 소유권, PR 기반 변경</h2><p>AGENTS.md는 전체 규칙을 복제하는 파일이 아니라 얇은 디스패처다. 핵심 금지 사항과 읽을 문서의 포인터만 두고, 상세 거버넌스는 단일 출처 문서로 분리한다. 스킬은 L0 표준, L1 템플릿, L2 variant와 L3 프로젝트의 소유권을 구분한다. L3 프로젝트는 독립적으로 발전하며 상위 템플릿 갱신은 명시적 절차로 적용한다.</p><p>브랜치는 <code>pr/&lt;YYYYMMDD-HHmmss&gt;-&lt;slug&gt;</code> 형식으로 만들고, <code>/sync</code>가 만든 변경도 반드시 PR로 검토·CI 검증·병합한다.</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 → PR"><title>AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 포인터 문서 → L0/L1/L2 소유권 → L3 프로젝트 → PR</text></svg></div><div class="keypoints"><div class="kp-title">체크리스트</div><ul><li>AGENTS.md의 적용 지침과 참조 문서를 확인한다.</li><li>L3 프로젝트는 명시적 절차로 갱신한다.</li><li>PR 검사와 병합은 저장소 정책을 따른다.</li></ul></div>
   <div class="chapter-nav">
     <a href="../intro/08_Intro_Advanced_Roadmap.html" class="prev">
       <div class="dir">← 이전 장</div>

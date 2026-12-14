@@ -41,7 +41,7 @@
   <div class="chapter-eyebrow">Reference C</div>
   <h1>Skill Relationship Graph — Structure and Operations</h1>
   <p class="lead">Once skills number in the dozens, "which skill presupposes what" disappears from organizational memory. This document consolidates the concrete structure of the skill relationship graph introduced in Chapter 10 §2 — data sources, schema, relation vocabulary, generation pipeline, validation, and the operational workflow — into a single chapter.</p>
-  <p class="source-line">Source: ai-workspace-standards ADR-0060 <em>Skill Relationship Graph as Generated Projection</em> (Amendments 1–8) · ADR-0061 <em>Decision Record Standard</em> · <code>scripts/generate-skill-graph.ts</code> v1.7.1</p>
+  <p class="source-line">Source: ai-workspace-standards ADR-0060 <em>Skill Relationship Graph as Generated Projection</em> (Amendments 1–11) · ADR-0061 <em>Decision Record Standard</em> · <code>scripts/generate-skill-graph.ts</code> v2.3.2</p>
 
   <div class="keypoints">
     <div class="kp-title">What this appendix covers</div>
@@ -72,7 +72,7 @@
   <p>The committed graph artifacts are two — machine-readable <code>docs/skill-graph.json</code> and the human-readable relation table <code>docs/skill-graph.md</code>. The top-level JSON structure is <code>{version, nodes[], edges[]}</code>.</p>
   <div style="position:relative">
   <pre class="code-block">{
-  "version": "1.7",
+  "version": 2,
   "nodes": [
     { "id": "handbook", "type": "skill", "layer": "common" },
     { "id": "handbook-reviewer", "type": "agent", "layer": "common" },
@@ -101,7 +101,7 @@
   <p>Nodes carry <code>id</code>, <code>type</code>, and <code>layer</code>. Types include <code>skill</code>, <code>agent</code>, <code>adr</code>, <code>decision</code>, <code>procedure</code>, and <code>output_type</code>; layers are <code>L0</code> (workspace root), <code>common</code> (shared template), <code>variant:&lt;name&gt;</code>, and <code>L3</code> (individual project).</p>
 
   <h2 id="a4-edges">Edge Types in Detail</h2>
-  <p>The full relation vocabulary grown across Amendments 1–8, with direction, symmetry, and source. All edges are <strong>advisory</strong> — they inform routing and planning but never hard-block execution.</p>
+  <p>The full relation vocabulary that appears in the current graph, with direction, symmetry, and source. All edges are <strong>advisory</strong> — they inform routing and planning but never hard-block execution.</p>
   <table>
     <thead><tr><th>Edge</th><th>Meaning</th><th>Direction/Symmetry</th><th>Source</th></tr></thead>
     <tbody>
@@ -115,6 +115,14 @@
       <tr><td><code>supersedes</code></td><td>Document succession (old → new)</td><td>old→new</td><td>document metadata</td></tr>
       <tr><td><code>references</code></td><td>Cross-document citation</td><td>A→B</td><td>backtick references</td></tr>
       <tr><td><code>cites_skill</code></td><td>A decision record cites a skill</td><td>decision→skill</td><td>decision record body</td></tr>
+      <tr><td><code>accountable_for</code></td><td>The RACI accountable agent for a procedure</td><td>agent→procedure</td><td>RACI matrix (<code>raci_matrix</code>)</td></tr>
+      <tr><td><code>step_by_agent</code></td><td>The agent that owns a procedure step</td><td>step→agent</td><td>procedure <code>schema.yaml</code></td></tr>
+      <tr><td><code>step_uses_skill</code></td><td>The skill a procedure step invokes</td><td>step→skill</td><td>procedure <code>schema.yaml</code></td></tr>
+      <tr><td><code>produces</code></td><td>An <code>output_type</code> produced by a procedure or skill</td><td>procedure/skill→output_type</td><td>procedure schema (INV-4 rule)</td></tr>
+      <tr><td><code>in_stage</code></td><td>The stage a procedure belongs to (ADR-0083)</td><td>procedure→stage</td><td>procedure <code>stage</code> field</td></tr>
+      <tr><td><code>stage_follows</code></td><td>Stage execution order (predecessor → successor)</td><td>stage→stage</td><td><code>process/stages.yaml</code></td></tr>
+      <tr><td><code>gated_by</code></td><td>The decision gate a stage must clear</td><td>stage→decision_gate</td><td>decision model (<code>gate.stage</code>)</td></tr>
+      <tr><td><code>decides_on</code></td><td>The <code>output_type</code> a decision gate rules on</td><td>decision_gate→output_type</td><td>decision model (<code>gate.inputs</code>)</td></tr>
     </tbody>
   </table>
   <div class="note">
@@ -133,7 +141,7 @@
   <h2 id="a6-pipeline">Generation Pipeline</h2>
   <p>The graph interlocks with the pipeline at four points.</p>
   <ul>
-    <li><code>scripts/generate-skill-graph.ts</code> — scans sources and produces <code>skill-graph.json</code>/<code>.md</code>. The graph is schema v2 &mdash; node ids are scope-qualified (e.g. <code>skill:co-abap/abap-dev</code>). <code>--scope &lt;name&gt;</code> creates a per-template scoped graph (common + each variant, 15 scopes in total).</li>
+    <li><code>scripts/generate-skill-graph.ts</code> — scans sources and produces <code>skill-graph.json</code>/<code>.md</code>. The graph is schema v2 &mdash; node ids are scope-qualified (e.g. <code>skill:co-abap/abap-dev</code>). <code>--scope &lt;name&gt;</code> creates a per-template scoped graph (root + common + each variant, 18 scopes in total).</li>
     <li><code>scripts/verify-skill-graph.ts</code> — verifies the committed graph against its sources (drift) and invariants.</li>
     <li><code>dev-sync.ts</code> step 4.65 — regenerates and drift-checks all scope graphs on every <code>/sync</code>. Keeping the graph current is baked into the commit flow.</li>
     <li><code>new-project.ts</code> step 7.6 — generates the project's <code>docs/skill-graph.json</code> at scaffold time, without waiting for the first <code>/sync</code>.</li>
@@ -153,7 +161,7 @@
   <ul>
     <li>Presence of required frontmatter in decision records and references into the evidence ledger</li>
     <li>Rule ID format and resolvability of skill references</li>
-    <li><strong>Propagation-coupling rule</strong> — a skill published to L1 must not relate to targets absent from L1. Otherwise every downstream copy grows dangling edges.</li>
+    <li><strong>Propagation-coupling rule</strong> — a skill published to L1 must not relate to targets absent from L1. Otherwise every downstream copy grows dangling edges. This rule is checked by <code>scripts/validate-skills.ts</code>, not <code>scripts/validate-decisions.ts</code>, and a violation is reported as a WARN (it does not block the commit).</li>
   </ul>
   <p>Via <code>supersedes</code> and <code>cites_skill</code> edges, the graph shows "on which skills this decision was made, and which documents it succeeded". It is a structural device preventing relations from accumulating without rationale.</p>
 

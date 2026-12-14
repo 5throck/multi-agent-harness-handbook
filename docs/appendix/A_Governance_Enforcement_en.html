@@ -37,7 +37,7 @@
   <div class="chapter-eyebrow">Reference A</div>
   <h1>Governance Enforcement Layers — How Rules Become Rules</h1>
   <p class="lead">Chapter 3's permission model tells you "what not to do". This document answers the next question — "how are violations reliably prevented?" The workspace applies the same rule across three layers — hook, prompt, and skill — so that when one layer is unavailable, another holds the line.</p>
-  <p class="source-line">Source: ai-workspace-standards CONSTITUTION.md §11 · ECC governance Phase 1–3 designs (docs/designs/ecc-phase*.md) · <code>scripts/hooks/gateguard-fact-force.ts</code> v1.3.0 · <code>scripts/audit.ts</code> v2.46.0</p>
+  <p class="source-line">Source: ai-workspace-standards CONSTITUTION.md §11 · ECC governance Phase 1–3 designs (docs/designs/ecc-phase*.md) · <code>scripts/hooks/gateguard-fact-force.ts</code> v1.3.4 · <code>scripts/audit.ts</code> v2.80.0</p>
 
   <div class="keypoints">
     <div class="kp-title">What this appendix covers</div>
@@ -55,8 +55,8 @@
     <thead><tr><th>Layer</th><th>Means</th><th>Strength</th><th>Coverage</th></tr></thead>
     <tbody>
       <tr><td>1. Hook</td><td>Deterministic scripts (Claude <code>PreToolUse</code>, Gemini <code>BeforeTool</code>)</td><td>Strongest — cannot proceed until the gate passes</td><td>Event and gate support varies by tool. Codex supports SessionStart and UserPromptSubmit in trusted configurations.</td></tr>
-      <tr><td>2. Prompt</td><td>System instructions embedded in <code>CLAUDE.md</code>/<code>GEMINI.md</code>/<code>CODEX.md</code>/<code>HERMES.md</code></td><td>Medium — relies on agent self-compliance</td><td>All five platforms</td></tr>
-      <tr><td>3. Skill</td><td>On-demand manual invocation such as <code>/gateguard</code></td><td>Weakest (optional) — human-initiated</td><td>All five platforms</td></tr>
+      <tr><td>2. Prompt</td><td>System instructions embedded in <code>CLAUDE.md</code>/<code>GEMINI.md</code>/<code>CODEX.md</code>/<code>HERMES.md</code>/<code>AGENTS.md</code></td><td>Medium — relies on agent self-compliance</td><td>All eight surfaces (five families)</td></tr>
+      <tr><td>3. Skill</td><td>On-demand manual invocation such as <code>/gateguard</code></td><td>Weakest (optional) — human-initiated</td><td>All eight surfaces (five families)</td></tr>
     </tbody>
   </table>
   <p>The design intent is clear. The strongest layer, hooks, has uneven platform support — so where hooks are missing, the prompt layer provides minimum defense, and the skill layer leaves a human-driven inspection tool. The failure of one layer is not the failure of the whole.</p>
@@ -86,7 +86,7 @@
   <p>If hooks are the gates of the "editing moment", the validator scripts are the gates of the "commit and sync moment".</p>
   <ul>
     <li><code>scripts/audit.ts</code> — the master workspace standards auditor: structural checks, dead links, encoding vigilance, frontmatter schema validation, spec-registry checks, and more; exits 1 on any FAIL</li>
-    <li><code>scripts/qa-gate.ts</code> — the Phase 6 quality gate: runs audit.ts as step 1 (hard fail), then project tests, documentation consistency, and governance-record deployment verification; any failure halts the pipeline</li>
+    <li><code>scripts/qa-gate.ts</code> — the Phase 6 quality gate: runs audit.ts as step 1 (hard fail), then project tests, documentation consistency, L0↔L1 mirror parity, and <code>variant.json</code> schema validation; any failure halts the pipeline</li>
     <li><code>scripts/validate-agents.ts</code> / <code>validate-skills.ts</code> / <code>validate-templates.ts</code> — validate agent, skill, and template frontmatter and their governance records (<code>docs/lifecycle/</code>)</li>
     <li><code>scripts/verify-adr-governance.ts</code> — detects ADRs accepted without governance-doc references and marker-hash drift against constitution sources (detailed in Reference B)</li>
   </ul>
@@ -103,7 +103,7 @@
   <h2 id="b6-platform">Platform Differences in Enforcement</h2>
   <p>Part of this design's maturity is honestly admitting that the same rule feels different per platform.</p>
   <ul>
-    <li><strong>Claude Code CLI / Gemini CLI</strong> — full hook support; mechanical blocking works. Since 2026-10 this extends to specialist dispatch: <code>scripts/hooks/pm-dispatch-gate.ts</code> intercepts rostered dispatches (the <code>Agent</code> tool on Claude Code, <code>invoke_subagent</code> on Gemini CLI) and, without a fresh PM-role marker (<code>pm-role-bootstrap.ts</code>, 24h TTL), asks for human confirmation on Claude Code or denies with a reason on Gemini CLI.</li>
+    <li><strong>Claude Code CLI / Gemini CLI</strong> — full hook support; mechanical blocking works. Since 2026-10 this extends to specialist dispatch: <code>scripts/hooks/pm-dispatch-gate.ts</code> intercepts rostered dispatches (the <code>Agent</code> tool on Claude Code, <code>invoke_subagent</code> on Gemini CLI) and, without a fresh PM-role marker (<code>pm-role-bootstrap.ts</code>, 7-day TTL with sliding refresh), asks for human confirmation on Claude Code or denies with a reason on Gemini CLI.</li>
     <li><strong>Claude Desktop App</strong> — hooks fire conditionally; the prompt layer is the main line of defense.</li>
     <li><strong>Antigravity</strong> — no hook support; only prompt instructions remain. Ignoring the rule there triggers no mechanical block, but it is recorded as a <strong>governance violation</strong>.</li>
     <li><strong>Codex (CLI · Desktop App)</strong> — historically no hook support: <code>CODEX.md</code> is injected directly as the system prompt, so the prompt layer is the baseline defense. As of 2026-10 Codex CLI gained a hooks surface, and the workspace wires <code>.codex/hooks.json</code> — <code>pm-role-bootstrap.ts</code> on SessionStart and <code>codex-user-prompt-gate.ts</code> on UserPromptSubmit, which mechanically blocks slash-style invocations of rostered specialists from sessions without a fresh PM-role marker. Codex hooks are trust-gated (hash-pinned, skipped until reviewed via <code>/hooks</code>), and the post-write/QA hook suite remains Claude/Gemini-only, so outside that one gate the prompt layer is still the baseline defense. Ignoring the rule there triggers no mechanical block, but likewise it is recorded as a <strong>governance violation</strong>.</li>

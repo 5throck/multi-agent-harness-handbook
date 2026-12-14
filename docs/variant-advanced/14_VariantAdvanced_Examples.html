@@ -106,7 +106,7 @@
         <div class="cmd-chips">
           <span class="cmd-chip cmd-chip--label">variant.json</span>
           <span class="cmd-chip cmd-chip--label">README_ko.md</span>
-          <span class="cmd-chip cmd-chip--label">docs/adr/</span>
+          <span class="cmd-chip cmd-chip--label">HERMES.md</span>
         </div>
       </div>
 
@@ -140,9 +140,9 @@
             <rect x="40" y="128" width="9" height="9" rx="2" fill="var(--accent-green)"/>
             <text x="54" y="136" font-size="9" fill="var(--text-dim)">완전한 문서화</text>
 
-            <text x="40" y="154" font-size="11" fill="var(--text)" font-weight="600">docs/adr/</text>
+            <text x="40" y="154" font-size="11" fill="var(--text)" font-weight="600">HERMES.md</text>
             <rect x="40" y="160" width="9" height="9" rx="2" fill="var(--accent-green)"/>
-            <text x="54" y="168" font-size="9" fill="var(--text-dim)">아키텍처 결정 기록</text>
+            <text x="54" y="168" font-size="9" fill="var(--text-dim)">Hermes Agent 지시 파일</text>
 
             <text x="40" y="186" font-size="11" fill="var(--text)" font-weight="600">.claude/ / .gemini/</text>
             <rect x="40" y="192" width="9" height="9" rx="2" fill="var(--accent-green)"/>
@@ -178,15 +178,15 @@
             <!-- File list right -->
             <text x="390" y="90" font-size="11" fill="var(--accent-amber)" font-weight="600">variant.json</text>
             <rect x="390" y="96" width="9" height="9" rx="2" fill="var(--accent-red)"/>
-            <text x="404" y="104" font-size="9" fill="var(--text-dim)">아직 없거나 최소 구성</text>
+            <text x="404" y="104" font-size="9" fill="var(--text-dim)">생성되지만 TODO 필드가 있음</text>
 
             <text x="390" y="122" font-size="11" fill="var(--accent-amber)" font-weight="600">README.md / README_ko.md</text>
             <rect x="390" y="128" width="9" height="9" rx="2" fill="var(--accent-amber)"/>
             <text x="404" y="136" font-size="9" fill="var(--text-dim)">초안 또는 미작성</text>
 
-            <text x="390" y="154" font-size="11" fill="var(--accent-amber)" font-weight="600">docs/adr/</text>
+            <text x="390" y="154" font-size="11" fill="var(--accent-amber)" font-weight="600">HERMES.md</text>
             <rect x="390" y="160" width="9" height="9" rx="2" fill="var(--accent-red)"/>
-            <text x="404" y="168" font-size="9" fill="var(--text-dim)">디렉터리 없음</text>
+            <text x="404" y="168" font-size="9" fill="var(--text-dim)">스캐폴드 미생성</text>
 
             <text x="390" y="186" font-size="11" fill="var(--text)" font-weight="600">.claude/ / .gemini/</text>
             <rect x="390" y="192" width="9" height="9" rx="2" fill="var(--accent-green)"/>
@@ -211,7 +211,7 @@
         <li>
           <div class="step-content">
             <strong>두 디렉터리 목록 나란히 비교</strong>
-            <p>정식 variant인 co-work과 아직 프로토타입 단계인 co-retail의 최상위 파일 목록을 비교한다.</p>
+            <p>정식 variant인 co-work과 아직 프로토타입 단계인 co-retail의 최상위 파일 목록을 비교한다. 아래 명령은 프로세스 치환 <code>&lt;(...)</code>을 쓰므로 bash/Git Bash 기준이다.</p>
             <div style="position:relative">
               <pre class="code-block">diff <(ls templates/co-work/) <(ls Projects/co-retail/)</pre>
               <button class="copy-btn">복사</button>
@@ -221,9 +221,9 @@
         <li>
           <div class="step-content">
             <strong>정식 템플릿에만 있는 항목 확인</strong>
-            <p>보통 <code>variant.json</code>, <code>README.md</code>/<code>README_ko.md</code>, <code>docs/adr/</code>는 정식 템플릿에는 있지만 Phase A 프로토타입 단계에서는 아직 없거나 비어 있다. 먼저 정식 템플릿(co-work) 쪽에 이 파일들이 실제로 있는지 확인한다.</p>
+            <p><code>variant.json</code>은 양쪽에 모두 있지만 Phase A에서는 <code>TODO:</code> 필드가 남아 있고, <code>README.md</code>/<code>README_ko.md</code>와 <code>HERMES.md</code>는 정식 템플릿에는 있으나 Phase A 스캐폴드에서는 아직 생성되지 않는다. 먼저 정식 템플릿(co-work) 쪽에 이 파일들이 실제로 있는지 확인한다.</p>
             <div style="position:relative">
-              <pre class="code-block">ls templates/co-work/variant.json templates/co-work/README_ko.md templates/co-work/docs/adr/</pre>
+              <pre class="code-block">ls templates/co-work/variant.json templates/co-work/README_ko.md templates/co-work/HERMES.md</pre>
               <button class="copy-btn">복사</button>
             </div>
             <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;">이어서 co-retail 프로토타입 쪽 폴더 목록을 확인해, 위 파일들이 아직 없는지 비교한다.</p>
@@ -236,7 +236,7 @@
       </ol>
 
       <div class="flow-box">
-        <code>variant.json</code>은 정식 베리언트(variant)가 스캐폴딩 대상으로 등록되기 위한 메타데이터(버전, skill_manifest, script_manifest)를 담는다. Phase A 프로토타입 단계에서는 아직 이 파일이 없거나 최소한으로만 존재하는 게 정상이다 — 이 차이 자체가 "아직 승격되지 않았다"는 신호다.
+        <code>variant.json</code>은 정식 베리언트(variant)가 스캐폴딩 대상으로 등록되기 위한 메타데이터(버전, skill_manifest, script_manifest)를 담는다. Phase A 스캐폴드도 이 파일을 생성하지만 <code>description</code>·<code>variant_type</code> 등이 <code>TODO:</code>로 남은 상태로 생성된다 — 이 <code>TODO</code>가 남아 있는지 자체가 "아직 승격되지 않았다"는 신호다.
       </div>
 
       <div class="tip-box">
@@ -280,12 +280,13 @@
           <div class="step-content">
             <strong>PROMOTION_CHECKLIST.md 항목 점검</strong>
             <p>체크리스트에는 대체로 "필수 검증 스크립트 통과", "플랫폼 패리티 확보", "에이전트 frontmatter 완결성" 같은 항목이 들어간다. co-retail의 경우 13장 §2의 Phase A 경로로 만든 <code>researcher.md</code>, <code>writer.md</code>가 필수 필드를 모두 갖췄는지부터 다시 확인한다. 두 스크립트는 서로 다른 것을 검사하므로 각각 실행하고 결과를 따로 확인한다.</p>
-            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>① 에이전트 frontmatter 완결성 검사</strong> — name, tier, handoff 등 필수 필드가 빠짐없이 채워졌는지 확인한다.</p>
+            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>① 에이전트 정의 검사</strong> — <code>bun run agent:verify</code>는 <code>agents/</code> 정의와 <code>AGENTS.md</code>·<code>docs/context.md</code> 로스터의 동기화를, <code>bun run validate-agents</code>는 필수 필드와 라이프사이클 frontmatter(<code>docs/lifecycle/agents/</code> 기록 포함)를 검사한다.</p>
             <div style="position:relative">
-              <pre class="code-block">bun run agent:verify</pre>
+              <pre class="code-block">bun run agent:verify
+bun run validate-agents</pre>
               <button class="copy-btn">복사</button>
             </div>
-            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>② 스킬 매니페스트 검사</strong> — 베리언트(variant)가 참조하는 스킬이 실제로 존재하고 다섯 플랫폼(.claude/.gemini/.agents/.codex/.hermes)에 고르게 배포돼 있는지 확인한다.</p>
+            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>② 스킬 검사</strong> — 스킬의 <code>SKILL.md</code> frontmatter 필수 필드와 거버넌스 기록(<code>docs/lifecycle/skills/</code>)을 검사한다. 다섯 플랫폼(<code>.claude</code>/<code>.gemini</code>/<code>.agents</code>/<code>.codex</code>/<code>.hermes</code>) 배포 패리티는 이 스크립트가 아니라 <code>validate-templates.ts</code>가 검사한다.</p>
             <div style="position:relative">
               <pre class="code-block">bun scripts/validate-skills.ts</pre>
               <button class="copy-btn">복사</button>
@@ -299,11 +300,21 @@
             <div style="position:relative">
               <pre class="code-block">{
   "name": "co-retail",
-  "inherits_common": "1.0.0",
-  "skill_manifest": {
-    "variant_specific": ["campaign-research", "copywriting"]
+  "description": "Retail domain agent team",
+  "status": "beta",
+  "version": "0.1.0",
+  "inherits_common": "templates/common",
+  "lifecycle": {
+    "statusSince": "2026-07-14",
+    "lastTransition": "draft -> beta on 2026-07-14"
   },
-  "script_manifest": []
+  "skill_manifest": {
+    "variant_specific": [
+      { "name": "campaign-research", "used_by_agents": ["researcher"], "phases": [1] },
+      { "name": "copywriting", "used_by_agents": ["writer"], "phases": [3] }
+    ]
+  },
+  "script_manifest": { "local": [] }
 }</pre>
               <button class="copy-btn">복사</button>
             </div>
@@ -405,13 +416,14 @@
         <li>
           <div class="step-content">
             <strong>플랫폼 패리티 수동 확인</strong>
-            <p><code>.claude/</code>와 <code>.gemini/</code>, 그리고 <code>.agents/</code>·<code>.codex/</code>의 commands·skills·prompts 디렉터리 목록이 서로 대응하는지 diff로 확인한다(Claude/Gemini/Antigravity/Codex/Hermes 다섯 플랫폼 패리티 &mdash; Hermes는 <code>.hermes/skills/</code> 미러로 합류).</p>
+            <p>commands는 <code>.claude/commands</code>가 SSOT이고 <code>.gemini/commands</code>·<code>.codex/prompts</code>가 1:1 이름 미러다(<code>.agents/</code>에는 commands 디렉터리가 없다). skills는 <code>.claude/skills</code>를 기준으로 <code>.gemini/skills</code>·<code>.agents/skills</code>·<code>.codex/skills</code>·<code>.hermes/skills</code> 다섯 미러가 대응해야 한다. 아래 명령은 프로세스 치환 <code>&lt;(...)</code>을 쓰므로 bash/Git Bash 기준이다.</p>
             <div style="position:relative">
               <pre class="code-block">diff <(ls templates/co-retail/.claude/commands/) <(ls templates/co-retail/.gemini/commands/)
-diff <(ls templates/co-retail/.gemini/commands/) <(ls templates/co-retail/.agents/commands/)
+diff <(ls templates/co-retail/.claude/commands/) <(ls templates/co-retail/.codex/prompts/)
 diff <(ls templates/co-retail/.claude/skills/) <(ls templates/co-retail/.gemini/skills/)
-diff <(ls templates/co-retail/.gemini/skills/) <(ls templates/co-retail/.agents/skills/)
-diff <(ls templates/co-retail/.agents/skills/) <(ls templates/co-retail/.codex/skills/)</pre>
+diff <(ls templates/co-retail/.claude/skills/) <(ls templates/co-retail/.agents/skills/)
+diff <(ls templates/co-retail/.claude/skills/) <(ls templates/co-retail/.codex/skills/)
+diff <(ls templates/co-retail/.claude/skills/) <(ls templates/co-retail/.hermes/skills/)</pre>
               <button class="copy-btn">복사</button>
             </div>
           </div>
@@ -429,7 +441,7 @@ diff <(ls templates/co-retail/.agents/skills/) <(ls templates/co-retail/.codex/s
       </ol>
 
       <div class="flow-box">
-        파이프라인의 reconcile 단계는 <code>Projects/co-retail/</code>에 있던 파일 중 공통 파일(L0/common)과 동일한 것은 제거해 중복을 없앤다. 다만 스킬 디렉터리는 이 reconcile 대상에서 의도적으로 제외되므로, 승격 후 <code>.claude/skills/</code>와 <code>.gemini/skills/</code>에 스킬이 그대로 남아 있는지 별도로 확인해야 한다.
+        파이프라인의 reconcile 단계는 <code>Projects/co-retail/</code>에 있던 파일 중 공통 파일(L0/common)과 동일한 것은 제거해 중복을 없앤다. 다만 국가 스코프(country-scoped) 스킬은 레지스트리가 관리하는 공통 자산이라 승격 대상에서 제외되므로, 승격 후 <code>.claude/skills/</code>·<code>.gemini/skills/</code>·<code>.agents/skills/</code>·<code>.codex/skills/</code>·<code>.hermes/skills/</code>에 variant 전용 스킬이 그대로 남아 있는지 별도로 확인해야 한다.
       </div>
 
       <div class="note">

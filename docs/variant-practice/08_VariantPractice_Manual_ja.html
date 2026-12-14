@@ -90,7 +90,7 @@ ai-workspace-standards/                (ワークスペースルートとして�
       <tr><td><code>co-safety</code></td><td>EHS/GxPコンプライアンスプラットフォーム — 産業安全・プロセス安全・品質規制ワークフロー</td></tr>
       <tr><td><code>co-learning</code> <span class="badge">beta</span></td><td>個人向けAI教育コース — 最小3エージェント構成（pm、exam-bank-steward、i18n-specialist）とexam-bank-operationsスキル</td></tr>
           <tr><td><code>co-architect</code> <span class="badge">beta</span></td><td>建築設計の協業</td></tr>
-      <tr><td><code>co-utility</code> <span class="badge">beta</span></td><td>独立ユーティリティの導入専用</td></tr>
+      <tr><td><code>co-utility</code> <span class="badge">beta</span> <span class="badge">adoption-only</span></td><td>独立ユーティリティの導入専用 — <code>adopt-project</code>/<code>project-to-variant</code> 専用で、<code>new-project.ts</code> では作成できない</td></tr>
     </tbody>
   </table>
 
@@ -98,9 +98,9 @@ ai-workspace-standards/                (ワークスペースルートとして�
   <p><code>git clone</code>でワークスペースルートにリポジトリを複製した後、最初に確認すべき中核ディレクトリ5箇所を順番に見ていく。この順序は第7章で扱った「ランタイムフロー」と一致する。</p>
   <ol style="margin:0 0 16px 20px;line-height:2.2;">
     <li><strong><code>CONSTITUTION.md</code></strong> — 最初に読むべきファイル。ワークスペース全体の共有標準(ガバナンス、PRワークフロー、マルチエージェント原則)が定義されている。</li>
-    <li><strong><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code></strong> — 使用しているAIコーディングツールに対応するファイルを確認する。プラットフォームごとの動作方式(フック、スラッシュコマンド、プロンプト、エージェントディスパッチルール)が定義されている。</li>
+    <li><strong><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code> / <code>HERMES.md</code></strong> — 使用しているAIコーディングツールに対応するファイルを確認する。プラットフォームごとの動作方式(フック、スラッシュコマンド、プロンプト、エージェントディスパッチルール)が定義されている。</li>
     <li><strong><code>AGENTS.md</code></strong> — このワークスペースで呼び出し可能なエージェントロスター。「誰がどの役割を担うか」を一目で確認できる。</li>
-    <li><strong><code>templates/</code></strong> — 利用可能なvariant全16種類がこのディレクトリの下にある。各variantフォルダを開き、エージェント構成とガバナンスパイプラインを確認する。</li>
+    <li><strong><code>templates/</code></strong> — 利用可能なvariant全16種類がこのディレクトリの下にある。各variantフォルダを開き、エージェント構成とガバナンスパイプラインを確認する。このうち<code>co-utility</code>はadoption-onlyであり、<code>new-project.ts</code>のスキャフォールディング対象ではない。</li>
     <li><strong><code>scripts/</code></strong> — <code>new-project.ts</code>がここにある。このスクリプトがvariant(バリアント)を実際のプロジェクトとして複製する中核コマンドである。</li>
   </ol>
   <div class="note">この見取り図は、第6章の実習でエージェントに実際に触れる前に、「このリポジトリに何が入っているのか」の感覚をつかむための短い案内である。実習の際はまずこの5箇所だけを開いてみて、残りの構成は必要になったときに随時戻って確認する進め方でよい。</div>
@@ -114,7 +114,11 @@ ai-workspace-standards/                (ワークスペースルートとして�
   <p>もしこのルールを無視して、特定のプロジェクトフォルダの中に(例:<code>my-project/ai-workspace-standards/</code>のように)サブモジュールとして組み込んでしまったらどうなるだろうか。<code>new-project.ts</code>のようなスクリプトは「ワークスペースルートから実行されたか」を自ら確認するが、この前提が崩れるためスキャフォールディング自体が拒否されたり、パス計算がずれて見当違いの場所にプロジェクトが生成されたりする。さらに、そのプロジェクトだけが共有ルールを継承し、後で作る他のプロジェクトは一切ルールを共有できなくなるため、そもそも「ワークスペース全体が同じ標準を使う」というこのリポジトリの存在意義自体が崩れてしまう。</p>
   <div style="position:relative">
   <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git C:\git
-cd C:\git</pre>
+cd C:\git
+
+# macOS / Linux (POSIXシェル)
+git clone https://github.com/5throck/ai-workspace-standards.git ~/git
+cd ~/git</pre>
   <button class="copy-btn">コピー</button>
 </div>
 
@@ -128,14 +132,15 @@ git --version</pre>
   <p >💡 <strong>要点:</strong> 両方のコマンドが正常にバージョンを出力すれば、ローカル環境の準備は完了である。</p>
 
   <h3 id="session-checklist">セッション開始チェックリスト</h3>
-  <p><code>CONSTITUTION.md</code>が定めるセッション開始チェックリストは、次の順序に従う。</p>
+  <p><code>CONSTITUTION.md</code>のセッション開始チェックリストを要約すると次のとおりである。正本は<code>CONSTITUTION.md</code>の「Session start checklist」であり、項目番号もその正本に従う。</p>
   <ol style="margin:0 0 16px 20px;line-height:2;">
-    <li><strong>gitフックのパス設定:</strong> <code>git config core.hooksPath .githooks</code></li>
-    <li><strong>CONSTITUTION.mdを読む:</strong> ワークスペースの共有標準を確認する</li>
-    <li><strong>プロジェクトのdocs/context.mdを読む:</strong> プロジェクト設定を確認する</li>
-    <li><strong>AGENTS.mdを読む:</strong> 該当プロジェクトのエージェントロスターを確認する</li>
-    <li><strong>memory/YYYY-MM-DD.mdを確認:</strong> 前回のセッションで残されたコンテキストを確認する</li>
-    <li><strong>docs/context.mdが指定するskillをロードする</strong></li>
+    <li><strong>0. フックの強制有効化:</strong> <code>git config core.hooksPath .githooks</code></li>
+    <li><strong>1. CONSTITUTION.mdを読む:</strong> ワークスペースの共有標準を確認する</li>
+    <li><strong>2. プロジェクトのdocs/context.mdを読む:</strong> プロジェクト設定を確認する(ワークスペースルートでは省略)</li>
+    <li><strong>3. AGENTS.mdを読む:</strong> 該当プロジェクトのエージェントロスターを確認する</li>
+    <li><strong>4. memory/MEMORY.mdを読む:</strong> 前回セッションのコンテキストを確認する(ファイルがなければ省略)</li>
+    <li><strong>5. セッションスキルをロードする:</strong> <code>docs/context.md</code>の<code>## Session Start Skills</code>に列挙されたスキル</li>
+    <li><strong>6. ガバナンスバックログの確認(ワークスペースルート専用):</strong> <code>bun scripts/ticket.ts list --ready --kind manual</code> — 出力があればユーザーに提示し、なければ何も言わずに進む</li>
   </ol>
 
   <hr>
@@ -157,7 +162,7 @@ git --version</pre>
 </div>
   <p>特定のバージョンを固定してスキャフォールディングしたい場合は、<code>--version</code>を併せて指定する。</p>
   <div style="position:relative">
-  <pre class="code-block">bun scripts/new-project.ts "my-project-name" --variant co-develop --version 1.4.0</pre>
+  <pre class="code-block">bun scripts/new-project.ts "my-project-name" --variant co-develop --version 0.34.0</pre>
   <button class="copy-btn">コピー</button>
 </div>
 

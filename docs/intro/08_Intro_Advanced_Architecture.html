@@ -80,7 +80,7 @@
   <ul>
     <li><strong>LOCKED 예 — <code>.githooks/pre-commit</code></strong>: 이 파일은 시크릿 스캔, 커밋 메시지 검증 같은 보안 게이트를 실행한다. 프로젝트마다 이 검증을 다르게 하면 조직 전체의 보안 기준이 프로젝트별로 달라지는 것이므로, <code>upgrade-project.ts</code>는 이 파일을 로컬 수정 여부와 무관하게 항상 L1 최신본으로 덮어쓴다.</li>
     <li><strong>MERGE 예 — <code>CLAUDE.md</code></strong>: 이 파일에는 <code>&lt;!-- WORKSPACE-MANAGED --&gt;...&lt;!-- /WORKSPACE-MANAGED --&gt;</code>로 감싼 구간(예: PM 게이트웨이 규칙)과, 그 바깥의 프로젝트 고유 규칙(예: "이 프로젝트는 문서에 도메인 용어집을 유지한다")이 함께 들어 있다. 업그레이드 시 마커 안쪽만 L1 최신본으로 교체되고, 마커 바깥의 도메인 용어집 규칙은 그대로 남는다.</li>
-    <li><strong>PRESERVE 예 — <code>docs/context.md</code></strong>: 이 파일은 프로젝트가 무엇인지 설명하는 문서라 L1이 존재 확인만 하고 내용에는 절대 관여하지 않는다.</li>
+    <li><strong>PRESERVE 예 — <code>README.md</code></strong>: 프로젝트가 무엇인지 설명하는 문서라 L1이 존재 확인만 하고 내용에는 절대 관여하지 않는다. <code>docs/context.md</code>는 PRESERVE가 아니라 v1.9.0부터 <code>VARIANT_DOCS_SYNC</code>(현재는 TEMPLATE TREE SYNC 패스)가 버전 푸터를 비교해 더 새 템플릿 내용을 반영하는 대상이다.</li>
   </ul>
   <p>세 예시를 나란히 보면 분류 기준이 명확해진다 — <strong>바뀌면 보안·거버넌스 사고로 이어지는가(LOCKED), 조직 규칙과 프로젝트 맥락이 한 파일 안에 공존해야 하는가(MERGE), 프로젝트의 정체성 그 자체인가(PRESERVE)</strong>. 새 파일을 이 저장소의 boilerplate에 추가할 때도 이 세 질문을 순서대로 던져보면 어디에 속하는지 대부분 바로 판단된다.</p>
 
@@ -90,7 +90,7 @@
   <h3>frontmatter 예시</h3>
   <div style="position:relative">
   <pre class="code-block">---
-name: pm                       # pm, code-writer, automation-engineer ...
+name: architect                # architect, code-writer, automation-engineer ...
 tier: high                     # 단일 스칼라 선언(ADR-0102): 비용 상한만 선언
                                # 모델 매핑은 models 레지스트리가 실행 시점에 플랫폼별로 결정
 ---</pre>
@@ -111,22 +111,22 @@ tier: high                     # 단일 스칼라 선언(ADR-0102): 비용 상�
   </div>
   <p><strong>새 소식(2026-09)</strong> &mdash; 예시 모델은 당시 레지스트리(<code>AGENTS.md</code> &sect;3.6)를 따릅니다. High와 Medium은 각각 <code>claude-opus-5-5</code>, <code>claude-sonnet-5-5</code>로 매핑되고, Gemini 두 행은 모두 <code>gemini-3.8-flash</code>입니다. 플랫폼 패리티도 다섯 번째 디렉터리를 포함합니다 &mdash; Hermes 플랫폼과 함께 <code>.hermes/</code>가 합류했습니다(ADR-0088). 2026-10에는 Low 티어 예시가 <code>claude-haiku-5-5</code>로 바뀌었고(별칭 <code>haiku</code>는 유지), 스킬은 모델 ID 리터럴을 하드코딩할 수 없게 되었습니다. 레지스트리 ID는 <code>docs/workspace-schema.json</code>(<code>models.*</code>)에만 두며, 모델 변경은 <code>model-migration</code> 스킬로 진행합니다. 2026-10-23부터 레지스트리는 7개 플랫폼을 다룹니다 &mdash; Z.AI가 <code>zai</code> 키로 합류했고(High는 <code>glm-5.3</code>, Medium·Low는 <code>glm-5.3-flash</code>, GLM 모델은 low/high/max 추론 레벨을 제공), <code>hermes</code>는 스키마 전용에서 완전 검증 대상으로 승격되었습니다(claude 모델 ID를 그대로 매핑합니다). 2026-11에는 codex 열이 GPT-6.x 세대로 이동했습니다: <code>gpt-5.6-sol</code>은 <code>gpt-6.1-sol</code>로, <code>gpt-5.6-terra</code>는 <code>gpt-6.1-terra</code>로, <code>gpt-5.6-luna</code>는 <code>gpt-6-luna</code>로 바뀌었습니다 &mdash; Low 티어는 6.1이 아니라 <code>gpt-6-luna</code>에 자리잡습니다(2026-10-31 OpenAI 모델 문서 기준 검증; sol/terra/luna 패턴은 유지, <code>gpt-6-astra</code>는 의도적으로 미채택). 같은 레지스트리 배치에서 zai 추론 자세도 균일하게 선언되었습니다 &mdash; 모든 티어에서 워크스페이스 디스패치 추론 수준은 <code>high</code> &mdash; 그리고 <code>zcode</code>가 zai 열로 모델을 해석하는 레지스트리 전용 플랫폼으로 등록되었습니다.</p>
   <p><strong>새 소식(2026-10)</strong> &mdash; 위 frontmatter 예시는 이제 스칼라 한 줄입니다(ADR-0102, 2026-10-26). 에이전트 파일은 <code>tier: high|medium|low</code> 한 줄로 비용 상한만 선언하고 플랫폼별 하위 키는 두지 않습니다. 스키마의 <code>agent_tiers</code> 목록은 삭제되었으므로 <code>docs/workspace-schema.json</code>의 <code>models</code> 블록만이 유일한 플랫폼&rarr;티어&rarr;모델 매핑이고, <code>validate-model-registry.ts</code> v2는 기존의 플랫폼별 <code>tier:</code> 맵 블록에 경고를 준 뒤 플릿이 수렴하면 실패로 바꿉니다.</p>
-  <p><strong>새 소식(2026-11-28)</strong> 역사적 기록: 아래 내용은 2026-11-28 당시 기준이며 현재 모델은 위 표를 확인하세요.  &mdash; 세 열이 다시 리베이스됐습니다: z.ai High는 <code>glm-5.4</code>, codex High는 <code>gpt-6.2-sol</code>, Antigravity는 High <code>gemini-4-carbon</code>·Medium <code>gemini-4-hydrogen</code>입니다(2026-11-28 공식 모델 문서 기준 검증; Gemini 4 시리즈). Low의 <code>gemini-3.8-flash</code>는 의도적으로 유지되어, 이 ID는 이제 Medium이 아니라 Low에만 나옵니다. claude 열은 그대로입니다.</p>
-  <p>이 정적 배정이 기준선(baseline)이 되지만, 실제 실행 시점에서는 PM이 <strong>Tier Adjustment Rules</strong>을 적용해 동적으로 비용을 최적화한다. 기준선이 high인 에이전트(architect)는 복잡한 설계 판단을 내려야 하므로 가장 강한 모델이 필요하다. 반면 automation-engineer는 ADR-0036에 따른 정형화된 스크립트를 작성하는 역할이므로 low 티어로 충분하다 — "무거운 판단"이 필요한가만 보면 되기 때문이다.</p>
+  <p><strong>새 소식(2026-11-28)</strong> 역사적 기록: 아래 내용은 2026-11-28 당시 기준이며 현재 모델은 위 표를 확인하세요.  &mdash; 세 열이 다시 리베이스됐습니다: z.ai High는 <code>glm-5.4</code>, codex High는 <code>gpt-6.2-sol</code>, Antigravity는 High <code>gemini-4-carbon</code>·Medium <code>gemini-4-neon</code>·Low <code>gemini-4-hydrogen</code>입니다(2026-11-28 공식 모델 문서 기준 검증; Gemini 4 시리즈). claude 열은 그대로입니다.</p>
+  <p>이 정적 배정이 기준선(baseline)이 되지만, 실제 실행 시점에서는 PM이 <strong>Tier Adjustment Rules</strong>을 적용해 동적으로 비용을 최적화한다. 기준선이 high인 에이전트(architect)는 복잡한 설계 판단을 내려야 하므로 가장 강한 모델이 필요하다. 반면 automation-engineer는 ADR-0036에 따른 정형화된 스크립트를 작성하는 역할이므로 medium 티어다 — "무거운 판단"이 필요한가만 보면 되기 때문이다.</p>
 
   <h3>Tier Adjustment Rules — 실행 시 비용 최적화</h3>
   <p>PM이 실행 계획을 세울 때 기준선에서 벗어나는 티어 조정이 가능하다. 규칙은 간단하다.</p>
   <ul>
     <li><strong>다운그레이드 허용</strong> — PM은 단순한 작업의 경우 에이전트의 티어를 기준선보다 낮출 수 있다. 예를 들어 기준선이 medium인 docs-writer가 "README.md 오타 하나 수정" 작업을 받을 때 low로 낮춰 비용을 절감할 수 있다.</li>
-    <li><strong>업그레이드 금지</strong> — 반대로 기준선보다 높은 티어로 올리는 것은 <strong>항상 금지</strong>다. low인 automation-engineer를 high로 올려 복잡한 아키텍처를 설계하게 하는 것은 거버넌스 위반이다.</li>
+    <li><strong>업그레이드 금지</strong> — 반대로 기준선보다 높은 티어로 올리는 것은 <strong>항상 금지</strong>다. medium인 automation-engineer를 high로 올려 복잡한 아키텍처를 설계하게 하는 것은 거버넌스 위반이다.</li>
     <li><strong>실패 시 복원</strong> — 다운그레이드한 작업이 실패하면, PM은 반드시 해당 에이전트의 기준선 티어를 복원하고 재시도해야 한다.</li>
   </ul>
   <p>이 규칙의 핵심은 <strong>"에이전트 역할의 복잡도 상한은 고정되지만, 하한은 상황에 맞춰 조정할 수 있다"</strong>는 원칙이다. PM은 비용 절감을 위해 low로 내릴 수 있지만, 그 작업이 low의 역량을 넘어서면 즉시 기준선으로 되돌아간다. 비용 영향에 대해서는 6장 §2-A P-2 실습에서 체감으로 확인할 수 있다.</p>
 
   <h3>Tier Ceiling Rule</h3>
-  <p>PM 게이트웨이 워크플로 문서(<code>docs/governance/agents/pm-gateway-workflow.md</code>)의 Phase Determination 표는 각 산출물 유형에 허용된 티어 상한을 명시한다. 예를 들어 "스크립트 구현(승인된 계획 존재)"은 Phase 4이며 담당 에이전트는 automation-engineer(low)다 — 여기에 high를 배정하면 Tier Ceiling 위반이 된다. 반면 "새 파일 설계, 스키마 정의"는 Phase 1-2이며 architect(high)가 담당한다.</p>
+  <p>PM 게이트웨이 워크플로 문서(<code>docs/governance/agents/pm-gateway-workflow.md</code>)의 Phase Determination 표는 각 산출물 유형에 허용된 티어 상한을 명시한다. 예를 들어 "스크립트 구현(승인된 계획 존재)"은 Phase 4이며 담당 에이전트는 automation-engineer(medium)다 — 여기에 high를 배정하면 Tier Ceiling 위반이 된다. 반면 "새 파일 설계, 스키마 정의"는 Phase 1-2이며 architect(high)가 담당한다.</p>
   <div class="pullquote">
-    Tier Ceiling Rule은 "이 작업에 가장 적합한 티어 이상은 배정하지 마라"가 아니라 "이 에이전트의 정의된 티어 이상은 사용하지 마라"이다. 역할 기반이 작업 기반이다.
+    Tier Ceiling Rule은 "이 작업에 가장 적합한 티어 이상은 배정하지 마라"가 아니라 "이 에이전트의 정의된 티어 이상은 사용하지 마라"이다. 역할 기반이며 작업 기반이 아니다.
   </div>
 
   <h2 id="platform-parity">플랫폼 패리티 — .claude/, .gemini/, .agents/, .codex/, .hermes/를 구조적으로 동일하게 유지하는 법</h2>
@@ -159,6 +159,7 @@ tier: high                     # 단일 스칼라 선언(ADR-0102): 비용 상�
       <tr><td>0</td><td>Create/update design doc → <code>docs/designs/&lt;spec-id&gt;-design.md</code></td><td>architect</td><td>High</td><td>[model]</td><td>NEW</td></tr>
       <tr><td>1</td><td>[task description]</td><td>[specialist]</td><td>High/Medium/Low</td><td>[model]</td><td>&lt;spec-id&gt;</td></tr>
       <tr><td>N</td><td><code>/sync "type(scope): message"</code></td><td>automation-engineer</td><td>Medium</td><td>sonnet</td><td></td></tr>
+      <tr><td>N+1</td><td>랜딩 검증 — PR URL, 브랜치, CI 상태, 커밋된 파일 집합 확인</td><td>pm</td><td>Medium</td><td>inherit(세션 모델 별칭)</td><td></td></tr>
     </tbody>
   </table>
   </div>

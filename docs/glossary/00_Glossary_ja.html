@@ -138,7 +138,7 @@
     <dd>設計・実装・テスト・セキュリティレビューのように、狭く明確な責任を持つエージェント。入力と出力が明確に定義されている。</dd>
 
     <dt>モデルティア <span class="en">Model Tier</span></dt>
-    <dd>エージェントの役割ごとに割り当てるモデルのコスト等級(<code>high</code>/<code>medium</code>/<code>low</code>)。判断の重い役割にはhigh、定型的な反復作業にはlowを割り当て、コストと品質のバランスを取る。<code>agents/*.md</code>フロントマターの<code>tier</code>フィールドで指定し、実際のモデル名は<code>model: inherit</code>によってプラットフォームが変換する。
+    <dd>エージェントの役割ごとに割り当てるモデルのコスト等級(<code>high</code>/<code>medium</code>/<code>low</code>)。判断の重い役割にはhigh、定型的な反復作業にはlowを割り当て、コストと品質のバランスを取る。<code>agents/*.md</code>フロントマターの<code>tier</code>フィールドで指定し、実際のモデル名はディスパッチャ(PM)が<code>docs/workspace-schema.json</code>のレジストリモデルIDに変換してディスパッチ時に指定する。<code>model: inherit</code>は階層の変換ではなく、親セッションのモデルをそのまま継承するという意味である。
       <span class="see">詳細: <a href="../intro/05_Intro_Chapter_ja.html#s3">第7章 §3</a>。L0→L1→L2の「3層(3-tier)」とは別の概念なので混同に注意。</span></dd>
   </dl>
 

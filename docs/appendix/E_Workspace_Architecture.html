@@ -85,7 +85,7 @@
 <rect x="1640" y="196" width="440" height="36" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
 <text x="1654" y="220" font-size="15" fill="#424a53" font-weight="700">CLAUDE · GEMINI · CODEX · HERMES.md</text>
 <rect x="1640" y="242" width="440" height="36" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
-<text x="1654" y="266" font-size="15" fill="#424a53" font-weight="700">specs/registry.json</text>
+<text x="1654" y="266" font-size="15" fill="#424a53" font-weight="700">docs/specs/registry.json</text>
 <rect x="2100" y="150" width="440" height="36" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
 <text x="2114" y="174" font-size="15" fill="#424a53" font-weight="700">AGENTS.md · 레지스트리</text>
 <rect x="2100" y="196" width="440" height="36" rx="10" fill="#ffffff" stroke="#57606a" stroke-width="1.6"/>
@@ -547,6 +547,7 @@
 </g>
 </svg></div>
   <p>그림 1. ai_workspace 통합 아키텍처 (2026-11-21, templates/VERSION 0.30.0) · <a href="../assets/img/workspace-architecture.svg" target="_blank" rel="noopener">원본 SVG를 새 창에서 크게 열기</a></p>
+  <p>기준일 스냅샷 — 위 날짜와 <code>templates/VERSION 0.30.0</code>은 그림을 작성한 시점의 값이다. 현행 버전은 <code>templates/VERSION</code>을 참조한다.</p>
   <div class="note"><strong>새 소식(2026-11):</strong> 멀티 저장소 계층에 허브-스포크 토폴로지가 생겼습니다(설계: <code>2026-11-01-hub-consolidation-design.md</code>, 레지스트리: <code>docs/workspace-schema.json</code>의 <code>hub_topology</code>). 허브는 <strong>권한이 아니라 전달 책임</strong>입니다. 허브 변형의 PM이 도메인의 정준 자산을 소유합니다 — 네 허브: <code>co-develop</code>(dev), <code>co-design</code>(design), <code>co-security</code>(security), <code>co-work</code>(비즈니스 협업). 스포크 PM은 허브 서비스를 로컬에서 소비할 뿐 다른 저장소에 직접 쓰지 않으며, 유일하게 허용된 통로는 위임 티켓(ADR-0103)입니다 — upstream 설계 N2 제약의 좁고 자동 만료되는 예외로, 스포크 PM이 티켓을 올리면 허브 PM이 분류합니다. 이 페이지의 L0→L3 지도는 그대로입니다 — 허브는 변형들 사이의 관계를 규정할 뿐 이 저장소 안의 콘텐츠 흐름을 바꾸지 않습니다. 2026-11-07 지도에는 이 허브-스포크 토폴로지가 서비스 토폴로지 밴드로 그려져 있습니다(그림 1).</div>
   <div class="note"><strong>새 소식(2026-11):</strong> 외부 의존성은 이 페이지의 화살표를 완전히 우회합니다. 프로젝트의 <code>external-deps.json</code>이 외부 git 저장소를 핀으로 고정하고(첫 소비자: co-work 덱 엔진 <code>ppt-master</code> v6.8.0), <code>new-project.ts</code>가 스캐폴딩 시점에 내려받고, 업그레이드의 EXTERNAL DEPS 패스는 호환성 테스트가 통과할 때만 핀을 옮깁니다. 이 흐름은 GitHub에서 프로젝트의 gitignore된 <code>install_dir</code>로 곧장 갑니다 — 파란 배포 화살표나 초록 업그레이드 화살표를 타지 않으며 — 벤더링 가드가 그 콘텐츠가 어느 방향으로든 템플릿 트리에 들어오는 것을 금지합니다. <strong>스키마 v2(2026-11):</strong> <code>license</code>(필수 — allow/review/review-standalone/deny, AGPL 거부)·<code>usage</code>·<code>adapter</code>(필수)가 요구되고, 새 항목의 <code>install_dir</code>은 <code>external/&lt;id&gt;</code> 규칙(위반 시 등록 거부)을 따르며, 프로젝트 측 CLI <code>scripts/external-deps.ts</code>(list/install/verify/check-updates)가 제공된다. <strong>2026-11-17:</strong> upgrade 채널 2c가 시드 ID 채택으로 스키마를 올리고, 드리프트 워크플로는 <code>templates/*/external-deps.json</code> 시드를 semver 인식 신호 전용으로 스캔하며(DEC-20261117-02), 감사 BOM 스캐너는 벤더링된 <code>external/</code>을 건너뛴다.</div>
   <div class="note"><strong>새 소식(2026-11):</strong> 동시 실행되는 쓰기 세션이 이 저장소 트리 밖에 작은 토폴로지를 하나 추가합니다. 공유 체크아웃에 동시성 증거(더러운 트리, <code>main</code> 이외의 체크아웃, 열려 있는 PR)가 보이면, 디스패치된 멀티 파일 쓰기 세션은 형제 worktree(<code>../&lt;repo&gt;-worktrees/&lt;slug&gt;</code>, <code>origin/main</code>에서 분기한 <code>pr/&lt;YYYYMMDD&gt;-&lt;slug&gt;</code>)에서 작업하고 그 안에서 PR을 올린 뒤 worktree를 제거합니다 — 세션이 진행되는 동안 공유 체크아웃은 건드리지 않습니다.</div>

@@ -134,9 +134,9 @@ L3 — Projects/&lt;name&gt;/ (라이브 프로젝트 작업 디렉토리)
       <th >동기화 방식</th>
     </tr></thead>
     <tbody>
-      <tr><td ><code>CLAUDE.md</code> / <code>GEMINI.md</code></td><td >워크스페이스 루트</td><td >수동 전파 + <code>validate-templates.ts</code></td></tr>
+      <tr><td ><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code> / <code>HERMES.md</code></td><td >워크스페이스 루트</td><td ><code>propagate-to-templates.ts --governance-l1</code> 자동 전파 + <code>validate-templates.ts</code></td></tr>
       <tr><td ><code>agents/*.md</code></td><td >워크스페이스 루트 <code>agents/</code></td><td ><code>bun run agent:verify</code></td></tr>
-      <tr><td ><code>AGENTS.md</code></td><td >워크스페이스 루트</td><td ><code>bun run agent:verify</code></td></tr>
+      <tr><td ><code>AGENTS.md</code></td><td >워크스페이스 루트</td><td ><code>propagate-to-templates.ts</code> 자동 전파(L0→L1) + <code>bun run agent:verify</code></td></tr>
       <tr><td ><code>variant.json</code></td><td ><code>templates/co-&lt;name&gt;/</code> 자신</td><td >해당 베리언트(variant)가 곧 원본</td></tr>
     </tbody>
   </table>
@@ -151,7 +151,7 @@ L3 — Projects/&lt;name&gt;/ (라이브 프로젝트 작업 디렉토리)
   <ul>
     <li><strong>LOCKED로 잠그는 것</strong>(<code>.githooks/*</code>, <code>.gitattributes</code>, <code>.gitleaks.toml</code>) — 3장 가드레일의 최소 보안선에 해당하는 파일들이다. 프로젝트마다 다르게 고칠 이유가 없고, 오히려 달라지면 보안 사고로 이어지므로 아예 커스터마이징 여지를 주지 않는다.</li>
     <li><strong>MERGE로 절반만 여는 것</strong>(<code>CLAUDE.md</code>/<code>GEMINI.md</code>, <code>.gitignore</code>, <code>agents/pm.md</code>) — <code>WORKSPACE-MANAGED</code> 마커로 감싼 구간만 L1이 계속 관리하고, 마커 밖 나머지는 프로젝트가 자유롭게 쓴다. "공통 규칙은 위에서, 프로젝트 맥락은 아래에서"를 한 파일 안에서 동시에 만족시키는 절충안이다.</li>
-    <li><strong>PRESERVE로 완전히 여는 것</strong>(<code>README.md</code>, <code>docs/context.md</code>, <code>src/</code>) — L1은 이 파일들의 존재를 확인만 할 뿐 내용에는 관여하지 않는다. 프로젝트의 정체성을 담는 영역이기 때문이다.</li>
+    <li><strong>PRESERVE로 완전히 여는 것</strong>(<code>README.md</code>, <code>README_ko.md</code>, <code>CHANGELOG.md</code>, <code>src/</code>) — L1은 이 파일들의 존재를 확인만 할 뿐 내용에는 관여하지 않는다. 프로젝트의 정체성을 담는 영역이기 때문이다. <code>docs/context.md</code>는 PRESERVE가 아니다 — v1.9.0부터 <code>VARIANT_DOCS_SYNC</code>가 버전 푸터를 비교해 더 새 템플릿 내용을 반영하고(프로젝트 고유 구간은 보존), v1.22.0부터 이 처리는 TEMPLATE TREE SYNC 패스에 통합됐다.</li>
   </ul>
   <p>신규 베리언트(variant)를 설계할 때(8장·13장) 이 세 범주 중 어디에 새 파일을 배치할지 미리 정해 두면, 나중에 "이 파일은 왜 업그레이드할 때마다 덮어써지는가" 같은 질문이 애초에 생기지 않는다. 판단 기준은 단순하다 — <strong>보안·거버넌스처럼 조직 전체가 반드시 같아야 하는 것은 LOCKED, 조직 규칙과 프로젝트 맥락이 공존해야 하는 것은 MERGE, 프로젝트 고유의 것은 PRESERVE</strong>로 분류한다.</p>
 

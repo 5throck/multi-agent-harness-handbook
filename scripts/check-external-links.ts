@@ -49,6 +49,9 @@ const SKIP_DOMAINS = new Set([
   "www.law.go.kr",
   "kosis.kr",
   "www.data.go.kr",
+  // Korea Copyright Commission KOGL portal: same .go.kr/.or.kr geo filtering — verified healthy
+  // in a browser and via curl, but Node clients on overseas CI runners get ECONNRESET
+  "www.kogl.or.kr",
 ]);
 
 // ---------------------------------------------------------------------------

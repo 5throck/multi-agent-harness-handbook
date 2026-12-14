@@ -134,9 +134,9 @@ L3 — Projects/&lt;name&gt;/ (live project working directory)
       <th >Sync Method</th>
     </tr></thead>
     <tbody>
-      <tr><td ><code>CLAUDE.md</code> / <code>GEMINI.md</code></td><td >Workspace root</td><td >Manual propagation + <code>validate-templates.ts</code></td></tr>
+      <tr><td ><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code> / <code>HERMES.md</code></td><td >Workspace root</td><td >Automatic propagation via <code>propagate-to-templates.ts --governance-l1</code> + <code>validate-templates.ts</code></td></tr>
       <tr><td ><code>agents/*.md</code></td><td >Workspace root <code>agents/</code></td><td ><code>bun run agent:verify</code></td></tr>
-      <tr><td ><code>AGENTS.md</code></td><td >Workspace root</td><td ><code>bun run agent:verify</code></td></tr>
+      <tr><td ><code>AGENTS.md</code></td><td >Workspace root</td><td ><code>propagate-to-templates.ts</code> automatic propagation (L0→L1) + <code>bun run agent:verify</code></td></tr>
       <tr><td ><code>variant.json</code></td><td ><code>templates/co-&lt;name&gt;/</code> itself</td><td >That variant is itself the source</td></tr>
     </tbody>
   </table>
@@ -151,9 +151,9 @@ L3 — Projects/&lt;name&gt;/ (live project working directory)
   <ul>
     <li><strong>What gets locked as LOCKED</strong> (<code>.githooks/*</code>, <code>.gitattributes</code>, <code>.gitleaks.toml</code>) — files corresponding to the minimum security baseline of the Chapter 3 guardrails. There's no reason for these to differ between projects, and differing would itself lead to a security incident, so no room for customization is given at all.</li>
     <li><strong>What's half-opened via MERGE</strong> (<code>CLAUDE.md</code>/<code>GEMINI.md</code>, <code>.gitignore</code>, <code>agents/pm.md</code>) — only the sections wrapped in <code>WORKSPACE-MANAGED</code> markers continue to be managed by L1, while everything outside the markers is free for the project to write as it sees fit. This is the compromise that satisfies "common rules from above, project context from below" within a single file at the same time.</li>
-    <li><strong>What's fully opened via PRESERVE</strong> (<code>README.md</code>, <code>docs/context.md</code>, <code>src/</code>) — L1 only checks that these files exist and does not interfere with their content, because this is the space that holds the project's identity.</li>
+    <li><strong>What's fully opened via PRESERVE</strong> (<code>README.md</code>, <code>README_ko.md</code>, <code>CHANGELOG.md</code>, <code>src/</code>) — L1 only checks that these files exist and does not interfere with their content, because this is the space that holds the project's identity. <code>docs/context.md</code> is not PRESERVE — since v1.9.0 <code>VARIANT_DOCS_SYNC</code> compares its version footer and applies newer template content (preserving project-owned sections); since v1.22.0 that handling is folded into the TEMPLATE TREE SYNC pass.</li>
   </ul>
-  <p>When designing a new variant (Chapters 6 and 11), deciding in advance which of these three categories a new file belongs to prevents questions like "why does this file get overwritten every time we upgrade?" from ever arising. The judgment criterion is simple — <strong>classify anything that must be identical across the whole organization, such as security and governance, as LOCKED; anything where organizational rules and project context must coexist as MERGE; and anything unique to the project as PRESERVE.</strong></p>
+  <p>When designing a new variant (Chapters 8 and 13), deciding in advance which of these three categories a new file belongs to prevents questions like "why does this file get overwritten every time we upgrade?" from ever arising. The judgment criterion is simple — <strong>classify anything that must be identical across the whole organization, such as security and governance, as LOCKED; anything where organizational rules and project context must coexist as MERGE; and anything unique to the project as PRESERVE.</strong></p>
 
   <h3>Model Tier Strategy — Operating Tiers at Organizational Scale</h3>
   <p>Chapter 7 showed how <code>tier: high/medium/low</code> is assigned to individual agent roles. Here we examine, from an architectural standpoint, the flow of <strong>changing and maintaining</strong> that assignment. The tier value lives in the frontmatter of <code>agents/*.md</code>, and as seen in the SSOT table above, L0 is the source for this file, managed by <code>upgrade-project.ts</code> in §5 under <strong>SYNC_IF_NEWER</strong> — meaning the tier strategy itself follows the L0→L1→L2 principle exactly.</p>

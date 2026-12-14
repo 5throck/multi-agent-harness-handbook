@@ -106,7 +106,7 @@
         <div class="cmd-chips">
           <span class="cmd-chip cmd-chip--label">variant.json</span>
           <span class="cmd-chip cmd-chip--label">README_ko.md</span>
-          <span class="cmd-chip cmd-chip--label">docs/adr/</span>
+          <span class="cmd-chip cmd-chip--label">HERMES.md</span>
         </div>
       </div>
 
@@ -140,9 +140,9 @@
             <rect x="40" y="128" width="9" height="9" rx="2" fill="var(--accent-green)"/>
             <text x="54" y="136" font-size="9" fill="var(--text-dim)">Documentación completa</text>
 
-            <text x="40" y="154" font-size="11" fill="var(--text)" font-weight="600">docs/adr/</text>
+            <text x="40" y="154" font-size="11" fill="var(--text)" font-weight="600">HERMES.md</text>
             <rect x="40" y="160" width="9" height="9" rx="2" fill="var(--accent-green)"/>
-            <text x="54" y="168" font-size="9" fill="var(--text-dim)">Registros de decisiones arquitectónicas</text>
+            <text x="54" y="168" font-size="9" fill="var(--text-dim)">Archivo de instrucciones de Hermes Agent</text>
 
             <text x="40" y="186" font-size="11" fill="var(--text)" font-weight="600">.claude/ / .gemini/</text>
             <rect x="40" y="192" width="9" height="9" rx="2" fill="var(--accent-green)"/>
@@ -178,15 +178,15 @@
             <!-- File list right -->
             <text x="390" y="90" font-size="11" fill="var(--accent-amber)" font-weight="600">variant.json</text>
             <rect x="390" y="96" width="9" height="9" rx="2" fill="var(--accent-red)"/>
-            <text x="404" y="104" font-size="9" fill="var(--text-dim)">Ausente o mínimo</text>
+            <text x="404" y="104" font-size="9" fill="var(--text-dim)">Se crea, pero con campos TODO</text>
 
             <text x="390" y="122" font-size="11" fill="var(--accent-amber)" font-weight="600">README.md / README_ko.md</text>
             <rect x="390" y="128" width="9" height="9" rx="2" fill="var(--accent-amber)"/>
             <text x="404" y="136" font-size="9" fill="var(--text-dim)">Borrador o aún sin escribir</text>
 
-            <text x="390" y="154" font-size="11" fill="var(--accent-amber)" font-weight="600">docs/adr/</text>
+            <text x="390" y="154" font-size="11" fill="var(--accent-amber)" font-weight="600">HERMES.md</text>
             <rect x="390" y="160" width="9" height="9" rx="2" fill="var(--accent-red)"/>
-            <text x="404" y="168" font-size="9" fill="var(--text-dim)">El directorio no existe</text>
+            <text x="404" y="168" font-size="9" fill="var(--text-dim)">No lo crea el andamiaje</text>
 
             <text x="390" y="186" font-size="11" fill="var(--text)" font-weight="600">.claude/ / .gemini/</text>
             <rect x="390" y="192" width="9" height="9" rx="2" fill="var(--accent-green)"/>
@@ -211,7 +211,7 @@
         <li>
           <div class="step-content">
             <strong>Compare los dos listados de directorios lado a lado</strong>
-            <p>Compare los listados de archivos de nivel superior de co-work, una variante oficial, y co-retail, que aún está en fase de prototipo.</p>
+            <p>Compare los listados de archivos de nivel superior de co-work, una variante oficial, y co-retail, que aún está en fase de prototipo. El comando siguiente usa sustitución de procesos <code>&lt;(...)</code>, por lo que asume bash/Git Bash.</p>
             <div style="position:relative">
               <pre class="code-block">diff &lt;(ls templates/co-work/) &lt;(ls Projects/co-retail/)</pre>
               <button class="copy-btn">Copiar</button>
@@ -221,9 +221,9 @@
         <li>
           <div class="step-content">
             <strong>Verifique qué elementos existen solo en la plantilla oficial</strong>
-            <p>Típicamente, <code>variant.json</code>, <code>README.md</code>/<code>README_ko.md</code> y <code>docs/adr/</code> existen en la plantilla oficial pero aún faltan o están vacíos en la etapa de prototipo de Fase A. Primero confirme que estos archivos realmente existen en el lado de la plantilla oficial (co-work).</p>
+            <p><code>variant.json</code> existe en ambos lados, pero en el lado de la Fase A todavía conserva campos <code>TODO:</code>, mientras que <code>README.md</code>/<code>README_ko.md</code> y <code>HERMES.md</code> existen en la plantilla oficial y aún no los crea el andamiaje de la Fase A. Primero confirme que estos archivos realmente existen en el lado de la plantilla oficial (co-work).</p>
             <div style="position:relative">
-              <pre class="code-block">ls templates/co-work/variant.json templates/co-work/README_ko.md templates/co-work/docs/adr/</pre>
+              <pre class="code-block">ls templates/co-work/variant.json templates/co-work/README_ko.md templates/co-work/HERMES.md</pre>
               <button class="copy-btn">Copiar</button>
             </div>
             <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;">A continuación, verifique el listado de la carpeta del prototipo de co-retail para confirmar que los archivos anteriores aún no existen allí.</p>
@@ -236,7 +236,7 @@
       </ol>
 
       <div class="flow-box">
-        <code>variant.json</code> contiene los metadatos (versión, skill_manifest, script_manifest) necesarios para que una variante se registre como objetivo oficial de scaffolding. Es normal que este archivo falte o exista solo de forma mínima durante la etapa de prototipo de Fase A — la diferencia en sí es una señal de que "aún no ha sido promovido."
+        <code>variant.json</code> contiene los metadatos (versión, skill_manifest, script_manifest) necesarios para que una variante se registre como objetivo oficial de scaffolding. El andamiaje de la Fase A también genera este archivo, pero deja <code>description</code>, <code>variant_type</code> y campos similares como <code>TODO:</code> — que esos <code>TODO</code> sigan ahí es en sí la señal de que "aún no ha sido promovido."
       </div>
 
       <div class="tip-box">
@@ -280,12 +280,13 @@
           <div class="step-content">
             <strong>Revise los elementos de PROMOTION_CHECKLIST.md</strong>
             <p>La lista de verificación generalmente incluye elementos como "los scripts de verificación requeridos superan las pruebas," "paridad de plataforma asegurada" y "frontmatter de agente completo." Para co-retail, comience reconfirmando si <code>researcher.md</code> y <code>writer.md</code>, creados mediante la ruta de Fase A del Capítulo 13 §2, tienen todos los campos requeridos. Los dos scripts verifican cosas diferentes, así que ejecute cada uno por separado y revise los resultados de forma independiente.</p>
-            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>① Verificación de completitud del frontmatter de agente</strong> — confirme que los campos requeridos como nombre, tier y handoff están todos completados.</p>
+            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>① Verificación de definiciones de agentes</strong> — <code>bun run agent:verify</code> comprueba que las definiciones de <code>agents/</code> coincidan con el registro de <code>AGENTS.md</code> y <code>docs/context.md</code>, mientras que <code>bun run validate-agents</code> comprueba los campos requeridos y el frontmatter de ciclo de vida (incluidos los registros de <code>docs/lifecycle/agents/</code>).</p>
             <div style="position:relative">
-              <pre class="code-block">bun run agent:verify</pre>
+              <pre class="code-block">bun run agent:verify
+bun run validate-agents</pre>
               <button class="copy-btn">Copiar</button>
             </div>
-            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>② Verificación del manifiesto de habilidades</strong> — confirme que las habilidades referenciadas por la variante realmente existen y están desplegadas uniformemente en las cinco plataformas (.claude/.gemini/.agents/.codex/.hermes).</p>
+            <p style="font-size:13.5px;color:var(--text-dim);margin:12px 0 6px;"><strong>② Verificación de habilidades</strong> — valida los campos obligatorios del frontmatter de <code>SKILL.md</code> y los registros de gobernanza (<code>docs/lifecycle/skills/</code>). La paridad de despliegue entre las cinco plataformas (<code>.claude</code>/<code>.gemini</code>/<code>.agents</code>/<code>.codex</code>/<code>.hermes</code>) la comprueba <code>validate-templates.ts</code>, no este script.</p>
             <div style="position:relative">
               <pre class="code-block">bun scripts/validate-skills.ts</pre>
               <button class="copy-btn">Copiar</button>
@@ -299,11 +300,21 @@
             <div style="position:relative">
               <pre class="code-block">{
   "name": "co-retail",
-  "inherits_common": "1.0.0",
-  "skill_manifest": {
-    "variant_specific": ["campaign-research", "copywriting"]
+  "description": "Retail domain agent team",
+  "status": "beta",
+  "version": "0.1.0",
+  "inherits_common": "templates/common",
+  "lifecycle": {
+    "statusSince": "2026-07-14",
+    "lastTransition": "draft -> beta on 2026-07-14"
   },
-  "script_manifest": []
+  "skill_manifest": {
+    "variant_specific": [
+      { "name": "campaign-research", "used_by_agents": ["researcher"], "phases": [1] },
+      { "name": "copywriting", "used_by_agents": ["writer"], "phases": [3] }
+    ]
+  },
+  "script_manifest": { "local": [] }
 }</pre>
               <button class="copy-btn">Copiar</button>
             </div>
@@ -405,13 +416,14 @@
         <li>
           <div class="step-content">
             <strong>Confirme manualmente la paridad de plataforma</strong>
-            <p>Use diff para confirmar que los listados de directorios de comandos/habilidades/prompts en <code>.claude/</code>, <code>.gemini/</code>, <code>.agents/</code> y <code>.codex/</code> corresponden entre sí (paridad de cinco plataformas: Claude/Gemini/Antigravity/Codex/Hermes &mdash; Hermes se une mediante su espejo <code>.hermes/skills/</code>).</p>
+            <p>Para los comandos, <code>.claude/commands</code> es el SSOT y <code>.gemini/commands</code> y <code>.codex/prompts</code> son espejos 1:1 por nombre (<code>.agents/</code> no tiene directorio de comandos). Para las habilidades, cinco espejos deben corresponder a <code>.claude/skills</code>: <code>.gemini/skills</code>, <code>.agents/skills</code>, <code>.codex/skills</code> y <code>.hermes/skills</code>. Los comandos siguientes usan sustitución de procesos <code>&lt;(...)</code>, por lo que asumen bash/Git Bash.</p>
             <div style="position:relative">
               <pre class="code-block">diff &lt;(ls templates/co-retail/.claude/commands/) &lt;(ls templates/co-retail/.gemini/commands/)
-diff &lt;(ls templates/co-retail/.gemini/commands/) &lt;(ls templates/co-retail/.agents/commands/)
+diff &lt;(ls templates/co-retail/.claude/commands/) &lt;(ls templates/co-retail/.codex/prompts/)
 diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.gemini/skills/)
-diff &lt;(ls templates/co-retail/.gemini/skills/) &lt;(ls templates/co-retail/.agents/skills/)
-diff &lt;(ls templates/co-retail/.agents/skills/) &lt;(ls templates/co-retail/.codex/skills/)</pre>
+diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.agents/skills/)
+diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.codex/skills/)
+diff &lt;(ls templates/co-retail/.claude/skills/) &lt;(ls templates/co-retail/.hermes/skills/)</pre>
               <button class="copy-btn">Copiar</button>
             </div>
           </div>
@@ -429,7 +441,7 @@ diff &lt;(ls templates/co-retail/.agents/skills/) &lt;(ls templates/co-retail/.c
       </ol>
 
       <div class="flow-box">
-        El paso de conciliación del pipeline elimina la duplicación borrando archivos en <code>Projects/co-retail/</code> que son idénticos a los archivos comunes (L0/common). Sin embargo, los directorios de habilidades se excluyen intencionalmente de este paso de conciliación, por lo que después de la promoción necesitas confirmar por separado que las habilidades siguen existiendo en <code>.claude/skills/</code> y <code>.gemini/skills/</code>.
+        El paso de conciliación del pipeline elimina la duplicación borrando archivos en <code>Projects/co-retail/</code> que son idénticos a los archivos comunes (L0/common). Sin embargo, las habilidades de alcance nacional (country-scoped) son activos comunes gestionados por el registro y quedan excluidas de la promoción, por lo que después de la promoción necesitas confirmar por separado que las habilidades propias de la variante siguen existiendo en <code>.claude/skills/</code>, <code>.gemini/skills/</code>, <code>.agents/skills/</code>, <code>.codex/skills/</code> y <code>.hermes/skills/</code>.
       </div>
 
       <div class="note">

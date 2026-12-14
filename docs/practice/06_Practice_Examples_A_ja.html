@@ -273,10 +273,10 @@ cd harness-lab</pre>
               <pre class="code-block">cat > AGENTS.md << 'EOF'
 ## Agent: reviewer
 
-Role: Review text files for typos, logical flaws, and improvement points.
-Input: Path to the text file to be reviewed
-Output: List of typos, logical flaws, and improvement points
-Permissions: Read-only — does not directly modify files.
+役割: テキストファイルの誤字脱字、論理的な欠陥、改善点を検討する。
+入力: 検討対象のテキストファイルのパス
+出力: 誤字脱字・論理的欠陥・改善点のリスト
+権限: 読み取り専用 — ファイルを直接修正しない。
 EOF</pre>
               <button class="copy-btn">コピー</button>
             </div>
@@ -285,10 +285,10 @@ EOF</pre>
               <pre class="code-block">@'
 ## Agent: reviewer
 
-Role: Review text files for typos, logical flaws, and improvement points.
-Input: Path to the text file to be reviewed
-Output: List of typos, logical flaws, and improvement points
-Permissions: Read-only — does not directly modify files.
+役割: テキストファイルの誤字脱字、論理的な欠陥、改善点を検討する。
+入力: 検討対象のテキストファイルのパス
+出力: 誤字脱字・論理的欠陥・改善点のリスト
+権限: 読み取り専用 — ファイルを直接修正しない。
 '@ | Set-Content AGENTS.md</pre>
               <button class="copy-btn">コピー</button>
             </div>
@@ -665,13 +665,14 @@ handoff_to: reviewer (proceeds to review after draft completion)
         <ol class="step-list">
           <li>
             <div class="step-content">
-              <strong>① 設定ファイルの作成 (ターミナル) — <code>.claude/settings.json</code>がない場合は新規作成、ある場合は以下の二つのキーをマージ</strong>
+              <strong>① 設定ファイルの作成 (ターミナル) — 既存ファイルがある場合はバックアップしてから、以下の内容で上書きする</strong>
               <p class="text-dim" style="margin:6px 0;">macOS/Linux/Git Bashでは以下のコマンドをそのまま使用します。</p>
               <div class="warning-box">
                 このコマンドは<code>.claude/settings.json</code>ファイル全体を上書きします。既に他の設定が入っているファイルの場合は、既存の内容がすべて消えるため、必要な設定がある場合は事前にバックアップするか、以下の内容を手動でマージしてください。
               </div>
               <div style="position:relative">
-                <pre class="code-block">cat > .claude/settings.json << 'EOF'
+                <pre class="code-block">mkdir -p .claude
+cat > .claude/settings.json << 'EOF'
 {
   "env": {
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"

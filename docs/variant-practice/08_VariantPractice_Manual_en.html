@@ -90,7 +90,7 @@ ai-workspace-standards/                (cloned as the workspace root)
       <tr><td><code>co-safety</code></td><td>EHS/GxP compliance platform — industrial safety, process safety, and quality-regulation workflows</td></tr>
       <tr><td><code>co-learning</code> <span class="badge">beta</span></td><td>Personal AI-education courses — minimal three-agent roster (pm, exam-bank-steward, i18n-specialist) with an exam-bank-operations skill</td></tr>
           <tr><td><code>co-architect</code> <span class="badge">beta</span></td><td>Architecture-firm collaboration</td></tr>
-      <tr><td><code>co-utility</code> <span class="badge">beta</span></td><td>Standalone utility adoption only</td></tr>
+      <tr><td><code>co-utility</code> <span class="badge">beta</span> <span class="badge">adoption-only</span></td><td>Standalone utility adoption only — <code>adopt-project</code>/<code>project-to-variant</code> only; <code>new-project.ts</code> cannot scaffold it</td></tr>
     </tbody>
   </table>
 
@@ -98,9 +98,9 @@ ai-workspace-standards/                (cloned as the workspace root)
   <p>After cloning the repository into the workspace root with <code>git clone</code>, let's walk through, in order, the 5 core directories you should check first. This order matches the "runtime flow" covered in Chapter 7.</p>
   <ol style="margin:0 0 16px 20px;line-height:2.2;">
     <li><strong><code>CONSTITUTION.md</code></strong> — The file to read first. It defines the shared standards for the entire workspace (governance, PR workflow, multi-agent principles).</li>
-    <li><strong><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code></strong> — Check the file matching the AI coding tool you use. Each defines platform-specific behavior (hooks, slash commands, prompts, and agent dispatch rules).</li>
+    <li><strong><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code> / <code>HERMES.md</code></strong> — Check the file matching the AI coding tool you use. Each defines platform-specific behavior (hooks, slash commands, prompts, and agent dispatch rules).</li>
     <li><strong><code>AGENTS.md</code></strong> — The roster of agents callable in this workspace. Lets you see at a glance "who does what."</li>
-    <li><strong><code>templates/</code></strong> — All 16 variants live under this directory. Open each variant folder to examine its agent composition and governance pipeline.</li>
+    <li><strong><code>templates/</code></strong> — All 16 variants live under this directory. Open each variant folder to examine its agent composition and governance pipeline. Of these, <code>co-utility</code> is adoption-only and is not a <code>new-project.ts</code> scaffolding target.</li>
     <li><strong><code>scripts/</code></strong> — <code>new-project.ts</code> lives here. This script is the core command that clones a variant into an actual project.</li>
   </ol>
   <div class="note">This walkthrough is a short guide meant to give you a sense of "what this repository contains" before you get hands-on with agents in the Chapter 6 exercises. During the exercise, open just these 5 places first, and come back to explore the rest of the structure as needed.</div>
@@ -114,7 +114,11 @@ ai-workspace-standards/                (cloned as the workspace root)
   <p>What happens if you ignore this rule and drop it into a specific project folder as a submodule (e.g., <code>my-project/ai-workspace-standards/</code>)? Scripts like <code>new-project.ts</code> check for themselves whether they were "run from the workspace root," and since this condition is broken, scaffolding is either rejected outright, or path calculations go wrong and the project gets created in the wrong location. Worse, only that one project would inherit the shared rules, while any other project you create later would share none of them at all — undermining the very reason this repository exists: for the entire workspace to use the same standards.</p>
   <div style="position:relative">
   <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git C:\git
-cd C:\git</pre>
+cd C:\git
+
+# macOS / Linux (POSIX shell)
+git clone https://github.com/5throck/ai-workspace-standards.git ~/git
+cd ~/git</pre>
   <button class="copy-btn">Copy</button>
 </div>
 
@@ -128,14 +132,15 @@ git --version</pre>
   <p >💡 <strong>Key takeaway:</strong> once both commands print a version number successfully, your local environment is ready.</p>
 
   <h3 id="session-checklist">Session Start Checklist</h3>
-  <p>The session start checklist defined in <code>CONSTITUTION.md</code> follows this order.</p>
+  <p>Here is a summary of the session start checklist in <code>CONSTITUTION.md</code>. The authoritative source is the "Session start checklist" section of <code>CONSTITUTION.md</code>, and the item numbers follow it.</p>
   <ol style="margin:0 0 16px 20px;line-height:2;">
-    <li><strong>Set the git hooks path:</strong> <code>git config core.hooksPath .githooks</code></li>
-    <li><strong>Read CONSTITUTION.md:</strong> confirm the workspace's shared standards</li>
-    <li><strong>Read the project's docs/context.md:</strong> confirm the project's configuration</li>
-    <li><strong>Read AGENTS.md:</strong> confirm the agent roster for the project</li>
-    <li><strong>Check memory/YYYY-MM-DD.md:</strong> confirm context left over from previous sessions</li>
-    <li><strong>Load the skill(s) specified by docs/context.md</strong></li>
+    <li><strong>0. Forced hook activation:</strong> <code>git config core.hooksPath .githooks</code></li>
+    <li><strong>1. Read CONSTITUTION.md:</strong> confirm the workspace's shared standards</li>
+    <li><strong>2. Read the project's docs/context.md:</strong> confirm the project's configuration (skipped at the workspace root)</li>
+    <li><strong>3. Read AGENTS.md:</strong> confirm the agent roster for the project</li>
+    <li><strong>4. Read memory/MEMORY.md:</strong> confirm context from previous sessions (skip if the file does not exist)</li>
+    <li><strong>5. Load session skills:</strong> the skills listed under <code>## Session Start Skills</code> in <code>docs/context.md</code></li>
+    <li><strong>6. Check the governance backlog (workspace root only):</strong> <code>bun scripts/ticket.ts list --ready --kind manual</code> — surface any output to the user; say nothing when it prints nothing</li>
   </ol>
 
   <hr>
@@ -157,7 +162,7 @@ git --version</pre>
 </div>
   <p>If you want to pin a specific version when scaffolding, also specify <code>--version</code>.</p>
   <div style="position:relative">
-  <pre class="code-block">bun scripts/new-project.ts "my-project-name" --variant co-develop --version 1.4.0</pre>
+  <pre class="code-block">bun scripts/new-project.ts "my-project-name" --variant co-develop --version 0.34.0</pre>
   <button class="copy-btn">Copy</button>
 </div>
 

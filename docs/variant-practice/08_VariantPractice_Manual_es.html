@@ -90,7 +90,7 @@ ai-workspace-standards/                (clonado como la raíz del espacio de tra
       <tr><td><code>co-safety</code></td><td>Plataforma de cumplimiento EHS/GxP — flujos de trabajo de seguridad industrial, seguridad de procesos y regulación de calidad</td></tr>
       <tr><td><code>co-learning</code> <span class="badge">beta</span></td><td>Cursos personales de educación en IA — equipo mínimo de tres agentes (pm, exam-bank-steward, i18n-specialist) con la skill exam-bank-operations</td></tr>
           <tr><td><code>co-architect</code> <span class="badge">beta</span></td><td>Colaboración de arquitectura</td></tr>
-      <tr><td><code>co-utility</code> <span class="badge">beta</span></td><td>Adopción de utilidades independientes</td></tr>
+      <tr><td><code>co-utility</code> <span class="badge">beta</span> <span class="badge">adoption-only</span></td><td>Adopción de utilidades independientes — solo <code>adopt-project</code>/<code>project-to-variant</code>; <code>new-project.ts</code> no puede crear proyectos con ella</td></tr>
     </tbody>
   </table>
 
@@ -98,9 +98,9 @@ ai-workspace-standards/                (clonado como la raíz del espacio de tra
   <p>Después de clonar el repositorio en la raíz del espacio de trabajo con <code>git clone</code>, recorramos en orden los 5 directorios principales que debe verificar primero. Este orden coincide con el "flujo de ejecución" cubierto en el Capítulo 7.</p>
   <ol style="margin:0 0 16px 20px;line-height:2.2;">
     <li><strong><code>CONSTITUTION.md</code></strong> — El archivo que debe leerse primero. Define los estándares compartidos para todo el espacio de trabajo (gobernanza, flujo de trabajo de PR, principios multiagente).</li>
-    <li><strong><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code></strong> — Verifique el archivo que coincide con la herramienta de codificación con IA que usa. Cada uno define el comportamiento específico de la plataforma (ganchos, comandos de barra, prompts y reglas de despacho de agentes).</li>
+    <li><strong><code>CLAUDE.md</code> / <code>GEMINI.md</code> / <code>CODEX.md</code> / <code>HERMES.md</code></strong> — Verifique el archivo que coincide con la herramienta de codificación con IA que usa. Cada uno define el comportamiento específico de la plataforma (ganchos, comandos de barra, prompts y reglas de despacho de agentes).</li>
     <li><strong><code>AGENTS.md</code></strong> — El registro de agentes invocables en este espacio de trabajo. Permite ver de un vistazo "quién hace qué."</li>
-    <li><strong><code>templates/</code></strong> — Todas las 16 variantes disponibles se encuentran bajo este directorio. Abra cada carpeta de variante para examinar su composición de agentes y su pipeline de gobernanza.</li>
+    <li><strong><code>templates/</code></strong> — Todas las 16 variantes disponibles se encuentran bajo este directorio. Abra cada carpeta de variante para examinar su composición de agentes y su pipeline de gobernanza. De ellas, <code>co-utility</code> es adoption-only y no es un destino de andamiaje de <code>new-project.ts</code>.</li>
     <li><strong><code>scripts/</code></strong> — <code>new-project.ts</code> se encuentra aquí. Este script es el comando principal que clona una variante en un proyecto real.</li>
   </ol>
   <div class="note">Este recorrido es una guía breve destinada a darle una idea de "qué contiene este repositorio" antes de trabajar de forma práctica con agentes en los ejercicios del Capítulo 6. Durante el ejercicio, abra primero estos 5 lugares, y vuelve para explorar el resto de la estructura según sea necesario.</div>
@@ -114,7 +114,11 @@ ai-workspace-standards/                (clonado como la raíz del espacio de tra
   <p>¿Qué pasa si ignora esta regla y lo coloca en una carpeta de proyecto específica como un submódulo (por ejemplo, <code>mi-proyecto/ai-workspace-standards/</code>)? Scripts como <code>new-project.ts</code> verifican por sí mismos si se ejecutaron "desde la raíz del espacio de trabajo," y dado que esta condición se rompe, el andamiaje se rechaza de plano, o los cálculos de ruta salen mal y el proyecto se crea en la ubicación equivocada. Peor aún, solo ese proyecto heredaría las reglas compartidas, mientras que cualquier otro proyecto que cree más adelante no heredaría ninguna de ellas — socavando la razón misma por la que existe este repositorio: que todo el espacio de trabajo use los mismos estándares.</p>
   <div style="position:relative">
   <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git C:\git
-cd C:\git</pre>
+cd C:\git
+
+# macOS / Linux (intérprete POSIX)
+git clone https://github.com/5throck/ai-workspace-standards.git ~/git
+cd ~/git</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 
@@ -128,14 +132,15 @@ git --version</pre>
   <p >💡 <strong>Clave:</strong> una vez que ambos comandos imprimen un número de versión con éxito, su entorno local está listo.</p>
 
   <h3 id="session-checklist">Lista de verificación de inicio de sesión</h3>
-  <p>La lista de verificación de inicio de sesión definida en <code>CONSTITUTION.md</code> sigue este orden.</p>
+  <p>Este es un resumen de la lista de verificación de inicio de sesión de <code>CONSTITUTION.md</code>. La fuente autoritativa es la sección "Session start checklist" de <code>CONSTITUTION.md</code>, y la numeración de los ítems la sigue.</p>
   <ol style="margin:0 0 16px 20px;line-height:2;">
-    <li><strong>Establecer la ruta de los ganchos de git:</strong> <code>git config core.hooksPath .githooks</code></li>
-    <li><strong>Leer CONSTITUTION.md:</strong> confirmar los estándares compartidos del espacio de trabajo</li>
-    <li><strong>Leer el docs/context.md del proyecto:</strong> confirmar la configuración del proyecto</li>
-    <li><strong>Leer AGENTS.md:</strong> confirmar el registro de agentes del proyecto</li>
-    <li><strong>Verificar memory/YYYY-MM-DD.md:</strong> confirmar el contexto dejado por sesiones anteriores</li>
-    <li><strong>Cargar las habilidad(es) especificadas por docs/context.md</strong></li>
+    <li><strong>0. Activación forzada de ganchos:</strong> <code>git config core.hooksPath .githooks</code></li>
+    <li><strong>1. Leer CONSTITUTION.md:</strong> confirmar los estándares compartidos del espacio de trabajo</li>
+    <li><strong>2. Leer el docs/context.md del proyecto:</strong> confirmar la configuración del proyecto (se omite en la raíz del espacio de trabajo)</li>
+    <li><strong>3. Leer AGENTS.md:</strong> confirmar el registro de agentes del proyecto</li>
+    <li><strong>4. Leer memory/MEMORY.md:</strong> confirmar el contexto de sesiones anteriores (se omite si el archivo no existe)</li>
+    <li><strong>5. Cargar las habilidades de sesión:</strong> las listadas en <code>## Session Start Skills</code> de <code>docs/context.md</code></li>
+    <li><strong>6. Revisar el backlog de gobernanza (solo la raíz del espacio de trabajo):</strong> <code>bun scripts/ticket.ts list --ready --kind manual</code> — muestre cualquier salida al usuario; no diga nada si no imprime nada</li>
   </ol>
 
   <hr>
@@ -157,7 +162,7 @@ git --version</pre>
 </div>
   <p>Si desea fijar una versión específica al crear el proyecto, también especifique <code>--version</code>.</p>
   <div style="position:relative">
-  <pre class="code-block">bun scripts/new-project.ts "mi-nombre-de-proyecto" --variant co-develop --version 1.4.0</pre>
+  <pre class="code-block">bun scripts/new-project.ts "mi-nombre-de-proyecto" --variant co-develop --version 0.34.0</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 

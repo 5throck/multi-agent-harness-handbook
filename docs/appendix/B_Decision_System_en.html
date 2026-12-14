@@ -96,7 +96,7 @@
   <ul>
     <li>Managed via <code>scripts/ticket.ts</code>, stored as git-tracked files in <code>tickets/governance/</code></li>
     <li>A <code>kind: manual</code> ticket with a <code>not_before</code> date stays hidden from <code>list --ready --kind manual</code> until that date passes — a <strong>soak reservation</strong></li>
-    <li>The state machine is <code>backlog → waiting → review → done</code></li>
+    <li>The state machine is <code>backlog → waiting → running → review → done</code>, and <code>failed</code> is the failure end state (a retry returns the ticket to <code>waiting</code> and increments <code>attempts</code>)</li>
     <li>When ready tickets surface at session start or the weekly check, the PM resolves pure decisions via review→done and dispatches implementation needs through the normal PM Gateway</li>
   </ul>
   <p>It is a device that records "we choose not to decide now" itself. Not forgetting — reserving.</p>

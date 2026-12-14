@@ -169,7 +169,7 @@
 
   <h2 id="s2-skill-lifecycle">Ciclo de Vida de la Habilidad</h2>
 
-  <p>Una habilidad es una unidad reutilizable de comportamiento que un agente puede invocar durante una sesión. Se define mediante un archivo <code>SKILL.md</code> y se coloca en un plugin o en el directorio <code>.claude/skills/</code> del espacio de trabajo. El ciclo de vida de una habilidad consta de las siguientes cinco etapas.</p>
+  <p>Una habilidad es una unidad reutilizable de comportamiento que un agente puede invocar durante una sesión. Se define mediante un archivo <code>SKILL.md</code>; en este workspace la copia canónica (SSOT) vive en <code>skills/&lt;name&gt;/SKILL.md</code>, y los directorios de habilidades bajo <code>.claude/</code>, <code>.gemini/</code>, <code>.agents/</code>, <code>.codex/</code> y <code>.hermes/</code> son espejos sincronizados. El ciclo de vida de una habilidad consta de las siguientes cinco etapas.</p>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
     <svg role="img" aria-label="Variant creation flow diagram" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -237,7 +237,7 @@
   <p>Despliegue una habilidad verificada en un entorno donde los agentes puedan realmente invocarla. Concretamente, el despliegue significa lo siguiente.</p>
   <ul>
     <li>Cambiar <code>status</code> a <code>active</code> para que se incluya entre los candidatos de autoselección del agente</li>
-    <li>Registrarla en el directorio <code>.claude/skills/</code> del espacio de trabajo o en un registro de plugin según sea necesario</li>
+    <li>Registrarla en <code>skills/</code> del espacio de trabajo (sincronizando los espejos de plataforma) o en un registro de plugin según sea necesario</li>
     <li>Declarar la dependencia en el frontmatter de cualquier agente que use esta habilidad</li>
   </ul>
   <p>Después del despliegue, realice una revisión manual para confirmar que la habilidad se dispara y ejecuta correctamente durante una sesión de agente.</p>
@@ -375,7 +375,7 @@
   <p>Se considera que un script está en estado <code>draft</code> inmediatamente después de ser escrito.</p>
 
   <h3 id="s2-script-lint">Analizar — Análisis Estático</h3>
-  <p>Ejecute análisis estático (lint) sobre el script escrito. En un espacio de trabajo basado en TypeScript, use <code>bun run lint</code> o <code>tsc --noEmit</code> para verificar lo siguiente.</p>
+  <p>Ejecute análisis estático (lint) sobre el script escrito. En un espacio de trabajo basado en TypeScript, use <code>bun run lint:scripts</code> o <code>tsc --noEmit</code> para verificar lo siguiente.</p>
   <ul>
     <li>Sin errores de tipo</li>
     <li>Sin variables o imports no utilizados</li>
@@ -407,7 +407,7 @@
   <ul>
     <li>Elimine la entrada del script de <code>package.json</code></li>
     <li>Elimine la dependencia de cualquier otro script que lo llamaba, y actualícelo para usar la ruta de reemplazo</li>
-    <li>Mueva el archivo en sí a un directorio de archivo como <code>scripts/_deprecated/</code>, o consérvelo con un marcador de comentario <code>@deprecated</code></li>
+    <li>Deje el archivo en su directorio, marque su fila de <code>SCRIPTS.md</code> con <code>status</code> <code>deprecated</code> y un <code>removal-date</code> (al menos 90 días), y consérvelo con un marcador de comentario <code>@deprecated</code></li>
   </ul>
 
   <div class="note">
@@ -422,12 +422,10 @@
   <p>Hasta ahora hemos descrito tres tipos de ciclos de vida como pipelines. Hay una distinción aquí que no debe confundirse — <strong>ciclo de vida</strong> y <strong>estado</strong> son conceptos diferentes.</p>
   <ul>
     <li>Un <strong>ciclo de vida</strong> se refiere a la <strong>secuencia completa de etapas</strong> por las que pasa un componente. Para un agente, el pipeline de cinco etapas mismo — Crear → Verificar → Operar → Mejorar → Deprecar — es el ciclo de vida.</li>
-    <li>El <strong>estado</strong> es una instantánea de <strong>dónde se encuentra el componente actualmente</strong> en un momento dado. El campo <code>status</code> en el frontmatter YAML (<code>draft</code>, <code>active</code>, <code>deprecated</code>, <code>retired</code>) es el mecanismo que almacena este valor de estado.</li>
+    <li>El <strong>estado</strong> es una instantánea de <strong>dónde se encuentra el componente actualmente</strong> en un momento dado. El campo <code>status</code> en el frontmatter YAML (<code>draft</code>, <code>active</code>, <code>deprecated</code>, <code>archived</code>) es el mecanismo que almacena este valor de estado.</li>
   </ul>
   <p>Para usar una analogía, el ciclo de vida es un "mapa de ruta del metro", y el estado es la pantalla en tiempo real que muestra "en qué estación está el tren actualmente." Hacia dónde se dirige el tren (la ruta) está fijo, pero dónde se encuentra actualmente (la estación) cambia momento a momento.</p>
   <div class="note">El estado a nivel de ejecución del flujo de trabajo — por ejemplo, el Pipeline de Fases definido por el PM en el <a href="../workflows/11_Workflows_Chapter_es.html">Capítulo 11</a> (Fase 0: solicitud recibida → Fase 1: diseño → … → Fase 6: sincronización completada) — es una dimensión diferente del estado del campo <code>status</code> de un componente individual. El primero es "en qué etapa está el trabajo", mientras que el segundo es "dónde está el componente mismo en su ciclo de vida."</div>
-
-  <p>Aunque los ciclos de vida de agentes, habilidades y scripts se definen cada uno independientemente, están estrechamente interconectados en un espacio de trabajo real.</p>
 
   <p>Aunque los ciclos de vida de agentes, habilidades y scripts se definen cada uno independientemente, están estrechamente interconectados en un espacio de trabajo real.</p>
 

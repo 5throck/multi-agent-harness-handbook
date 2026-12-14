@@ -169,7 +169,7 @@
 
   <h2 id="s2-skill-lifecycle">スキルのライフサイクル</h2>
 
-  <p>スキルは、エージェントがセッション中に呼び出せる再利用可能な動作単位です。<code>SKILL.md</code> ファイルとして定義され、プラグインやワークスペースの <code>.claude/skills/</code> に配置されます。スキルのライフサイクルは次の5段階で構成されます。</p>
+  <p>スキルは、エージェントがセッション中に呼び出せる再利用可能な動作単位です。<code>SKILL.md</code> ファイルとして定義されます。このワークスペースでは正本（SSOT）を<code>skills/&lt;name&gt;/SKILL.md</code>に置き、<code>.claude/</code>・<code>.gemini/</code>・<code>.agents/</code>・<code>.codex/</code>・<code>.hermes/</code>のスキルディレクトリは同期されたミラーです。スキルのライフサイクルは次の5段階で構成されます。</p>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
     <svg role="img" aria-label="Variant creation flow diagram" viewBox="0 0 600 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
@@ -237,7 +237,7 @@
   <p>検証済みのスキルを、エージェントが実際に呼び出せる環境に配備します。配備とは、具体的には次のことを意味します。</p>
   <ul>
     <li><code>status</code> を <code>active</code> に変更し、エージェントの自動選択対象に含める</li>
-    <li>必要に応じてワークスペースの <code>.claude/skills/</code> やプラグインレジストリに登録する</li>
+    <li>必要に応じてワークスペースのSSOTである<code>skills/</code>に登録してプラットフォームミラーを同期するか、プラグインレジストリに登録する</li>
     <li>当該スキルを使用するエージェントのフロントマターに依存関係を明示する</li>
   </ul>
   <p>配備後は、エージェントのセッション内でスキルが正常にトリガーされ実行されるかを確認する手動レビューを実施します。</p>
@@ -375,7 +375,7 @@
   <p>作成直後のスクリプトは <code>draft</code> 状態とみなされます。</p>
 
   <h3 id="s2-script-lint">Lint — 静的解析</h3>
-  <p>作成されたスクリプトに対して静的解析（lint）を実施します。TypeScriptベースのワークスペースでは、<code>bun run lint</code> または <code>tsc --noEmit</code> を使用して次の点を確認します。</p>
+  <p>作成されたスクリプトに対して静的解析（lint）を実施します。TypeScriptベースのワークスペースでは、<code>bun run lint:scripts</code> または <code>tsc --noEmit</code> を使用して次の点を確認します。</p>
   <ul>
     <li>型エラーがないこと</li>
     <li>使用されていない変数やインポートがないこと</li>
@@ -407,7 +407,7 @@
   <ul>
     <li><code>package.json</code> から当該スクリプトの項目を削除する</li>
     <li>このスクリプトを呼び出していた他のスクリプトから依存関係を除去し、代替パスへ更新する</li>
-    <li>ファイル自体は <code>scripts/_deprecated/</code> のようなアーカイブディレクトリへ移動するか、コメントに <code>@deprecated</code> を明示して保存する</li>
+    <li>ファイルはディレクトリにそのまま置き、<code>SCRIPTS.md</code> の行の <code>status</code> を <code>deprecated</code> にし <code>removal-date</code>（最低90日）を記録したうえで、コメントに <code>@deprecated</code> を明示して保存する</li>
   </ul>
 
   <div class="note">
@@ -422,12 +422,10 @@
   <p>ここまで、3種類のライフサイクルをパイプラインとして説明してきました。ここで混同してはならない区別が一つあります — <strong>ライフサイクル（lifecycle）</strong>と<strong>状態（state）</strong>は異なる概念です。</p>
   <ul>
     <li><strong>ライフサイクル</strong>とは、コンポーネントが経る<strong>一連の段階</strong>全体を指します。エージェントであれば、Create → Verify → Operate → Improve → Deprecate という5段階のパイプライン自体がライフサイクルです。</li>
-    <li><strong>状態</strong>とは、特定の時点でそのコンポーネントが<strong>どこにあるか</strong>を示すスナップショットです。YAMLフロントマターの <code>status</code> フィールド（<code>draft</code>、<code>active</code>、<code>deprecated</code>、<code>retired</code>）が、まさにこの状態の値を保存する仕組みです。</li>
+    <li><strong>状態</strong>とは、特定の時点でそのコンポーネントが<strong>どこにあるか</strong>を示すスナップショットです。YAMLフロントマターの <code>status</code> フィールド（<code>draft</code>、<code>active</code>、<code>deprecated</code>、<code>archived</code>）が、まさにこの状態の値を保存する仕組みです。</li>
   </ul>
   <p>たとえるなら、ライフサイクルは「地下鉄の路線図」であり、状態は「現在、列車がどの駅にいるか」を示すリアルタイム表示板です。列車がどこへ向かうべきか（路線）は固定されていますが、今どこにいるか（駅）は刻々と変化します。</p>
   <div class="note">ワークフロー実行レベルの状態 — 例えば、<a href="../workflows/11_Workflows_Chapter_ja.html">第11章</a>でPMが定義する Phase Pipeline（Phase 0: 要求受領 → Phase 1: 設計 → … → Phase 6: 同期完了）— は、個々のコンポーネントの <code>status</code> フィールドとはまた別の次元の状態です。前者は「作業がどの段階にあるか」であり、後者は「このコンポーネント自体がライフサイクルのどこにあるか」です。</div>
-
-  <p>エージェント・スキル・スクリプトのライフサイクルはそれぞれ独立して定義されていますが、実際のワークスペースでは密接に結びついています。</p>
 
   <p>エージェント・スキル・スクリプトのライフサイクルはそれぞれ独立して定義されていますが、実際のワークスペースでは密接に結びついています。</p>
 

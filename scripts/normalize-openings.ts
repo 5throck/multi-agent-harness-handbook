@@ -32,10 +32,23 @@ function walk(dir: string): string[] {
   });
 }
 
+// Character-level tag stripping: markup delimiters are consumed, never re-emitted,
+// so no tag fragment can survive in the returned text.
 function stripTags(html: string): string {
-  const withoutBlocks = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ");
-  const withoutTags = withoutBlocks.replace(/<[^>]*>/g, "");
-  return withoutTags.replace(/[<>]/g, " ").replace(/\s+/g, " ").trim();
+  let text = "";
+  let depth = 0;
+  for (const ch of html) {
+    if (ch === "<") {
+      depth++;
+      continue;
+    }
+    if (ch === ">") {
+      if (depth > 0) depth--;
+      continue;
+    }
+    if (depth === 0) text += ch;
+  }
+  return text.replace(/\s+/g, " ").trim();
 }
 
 const changed: string[] = [];

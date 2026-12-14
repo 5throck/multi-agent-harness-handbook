@@ -10,7 +10,7 @@
 // Usage:
 //   bun run scripts/extract-document-meta.ts --docs-dir docs
 
-import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { getDocsDir, configureDocsDir } from "./nav-utils.ts";
 
@@ -23,8 +23,10 @@ interface DocMetaEntry {
 }
 
 const args = process.argv.slice(2);
+let dryRun = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--docs-dir") configureDocsDir(args[++i]);
+  if (args[i] === "--dry-run") dryRun = true;
 }
 
 const docsDir = getDocsDir();
@@ -64,10 +66,23 @@ function decodeEntities(text: string): string {
   return text.replace(/&(?:[a-zA-Z]+|#\d+);/g, (match) => ENTITIES[match] ?? match);
 }
 
+// Character-level tag stripping: markup delimiters are consumed, never re-emitted,
+// so no tag fragment can survive in the returned text.
 function stripTags(html: string): string {
-  const withoutBlocks = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ");
-  const withoutTags = withoutBlocks.replace(/<[^>]*>/g, "");
-  return withoutTags.replace(/[<>]/g, " ").replace(/\s+/g, " ").trim();
+  let text = "";
+  let depth = 0;
+  for (const ch of html) {
+    if (ch === "<") {
+      depth++;
+      continue;
+    }
+    if (ch === ">") {
+      if (depth > 0) depth--;
+      continue;
+    }
+    if (depth === 0) text += ch;
+  }
+  return text.replace(/\s+/g, " ").trim();
 }
 
 const entries: DocMetaEntry[] = [];
@@ -105,17 +120,35 @@ for (const file of walk(docsDir).sort()) {
 const outDir = join(repoRoot, "data");
 mkdirSync(outDir, { recursive: true });
 const outPath = join(outDir, "document-meta.json");
-writeFileSync(
-  outPath,
-  JSON.stringify(
-    {
-      schema: 1,
-      note: "Internal registry. Not rendered in the published handbook.",
-      documents: entries,
-    },
-    null,
-    2,
-  ) + "\n",
-);
 
-console.log(`extract-document-meta: wrote ${entries.length} entries to ${relative(repoRoot, outPath)}`);
+// The registry is the only remaining home for this metadata, so refuse to wipe it
+// when the pages no longer carry inline blocks.
+if (entries.length === 0 && existsSync(outPath)) {
+  const existing = JSON.parse(readFileSync(outPath, "utf8"));
+  const existingCount = Array.isArray(existing.documents) ? existing.documents.length : 0;
+  if (existingCount > 0) {
+    console.error(
+      `extract-document-meta: found 0 inline blocks but ${relative(repoRoot, outPath)} holds ${existingCount} entries — refusing to overwrite. Edit the registry directly.`,
+    );
+    process.exit(1);
+  }
+}
+
+if (!dryRun) {
+  writeFileSync(
+    outPath,
+    JSON.stringify(
+      {
+        schema: 1,
+        note: "Internal registry. Not rendered in the published handbook.",
+        documents: entries,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
+}
+
+console.log(
+  `extract-document-meta: ${dryRun ? "would write" : "wrote"} ${entries.length} entries to ${relative(repoRoot, outPath)}`,
+);

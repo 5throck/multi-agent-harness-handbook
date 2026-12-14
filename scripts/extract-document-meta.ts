@@ -46,18 +46,28 @@ function langOf(file: string): string {
   return "ko";
 }
 
-function stripTags(html: string): string {
-  return html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const ENTITIES: Record<string, string> = {
+  "&nbsp;": " ",
+  "&amp;": "&",
+  "&lt;": "<",
+  "&gt;": ">",
+  "&quot;": '"',
+  "&#39;": "'",
+  "&middot;": "·",
+  "&rarr;": "→",
+  "&mdash;": "—",
+  "&ndash;": "–",
+};
+
+// Single pass so a decoded "&" is never decoded again.
+function decodeEntities(text: string): string {
+  return text.replace(/&(?:[a-zA-Z]+|#\d+);/g, (match) => ENTITIES[match] ?? match);
 }
 
-function unescapeHtml(text: string): string {
-  return text
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'");
+function stripTags(html: string): string {
+  const withoutBlocks = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ");
+  const withoutTags = withoutBlocks.replace(/<[^>]*>/g, "");
+  return withoutTags.replace(/[<>]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 const entries: DocMetaEntry[] = [];
@@ -77,8 +87,8 @@ for (const file of walk(docsDir).sort()) {
     }
     const labelMatch = line.match(/<span class="document-meta-label">([\s\S]*?)<\/span>\s*:/);
     if (!labelMatch) continue;
-    const label = unescapeHtml(stripTags(labelMatch[1]));
-    const value = unescapeHtml(stripTags(line.slice(labelMatch[0].length)));
+    const label = decodeEntities(stripTags(labelMatch[1]));
+    const value = decodeEntities(stripTags(line.slice(labelMatch[0].length)));
     fields[label] = value;
   }
 
@@ -86,7 +96,7 @@ for (const file of walk(docsDir).sort()) {
   entries.push({
     path: relative(repoRoot, file),
     lang: langOf(file),
-    title: titleMatch ? unescapeHtml(stripTags(titleMatch[1])) : "",
+    title: titleMatch ? decodeEntities(stripTags(titleMatch[1])) : "",
     fields,
     links,
   });

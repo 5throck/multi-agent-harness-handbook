@@ -33,7 +33,9 @@ function walk(dir: string): string[] {
 }
 
 function stripTags(html: string): string {
-  return html.replace(/<[^>]+>/g, "");
+  const withoutBlocks = html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ");
+  const withoutTags = withoutBlocks.replace(/<[^>]*>/g, "");
+  return withoutTags.replace(/[<>]/g, " ").replace(/\s+/g, " ").trim();
 }
 
 const changed: string[] = [];

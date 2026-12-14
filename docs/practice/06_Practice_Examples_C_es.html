@@ -371,7 +371,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Habiendo terminado G-1, un practicante en la misma carpeta <code>harness-lab/</code> primero especifica un segundo rol, <code>writer</code>, en <code>AGENTS.md</code> y <code>agents/writer.md</code> de la misma manera que en G-1. Observa cómo el PM de Codex primero redacta el texto como el rol writer, y luego cambia — dentro de la misma sesión — al rol reviewer para criticar el resultado, manteniendo el orden intacto. La diferencia clave con Claude/Antigravity es que ambos roles son simplemente "ejecutados" secuencialmente por el mismo PM — nunca se genera una instancia separada.
+        Con las especificaciones de G-1, observe cómo writer redacta un borrador y reviewer lo revisa después. Este ejemplo usa roles secuenciales en una sesión; Codex también puede delegar a subagentes con contextos separados si el entorno y la política lo permiten.
       </div>
 
       <div class="note">
@@ -400,7 +400,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">Resultado final</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">completo</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">Claude/Antigravity generan una instancia separada para cada uno de writer.md/reviewer.md, pero Codex tiene <strong>una única sesión de PM "ejecutando" cada rol por turno</strong> — las cuatro cajas son el mismo PM.</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">El diagrama muestra roles secuenciales en una sesión. En entornos compatibles también es posible delegar a subagentes separados.</p>
       </div>
 
       <div class="cmd-list">
@@ -493,7 +493,7 @@ EOF</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                El PM primero lee <code>agents/writer.md</code>, carga las restricciones del rol writer (escritura permitida, solo borrador) en el contexto, y genera <code>draft.txt</code>. Solo después de que eso termina lee de nuevo <code>agents/reviewer.md</code> y "se pone" el rol de revisor de solo lectura esta vez para revisar draft.txt — no se genera ninguna instancia separada; en cambio, <strong>solo cambia qué archivo de rol referencia la misma sesión/el mismo PM</strong>. Coordinar el orden entre los dos roles también es tarea de este mismo PM.
+                El PM consulta <code>agents/writer.md</code> para crear <code>draft.txt</code> y después lo revisa según <code>agents/reviewer.md</code>. Espere a que termine el borrador antes de revisarlo. Puede usar subagentes separados si el entorno y la política lo permiten.
               </div>
             </div>
           </li>
@@ -581,7 +581,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">Resultado</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">2x secuencial</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ Las definiciones de rol se escriben una vez — el PM decide secuencialmente, por solicitud, qué rol "ejecutar" y cuántas veces (sin fan-out)</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">Este diagrama es un ejemplo secuencial. Las revisiones independientes pueden delegarse en paralelo si el entorno y la política lo permiten.</text>
         </svg>
       </div>
 

@@ -371,7 +371,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        G-1を終えた実務者が同じ<code>harness-lab/</code>フォルダで、2つ目の役割<code>writer</code>もG-1と同じ方式で<code>AGENTS.md</code>と<code>agents/writer.md</code>にまず明記する。Codex PMがwriter役割として先に下書きを書き、同じセッション内でreviewer役割に切り替えてその結果を批評する過程を、順序を守りながら観察する — 両方の役割とも同じPMが順番に「演じる」だけで、別のインスタンスがスポーンされないという点がClaude/Antigravityとの核心的な違いである。
+        G-1の役割仕様を使い、writerの下書き後にreviewerが検討する順序を観察します。これは同一セッション内の例であり、環境と方針が許せばCodexは別コンテキストのサブエージェントにも委任できます。
       </div>
 
       <div class="note">
@@ -400,7 +400,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">最終成果物</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">完成</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">Claude/Antigravityはwriter.md/reviewer.mdそれぞれのインスタンスをスポーンするが、Codexは<strong>単一のPMセッションが役割だけ変えて順番に「演じる」</strong> — 4つのボックスすべて同じPMである。</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">この図は同一セッションの順次実行例です。対応環境では別のサブエージェントへの委任も可能です。</p>
       </div>
 
       <div class="cmd-list">
@@ -493,7 +493,7 @@ EOF</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                PMはまず<code>agents/writer.md</code>を読み、writer役割の制約(書き込み許可、下書きのみ作成)をコンテキストに読み込んで<code>draft.txt</code>を生成する。その作業が終わってから<code>agents/reviewer.md</code>を新たに読み、今度は読み取り専用のレビュアーとして「役割を着替え」てdraft.txtを検討する — 別のインスタンスがスポーンされるのではなく、<strong>同じセッション・同じPMが参照する役割ファイルだけが変わる</strong>のである。2つの役割の順序を調整するのもこのPM自身の仕事である。
+                PMは<code>agents/writer.md</code>を参照して<code>draft.txt</code>を作成し、完了後に<code>agents/reviewer.md</code>に従って検討します。環境と方針が許せば別のサブエージェントも利用できます。
               </div>
             </div>
           </li>
@@ -581,7 +581,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">結果</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">順次2回</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ 役割定義は1回 — PMがリクエストごとにどの役割を何回「演じる」かを順次決定(ファンアウトなし)</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">図は順次実行の例です。独立レビューは環境と方針が許せば並列委任できます。</text>
         </svg>
       </div>
 

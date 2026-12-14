@@ -322,7 +322,7 @@ Permissions: Read-only — does not modify the file directly.
             </div>
           </li>
         </ol>
-        <p class="text-dim" style="margin-top:10px;"><strong>The same applies in Claude Code (CLI)</strong> — running <code>claude</code> in a terminal and pasting the same sentences from steps ②③ into the chat causes the command-line interface (CLI) to read the AGENTS.md spec the same way and directly create/call <code>.claude/agents/reviewer.md</code>. The one difference in the CLI is that automation hooks such as <code>PostToolUse</code> fire additionally (hooks don't fire in the App).</p>
+        <p class="text-dim" style="margin-top:10px;"><strong>Try Claude Code (CLI) too</strong> — run <code>claude</code> in a terminal and use requests ②③. Where supported, verify creation and invocation of <code>.claude/agents/reviewer.md</code>. Hook execution in CLI and Desktop depends on version and configuration; Desktop execution has been observed intermittently, so verify it in your environment.</p>
       </div>
 
       <div class="tip-box">
@@ -805,68 +805,9 @@ EOF</pre>
         </div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
-        <div >Model Tier Comparison Chart</div>
-        <svg role="img" aria-label="Practice example A result diagram" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
-          <!-- Table header -->
-          <rect x="0" y="0" width="520" height="30" rx="6" fill="var(--bg3)"/>
-          <text x="52" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Model</text>
-          <text x="178" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Speed</text>
-          <text x="338" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Cost</text>
-          <text x="465" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">Quality</text>
+      <div class="tip-box">Speed, cost, and quality vary with the task and environment. Measure with the same input and criteria, and record your results. Select only available models and verify which model actually ran. If only one is available, evaluate that model with the same input.</div>
 
-          <!-- Row 1: haiku -->
-          <rect x="0" y="34" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="52" y="63" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="14" font-weight="700" fill="var(--accent)">haiku</text>
-          <!-- Speed bar: fast -->
-          <rect x="110" y="46" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="178" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Fast</text>
-          <!-- Cost bar: low -->
-          <rect x="270" y="46" width="68" height="16" rx="4" fill="var(--accent-green)" opacity="0.6"/>
-          <text x="304" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Low</text>
-          <!-- Quality bar: basic -->
-          <rect x="400" y="46" width="65" height="16" rx="4" fill="var(--accent-amber)" opacity="0.6"/>
-          <text x="433" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Basic</text>
-          <!-- Quality description -->
-          <text x="490" y="53" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">Routine Tasks</text>
-          <text x="490" y="65" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">Typo Checks</text>
-
-          <!-- Row 2: sonnet -->
-          <rect x="0" y="88" width="520" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="52" y="117" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="14" font-weight="700" fill="var(--accent-purple)">sonnet</text>
-          <!-- Speed bar: medium -->
-          <rect x="110" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="155" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Medium</text>
-          <!-- Cost bar: medium -->
-          <rect x="270" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="315" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Medium</text>
-          <!-- Quality bar: good -->
-          <rect x="400" y="100" width="100" height="16" rx="4" fill="var(--accent-purple)" opacity="0.6"/>
-          <text x="450" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Good</text>
-          <!-- Quality description -->
-          <text x="490" y="107" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">General Review</text>
-          <text x="490" y="119" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">Code Review</text>
-
-          <!-- Row 3: opus -->
-          <rect x="0" y="142" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="52" y="171" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="14" font-weight="700" fill="var(--accent-red)">opus</text>
-          <!-- Speed bar: slow -->
-          <rect x="110" y="154" width="45" height="16" rx="4" fill="var(--accent-red)" opacity="0.7"/>
-          <text x="133" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Slow</text>
-          <!-- Cost bar: high -->
-          <rect x="270" y="154" width="135" height="16" rx="4" fill="var(--accent-red)" opacity="0.6"/>
-          <text x="338" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">High</text>
-          <!-- Quality bar: excellent -->
-          <rect x="400" y="154" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="468" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">Excellent</text>
-          <!-- Quality description -->
-          <text x="490" y="161" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">Complex Logic</text>
-          <text x="490" y="173" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="9" fill="var(--text-dim)">Architecture</text>
-
-          <!-- Bottom note -->
-          <text x="260" y="212" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ Light roles = fast models, heavy judgment = high-tier models — assign the right tool for the job</text>
-        </svg>
-      </div>
+      <div class="warning-box">At each step, select an available model and verify which model actually ran. Changing a <code>model</code> field alone does not guarantee a switch. If a model cannot be selected or the running model verified, skip that step and do not record a result for that model. If only one can be verified, evaluate that model with the same input.</div>
 
       <div class="platform-block claudeapp">
         <div class="platform-block-title"><span class="badge badge-claudeapp">Claude Desktop App</span> — Same File, Review Requests with Three Different Models</div>
@@ -883,44 +824,40 @@ EOF</pre>
           </li>
           <li>
             <div class="step-content">
-              <strong>② Review with the haiku Tier</strong>
-              <p>Paste the text below into the chat box as-is. Claude Desktop App changes the <code>model</code> field in <code>reviewer.md</code> to <code>haiku</code>, then performs the review.</p>
+              <strong>② Select and review with model A</strong>
+              <p>Select and verify an available model, then send the review request below.</p>
               <div style="position:relative">
-                <pre class="code-block">Change the model field in .claude/agents/reviewer.md to haiku. Then use the reviewer subagent to review argument.txt.</pre>
+                <pre class="code-block">Use the reviewer subagent to review argument.txt for the relevance of evidence, hasty generalization, and alternative explanations.</pre>
                 <button class="copy-btn">Copy</button>
               </div>
             </div>
           </li>
           <li>
             <div class="step-content">
-              <strong>③ Repeat the Same Request with the sonnet Tier</strong>
-              <p>The same way, change <code>model</code> to <code>sonnet</code> and review again. Compare against the haiku result to see whether it precisely identifies logical flaws such as circular reasoning.</p>
+              <strong>③ Select model B and repeat the request</strong>
+              <p>Select an available model B, verify which model runs, and send the same request. Compare evidence relevance, hasty generalization, and alternative explanations.</p>
               <div style="position:relative">
-                <pre class="code-block">Change the model field in .claude/agents/reviewer.md to sonnet. Then use the reviewer subagent to review argument.txt.</pre>
+                <pre class="code-block">Use the reviewer subagent to review argument.txt for the relevance of evidence, hasty generalization, and alternative explanations.</pre>
                 <button class="copy-btn">Copy</button>
               </div>
             </div>
           </li>
           <li>
             <div class="step-content">
-              <strong>④ Repeat the Same Request with the opus Tier</strong>
-              <p>The same way, change <code>model</code> to <code>opus</code> and review again. Note how the response time and depth of insight differ from ②③.</p>
+              <strong>④ Select model C and repeat the request</strong>
+              <p>If another model is available, select it, send the same request, and verify the model and result.</p>
               <div style="position:relative">
-                <pre class="code-block">Change the model field in .claude/agents/reviewer.md to opus. Then use the reviewer subagent to review argument.txt.</pre>
+                <pre class="code-block">Use the reviewer subagent to review argument.txt for the relevance of evidence, hasty generalization, and alternative explanations.</pre>
                 <button class="copy-btn">Copy</button>
               </div>
             </div>
           </li>
         </ol>
         <div class="flow-box">
-          For a simple typo check, the results from the three models barely differ, but for a task like this one — where you need to identify a flaw in the structure of an argument — the lower the tier, the more pronounced the tendency to miss the circular reasoning as circular reasoning and instead flag only surface-level phrasing. Conversely, haiku responds fastest of the three. Experiencing the speed-versus-depth trade-off firsthand makes it much clearer why the principle explained in Chapter 7 — "the heavier the judgment a role requires, the higher the tier; the more routine the task, the lower the tier" — exists in the first place.
+          Compare whether each response identifies the relevance of the evidence and the hasty generalization. Record the selected model, start and finish times, response, and provider pricing. Results vary by task and environment; no ordering is guaranteed.
         </div>
-        <div class="tip-box">
-          Just ask Claude Desktop App to "change the model field" each time — there's no need to open the definition file yourself; Claude Desktop App edits it and performs the review on its own.
-        </div>
-        <div class="warning-box">
-          <strong>A Common Failure</strong> — If the <code>model</code> field contains a value that doesn't exist (a typo, wrong capitalization, etc.), the call may fail or silently fall back to a default model. After finishing ②③④, open <code>.claude/agents/reviewer.md</code> directly and confirm the <code>model:</code> value exactly matches the intended <code>haiku</code>/<code>sonnet</code>/<code>opus</code>.
-        </div>
+        <div class="tip-box">Check the host’s supported selection or dispatch settings and the actual run. A <code>model</code> value in an agent file alone does not prove which model ran.</div>
+        <div class="warning-box"><strong>Check:</strong> If you cannot select or verify the running model, do not label the result as a measurement of a different model.</div>
       </div>
 
       <div class="related-cmds">
@@ -940,7 +877,7 @@ EOF</pre>
   </div>
 
   <div class="tip-box">
-    <strong>If You'd Like to Keep It</strong> — Instead of deleting the folder, you can leave a local commit as a record with <code>git init && git add -A && git commit -m "harness-lab practice record"</code>. Keep it around for reference afterward, and start the next chapter's exercises in a separate new folder.
+    <strong>To keep the work</strong> — First inspect the existing repository and file status. Review the files and secrets, then stage only approved paths explicitly and make a local commit. Do not delete files or reinitialize an existing repository.
   </div>
 
   <div class="warning-box">

@@ -134,10 +134,13 @@
             <strong>Clonar un repositorio de práctica</strong>
             <p>Clonar en una carpeta separada que nunca se superponga con el espacio de trabajo en el que realmente está trabajando.</p>
             <div style="position:relative">
-              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo
-cd ai-workspace-standards-demo</pre>
+              <pre class="code-block">git clone https://github.com/5throck/ai-workspace-standards.git ai-workspace-standards-demo</pre>
               <button class="copy-btn">Copiar</button>
             </div>
+            <p>Deténgase si el destino existe o falla la clonación; conserve los archivos existentes. Tras una clonación correcta, verifique el remoto antes de cambiar de directorio en un paso separado.</p>
+            <div style="position:relative"><pre class="code-block">git -C ai-workspace-standards-demo remote get-url origin</pre><button class="copy-btn">Copiar</button></div>
+            <p>Deténgase si el remoto no coincide con <code>https://github.com/5throck/ai-workspace-standards.git</code>.</p>
+            <div style="position:relative"><pre class="code-block">cd ai-workspace-standards-demo</pre><button class="copy-btn">Copiar</button></div>
           </div>
         </li>
         <li>
@@ -234,7 +237,7 @@ cat docs/reports/*.md   # Revisar el informe generado</pre>
     <div class="card-body">
 
       <div class="situation">
-        Usando <code>co-deck</code>, la variante para producir material de conferencias/presentaciones, genere automáticamente una presentación de diapositivas sobre el tema de "Estrategia de globalización de la cocina coreana." <code>co-deck</code> es una variante beta que automatiza un pipeline de 11 etapas — Investigación → Verificador de fuentes (verificación de fiabilidad) → Línea argumental → Diseño → Curación de imágenes + Generación de diagramas (en paralelo) → Construcción HTML → Medición de diseño → Exportación a PDF. El objetivo es comparar cómo una variante con una estructura completamente diferente al co-consult de G-1 produce un tipo diferente de entregable.
+        Usando <code>co-deck</code>, la variante para producir material de conferencias/presentaciones, genere automáticamente una presentación de diapositivas sobre el tema de "Estrategia de globalización de la cocina coreana." <code>co-deck</code> es una variante estable que automatiza un pipeline de 11 etapas — Investigación → Verificador de fuentes (verificación de fiabilidad) → Línea argumental → Diseño → Curación de imágenes + Generación de diagramas (en paralelo) → Construcción HTML → Medición de diseño → Exportación a PDF. El objetivo es comparar cómo una variante con una estructura completamente diferente al co-consult de G-1 produce un tipo diferente de entregable.
       </div>
 
       <div class="cmd-list">
@@ -389,10 +392,10 @@ Tiempo: 15–20 minutos (aprox. 12–15 diapositivas)</div>
         Abra <code>physical-ai-market-research/agents/</code> y <code>korean-cuisine-globalization/agents/</code> lado a lado y cuente los archivos — la diferencia es notable. co-consult es un flujo de trabajo de consultoría de las fases 0 a 6 compuesto por 10 agentes especialistas, mientras que co-deck es un pipeline de 11 etapas compuesto por agentes especialistas que manejan Investigación, Diseño, Construcción HTML, Exportación a PDF y más — por lo que el número de agentes y la composición de fases en <code>docs/context.md</code> difieren sustancialmente. Puede comparar directamente "las diferencias estructurales reales que no se podían adivinar solo por el nombre y la insignia de la variante" a través del resultado del andamiaje.
       </div>
       <div class="tip-box">
-        <strong>También es posible alimentar la salida de co-consult de G-1 como entrada al co-deck de G-2.</strong> Entregar directamente el informe Markdown completado de la investigación de mercado de IA física a co-deck le permite generar automáticamente una presentación con el mismo contenido. Así es como el pipeline de consultoría (co-consult) y el pipeline de presentaciones (co-deck) se conectan como un <strong>pipeline completo</strong> — desde la entrada del tema hasta un entregable HTML listo para presentar en aproximadamente 30–45 minutos.
+        <strong>El resultado de G-1 puede servir de entrada para G-2.</strong> Revise el informe de co-consult y sus fuentes, y prepare un nuevo <code>deliverables/&lt;project&gt;/research_notes.md</code> en el proyecto co-deck. Siga las etapas de investigación y diseño y las aprobaciones del usuario antes de revisar el resultado.
       </div>
       <div class="warning-box">
-        co-deck sigue siendo una variante <code>beta</code> — como se cubre en el Cap.7 §3, su estructura puede cambiar con más frecuencia que una variante oficial, por lo que se recomienda probarla primero con fines de aprendizaje/experimentación en lugar de en proyectos de producción.
+        co-deck es actualmente una variante estable. Compruebe el estado actual de la plantilla y las aprobaciones antes de aplicarla a un proyecto.
       </div>
 
     </div>

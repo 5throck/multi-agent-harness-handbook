@@ -322,7 +322,7 @@ EOF</pre>
             </div>
           </li>
         </ol>
-        <p class="text-dim" style="margin-top:10px;"><strong>Claude Code(CLI)에서도 동일하게</strong> — 터미널에서 <code>claude</code>를 실행한 뒤 ②③의 문장을 그대로 채팅으로 붙여넣으면, 명령줄 인터페이스(CLI)가 똑같이 AGENTS.md 명세를 읽고 <code>.claude/agents/reviewer.md</code>를 직접 생성·호출한다. CLI에는 추가로 <code>PostToolUse</code> 등 자동화 훅이 발화한다는 차이가 있다(App에서는 훅이 발화하지 않는다).</p>
+        <p class="text-dim" style="margin-top:10px;"><strong>Claude Code(CLI)에서도 시도</strong> — 터미널에서 <code>claude</code>를 실행하고 ②③ 요청을 사용할 수 있습니다. 환경이 지원하면 <code>.claude/agents/reviewer.md</code>의 생성과 호출을 확인하세요. CLI와 Desktop의 훅 실행은 버전·설정에 따라 다르며 Desktop에서는 간헐적으로 관찰됐으므로 현재 환경에서 검증하세요.</p>
       </div>
 
       <div class="tip-box">
@@ -805,68 +805,9 @@ EOF</pre>
         </div>
       </div>
 
-      <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
-        <div >모델 티어 비교 차트</div>
-        <svg role="img" aria-label="Practice example A result diagram" viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:560px;display:block;margin:0 auto;">
-          <!-- Table header -->
-          <rect x="0" y="0" width="520" height="30" rx="6" fill="var(--bg3)"/>
-          <text x="52" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">모델</text>
-          <text x="178" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">속도</text>
-          <text x="338" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">비용</text>
-          <text x="465" y="20" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="12" font-weight="700" fill="var(--accent)">품질</text>
+      <div class="tip-box">모델별 속도·비용·품질은 작업과 환경에 따라 달라집니다. 같은 입력과 평가 기준으로 직접 측정하고 결과를 기록하세요. 사용 가능한 모델만 선택하고 실제 실행된 모델을 확인하세요. 하나만 사용 가능하면 같은 입력으로 그 모델만 평가하세요.</div>
 
-          <!-- Row 1: haiku -->
-          <rect x="0" y="34" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="52" y="63" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="14" font-weight="700" fill="var(--accent)">haiku</text>
-          <!-- Speed bar: 빠름 -->
-          <rect x="110" y="46" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="178" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">빠름</text>
-          <!-- Cost bar: 낮음 -->
-          <rect x="270" y="46" width="68" height="16" rx="4" fill="var(--accent-green)" opacity="0.6"/>
-          <text x="304" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">낮음</text>
-          <!-- Quality bar: 기본 -->
-          <rect x="400" y="46" width="65" height="16" rx="4" fill="var(--accent-amber)" opacity="0.6"/>
-          <text x="433" y="58" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">기본</text>
-          <!-- Quality description -->
-          <text x="490" y="53" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">정형 작업</text>
-          <text x="490" y="65" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">오탈자 검토</text>
-
-          <!-- Row 2: sonnet -->
-          <rect x="0" y="88" width="520" height="50" fill="var(--bg2)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="52" y="117" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="14" font-weight="700" fill="var(--accent-purple)">sonnet</text>
-          <!-- Speed bar: 중간 -->
-          <rect x="110" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="155" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">중간</text>
-          <!-- Cost bar: 중간 -->
-          <rect x="270" y="100" width="90" height="16" rx="4" fill="var(--accent-amber)" opacity="0.7"/>
-          <text x="315" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">중간</text>
-          <!-- Quality bar: 양호 -->
-          <rect x="400" y="100" width="100" height="16" rx="4" fill="var(--accent-purple)" opacity="0.6"/>
-          <text x="450" y="112" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">양호</text>
-          <!-- Quality description -->
-          <text x="490" y="107" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">일반 검토</text>
-          <text x="490" y="119" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">코드 리뷰</text>
-
-          <!-- Row 3: opus -->
-          <rect x="0" y="142" width="520" height="50" fill="var(--bg)" stroke="var(--border)" stroke-width="0.5"/>
-          <text x="52" y="171" text-anchor="middle" font-family="'SFMono-Regular','Consolas',monospace" font-size="14" font-weight="700" fill="var(--accent-red)">opus</text>
-          <!-- Speed bar: 느림 -->
-          <rect x="110" y="154" width="45" height="16" rx="4" fill="var(--accent-red)" opacity="0.7"/>
-          <text x="133" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">느림</text>
-          <!-- Cost bar: 높음 -->
-          <rect x="270" y="154" width="135" height="16" rx="4" fill="var(--accent-red)" opacity="0.6"/>
-          <text x="338" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">높음</text>
-          <!-- Quality bar: 우수 -->
-          <rect x="400" y="154" width="135" height="16" rx="4" fill="var(--accent-green)" opacity="0.8"/>
-          <text x="468" y="166" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-inverse)">우수</text>
-          <!-- Quality description -->
-          <text x="490" y="161" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">복잡 논리</text>
-          <text x="490" y="173" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="9" fill="var(--text-dim)">아키텍처</text>
-
-          <!-- Bottom note -->
-          <text x="260" y="212" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ 가벼운 역할=빠른 모델, 무거운 판단=높은 모델 — 적재적소에 배정</text>
-        </svg>
-      </div>
+      <div class="warning-box">각 단계에서 지원되는 모델을 선택하고 실제 실행 모델을 확인하세요. <code>model</code> 필드 변경만으로 전환이 보장되지는 않습니다. 해당 모델을 선택하거나 실행 모델을 확인할 수 없으면 그 단계를 건너뛰고 그 모델의 결과를 기록하지 마세요. 하나만 확인 가능하면 같은 입력으로 그 모델만 평가하세요.</div>
 
       <div class="platform-block claudeapp">
         <div class="platform-block-title"><span class="badge badge-claudeapp">Claude Desktop App</span> — 같은 파일, 세 가지 모델로 검토 요청</div>
@@ -883,44 +824,40 @@ EOF</pre>
           </li>
           <li>
             <div class="step-content">
-              <strong>② haiku 티어로 검토</strong>
-              <p>채팅창에 아래 문장을 그대로 붙여넣는다. Claude Desktop App이 <code>reviewer.md</code>의 <code>model</code> 필드를 <code>haiku</code>로 바꾼 뒤 검토를 수행한다.</p>
+              <strong>② 모델 A 선택 및 검토</strong>
+              <p>지원되는 모델을 선택하고 확인한 뒤 아래와 같은 리뷰 요청을 보냅니다.</p>
               <div style="position:relative">
-                <pre class="code-block">.claude/agents/reviewer.md의 model 필드를 haiku로 바꿔줘. 그리고 argument.txt를 reviewer 서브에이전트로 검토해줘.</pre>
+                <pre class="code-block">reviewer 서브에이전트가 argument.txt의 근거 관련성, 성급한 일반화와 대안 설명을 검토해 주세요.</pre>
                 <button class="copy-btn">복사</button>
               </div>
             </div>
           </li>
           <li>
             <div class="step-content">
-              <strong>③ sonnet 티어로 같은 요청 반복</strong>
-              <p>같은 방식으로 <code>model</code>을 <code>sonnet</code>으로 바꾼 뒤 검토한다. 순환 논증(circular reasoning) 같은 논리적 허점을 정확히 짚어내는지 haiku 결과와 비교한다.</p>
+              <strong>③ 모델 B 선택 후 같은 요청</strong>
+              <p>사용 가능한 모델 B를 선택하고 실행 모델을 확인한 뒤 같은 요청을 보내세요. 근거의 관련성, 성급한 일반화와 가능한 대안 설명을 비교합니다.</p>
               <div style="position:relative">
-                <pre class="code-block">.claude/agents/reviewer.md의 model 필드를 sonnet으로 바꿔줘. 그리고 argument.txt를 reviewer 서브에이전트로 검토해줘.</pre>
+                <pre class="code-block">reviewer 서브에이전트가 argument.txt의 근거 관련성, 성급한 일반화와 대안 설명을 검토해 주세요.</pre>
                 <button class="copy-btn">복사</button>
               </div>
             </div>
           </li>
           <li>
             <div class="step-content">
-              <strong>④ opus 티어로 같은 요청 반복</strong>
-              <p>같은 방식으로 <code>model</code>을 <code>opus</code>로 바꾼 뒤 검토한다. 응답 시간과 지적의 깊이가 ②③과 어떻게 다른지 기록한다.</p>
+              <strong>④ 모델 C 선택 후 같은 요청</strong>
+              <p>지원되는 다른 모델을 선택할 수 있다면 같은 요청을 보내고 실제 모델과 결과를 확인합니다.</p>
               <div style="position:relative">
-                <pre class="code-block">.claude/agents/reviewer.md의 model 필드를 opus로 바꿔줘. 그리고 argument.txt를 reviewer 서브에이전트로 검토해줘.</pre>
+                <pre class="code-block">reviewer 서브에이전트가 argument.txt의 근거 관련성, 성급한 일반화와 대안 설명을 검토해 주세요.</pre>
                 <button class="copy-btn">복사</button>
               </div>
             </div>
           </li>
         </ol>
         <div class="flow-box">
-          간단한 오탈자 검토라면 세 모델의 결과 차이가 거의 없지만, 이번처럼 "논증 구조의 허점을 짚어야 하는" 작업에서는 티어가 낮을수록 순환 논증을 순환 논증이라고 정확히 짚지 못하고 표면적인 문장만 지적하는 경향이 뚜렷해진다. 반대로 haiku는 셋 중 가장 빠르게 응답한다 — 7장에서 설명하는 "판단이 무거운 역할일수록 높은 티어, 정형화된 작업일수록 낮은 티어"라는 원칙이 왜 존재하는지, 속도와 깊이의 트레이드오프를 직접 겪어보면 훨씬 분명해진다.
+          같은 입력에 대한 응답에서 근거의 관련성과 성급한 일반화를 찾아 비교한다. 선택된 모델과 시작·완료 시각, 응답 및 제공자 요금 기준을 기록한다. 결과는 작업과 환경에 따라 달라지며 순서를 보장하지 않는다.
         </div>
-        <div class="tip-box">
-          매번 Claude Desktop App에 "model 필드를 바꿔줘"라고 요청하면 된다 — 정의 파일을 직접 열 필요 없고, Claude Desktop App이 알아서 수정 후 검토를 수행한다.
-        </div>
-        <div class="warning-box">
-          <strong>흔한 실패</strong> — model 필드에 존재하지 않는 값(오타, 대문자 등)이 들어가면 호출이 실패하거나 기본 모델로 조용히 대체될 수 있다. ②③④를 마친 뒤에는 <code>.claude/agents/reviewer.md</code>를 직접 열어 <code>model:</code> 값이 <code>haiku</code>/<code>sonnet</code>/<code>opus</code> 중 의도한 값과 정확히 일치하는지 확인한다.
-        </div>
+        <div class="tip-box">호스트의 지원되는 선택·디스패치 설정과 실행 결과를 확인하세요. 에이전트 파일의 <code>model</code> 값만으로 실제 실행 모델을 보장할 수 없습니다.</div>
+        <div class="warning-box"><strong>확인:</strong> 모델 선택 또는 실행 모델을 확인할 수 없으면 해당 결과를 다른 모델의 측정치로 분류하지 마세요.</div>
       </div>
 
       <div class="related-cmds">
@@ -940,7 +877,7 @@ EOF</pre>
   </div>
 
   <div class="tip-box">
-    <strong>보존하고 싶다면</strong> — 폴더를 지우는 대신 <code>git init && git add -A && git commit -m "harness-lab 실습 기록"</code>으로 로컬 커밋만 남겨두는 방법도 있다. 이후 참고자료로 두고, 다음 장 실습은 별도의 새 폴더에서 시작해도 된다.
+    <strong>보존하려면</strong> — 기존 저장소와 파일 상태를 먼저 확인하세요. 보존할 파일과 비밀정보를 검토한 뒤 허용된 경로만 명시해 스테이징하고 로컬 커밋하세요. 기존 파일을 삭제하거나 저장소를 다시 초기화하지 마세요.
   </div>
 
   <div class="warning-box">

@@ -593,7 +593,7 @@ handoff_to: reviewer (草稿完了後にレビューに引き継がれる)
         <div class="warning-box">
           2つのエージェントを<strong>同じWorkspace</strong>に一緒に割り当てない — 同じフォルダを共有すると、一方のエージェントがもう一方のエージェントの作業コンテキストを自分のものと錯覚する「認知的重複(cognitive overlap)」が発生することがある。WorkspaceまたはworktreeでかならずWorkspaceを分離するのがAntigravityの推奨される慣行である。
         </div>
-        <p style="font-size:13px;color:var(--text-dim);margin-top:10px;"><strong>Antigravity CLI(<code>agy</code>)でも</strong>デスクトップのAgent Managerの代わりにターミナルを複数立ち上げて同じ効果を出せる — 1つのターミナルで<code>agy</code>によりtopic-a.txtの作業を、別のターミナルで独立した<code>agy</code>セッションによりtopic-b.txtの作業を同時に進める(セッション間の並列)。互いに異なるファイルを触っている限り、2つのセッションは衝突しない。</p>
+        <p style="font-size:13px;color:var(--text-dim);margin-top:10px;"><strong>Antigravity CLI(<code>agy</code>)でも</strong>デスクトップのAgent Managerの代わりにターミナルを複数立ち上げて同じ効果を出せる — 1つのターミナルで<code>agy</code>によりtopic-a.txtの作業を、別のターミナルで独立した<code>agy</code>セッションによりtopic-b.txtの作業を同時に進める(セッション間の並列)。 異なるファイルでもブランチ・インデックス・生成物の共有により競合するため、並列セッションごとに別のブランチとworktreeを使用します。</p>
       </div>
 
       <div class="related-cmds">

@@ -257,8 +257,8 @@
       <strong>② ストーリーライン</strong>: 全体的なコンテンツフローとスライド構成を計画します。<br>
       <strong>③ デザイン</strong>: ビジュアルレイアウトとテーマを選択します。<br>
       <strong>④ 画像キュレーション + 図生成（ファンアウト）</strong>: イラストと図を<em>同時に</em>生成して時間を節約します。<br>
-      <strong>⑤⑥⑦ ビルド・計測・エクスポート（パイプライン）</strong>: HTMLビルド → レイアウト計測 → PDFエクスポートの順次処理。<br>
-      <strong>⑧⑨⑩⑩ 最終レビュー（検証してから適用）</strong>: 完成したPDFをクロスレビューし、<span class="wf-gate">人間の承認ゲート</span>へ進みます。
+      <strong>ビルド・計測・サンプル</strong>: HTMLをビルドしてレイアウトを計測し、サンプルPDFを作成します。<br>
+      <strong>最終レビュー（検証してから適用）</strong>: サンプルを確認してユーザーの承認を得た後、全PDFを生成して確認します。
     </p>
     <svg role="img" aria-label="Workflow case diagram" viewBox="0 0 660 110" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;">
       <g font-family="-apple-system,Segoe UI,Noto Sans KR,sans-serif" font-size="10" fill="var(--text)">
@@ -278,12 +278,12 @@
         <line x1="405" y1="46" x2="420" y2="46" stroke="var(--text-dim)" stroke-width="1" marker-end="url(#wfArrow)"/>
         <rect x="425" y="30" width="60" height="32" rx="5" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1"/><text x="455" y="50" text-anchor="middle" font-weight="700" fill="var(--accent)">ビルド</text>
         <line x1="485" y1="46" x2="495" y2="46" stroke="var(--text-dim)" stroke-width="1" marker-end="url(#wfArrow)"/>
-        <rect x="500" y="30" width="55" height="32" rx="5" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1"/><text x="527" y="50" text-anchor="middle" font-weight="700" fill="var(--accent)">PDF</text>
+        <rect x="500" y="30" width="55" height="32" rx="5" fill="var(--accent)" opacity="0.15" stroke="var(--accent)" stroke-width="1"/><text x="527" y="50" text-anchor="middle" font-weight="700" fill="var(--accent)">見本</text>
         <line x1="555" y1="46" x2="570" y2="46" stroke="var(--text-dim)" stroke-width="1" marker-end="url(#wfArrow)"/>
         <rect x="575" y="32" width="50" height="26" rx="13" fill="var(--accent-green)" opacity="0.2" stroke="var(--accent-green)" stroke-width="1.2"/><text x="600" y="50" text-anchor="middle" font-weight="700" fill="var(--accent-green)" font-size="9.5">人間</text>
       </g>
     </svg>
-    <p style="font-size:13px;color:var(--text-dim)">バリアント: まさに<code>co-deck</code>の11段階（ステージ0-11）パイプライン。<a href="../variant-practice/08_VariantPractice_Examples_ja.html">第8章 §2演習（G-2）</a>の韓国食品グローバル化プレゼンテーションで直接体験できます。</p>
+    <p style="font-size:13px;color:var(--text-dim)">この図はco-deckの工程をまとめた概略例です。実際の工程と全PDF生成前のサンプル承認ゲートは最新のphase定義で確認してください。 <a href="../variant-practice/08_VariantPractice_Examples_ja.html">第8章 §2 演習（G-2）</a>.</p>
   </div>
 
   <!-- Case 4: Issue Triage -->
@@ -364,7 +364,7 @@
       <tr><td>整合性監査人</td><td><code>agents/auditor.md</code></td><td>中</td><td>独立QA</td><td>なし</td></tr>
       <tr><td>ライフサイクルマネージャー</td><td><code>agents/lifecycle-manager.md</code></td><td>中</td><td>オンデマンドガバナンス</td><td>ガバナンス文書のみ（L0のみ）</td></tr>
       <tr><td>テンプレートアーキテクト</td><td><code>agents/architect.md</code></td><td>高</td><td>設計フェーズ</td><td>なし</td></tr>
-      <tr><td>オートメーションエンジニア</td><td><code>agents/automation-engineer.md</code></td><td>低</td><td>順次</td><td>TypeScript (.ts) 自動化スクリプト</td></tr>
+      <tr><td>オートメーションエンジニア</td><td><code>agents/automation-engineer.md</code></td><td>中</td><td>順次</td><td>TypeScript (.ts) 自動化スクリプト</td></tr>
       <tr><td>ドキュメントライター</td><td><code>agents/docs-writer.md</code></td><td><strong>中</strong></td><td>設計後</td><td>.mdファイルのみ</td></tr>
       <tr><td>スキャフォールディング専門家</td><td><code>agents/scaffolding-expert.md</code></td><td>低</td><td>調査フェーズ</td><td>インストールスクリプトのみ（承認後）</td></tr>
       <tr><td>セキュリティ・Git専門家</td><td><code>agents/security-expert.md</code></td><td>中</td><td>レビューフェーズ</td><td>フック設定のみ</td></tr>

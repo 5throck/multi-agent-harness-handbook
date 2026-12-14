@@ -371,7 +371,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Having finished G-1, a practitioner in the same <code>harness-lab/</code> folder first specifies a second role, <code>writer</code>, in <code>AGENTS.md</code> and <code>agents/writer.md</code> the same way as G-1. They observe the Codex PM first draft the text as the writer role, then switch — within the same session — to the reviewer role to critique the result, keeping the order intact. The key difference from Claude/Antigravity is that both roles are just "performed" sequentially by the same PM — no separate instance is ever spawned.
+        Using the G-1 role specifications, observe a writer draft followed by a reviewer critique. This example illustrates sequential role switching in one session; Codex may also delegate to subagents with separate contexts when the environment and policy permit.
       </div>
 
       <div class="note">
@@ -400,7 +400,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">Final output</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">complete</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">Claude/Antigravity spawn a separate instance for each of writer.md/reviewer.md, but Codex has <strong>a single PM session "performing" each role in turn</strong> — all four boxes are the same PM.</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">This diagram illustrates sequential roles in one session. Separate subagent delegation is also possible in supported environments.</p>
       </div>
 
       <div class="cmd-list">
@@ -493,7 +493,7 @@ EOF</pre>
                 <button class="copy-btn">Copy</button>
               </div>
               <div class="flow-box">
-                The PM first reads <code>agents/writer.md</code>, loads the writer role's constraints (write allowed, draft only) into context, and generates <code>draft.txt</code>. Only after that finishes does it newly read <code>agents/reviewer.md</code> and "put on" the read-only reviewer role this time to review draft.txt — no separate instance is spawned; instead, <strong>only which role file the same session/same PM references changes</strong>. Coordinating the order between the two roles is also this PM's own job.
+                The PM consults <code>agents/writer.md</code> to create <code>draft.txt</code>, then reviews it using <code>agents/reviewer.md</code>. Explicitly wait for the draft before review. Separate subagents may also be used where the environment and policy permit.
               </div>
             </div>
           </li>
@@ -581,7 +581,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">Result</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">2x sequential</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">※ Role definitions written once — the PM decides sequentially, per request, which role to "perform" and how many times (no fan-out)</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">This diagram is a sequential example. Independent reviews may be delegated in parallel when the environment and policy permit.</text>
         </svg>
       </div>
 
@@ -725,7 +725,7 @@ git worktree list</pre><button class="copy-btn">Copy</button></div>
   </div>
 
   <div class="tip-box">
-    <strong>If You'd Like to Keep It</strong> — instead of deleting the folder, you can also just leave a local commit with <code>git init && git add -A && git commit -m "harness-lab practice record"</code>. Keep it as a reference afterward, and feel free to start the next chapter's practice in a separate new folder.
+    <strong>To keep the work</strong> — First inspect the existing repository and file status. Review the files and secrets, then stage only approved paths explicitly and make a local commit. Do not delete files or reinitialize an existing repository.
   </div>
 
   <div class="warning-box">

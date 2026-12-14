@@ -410,7 +410,7 @@
   <h3 id="worktree-convention">セッションごとのworktree規約 (2026-11)</h3>
   <p>上のディスパッチパイプラインはもうひとつの前提を置いている: 書き込みの安全な場所。ディスパッチされたセッションの書き込みサーフェス — ブランチポインタと作業ツリー — は、セッションが同時実行されるとき <strong>共有された可変状態</strong> になる。だから各書き込みセッションは <code>git worktree</code> で自分の分を持つ。</p>
   <p><strong>隔離が発動する条件。</strong>同時実行の証拠がひとつでもあれば隔離を選ぶ: 共有ツリーが汚れている（<code>git status --porcelain</code> が空でない）、共有チェックアウトが <code>main</code> 上にない、開いているPRが存在する。PMはディスパッチ時にこれを点検して結果をタスクブリーフィングに明示し、スペシャリストは開始時に再点検する — ディスパッチと開始の間に状態が変わることがあるからだ。</p>
-  <div class="table-compare narrow-col-2">
+  <div class="table-compare">
   <table>
     <thead><tr><th>タスクの形</th><th>ルール</th></tr></thead>
     <tbody>

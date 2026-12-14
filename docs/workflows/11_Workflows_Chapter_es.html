@@ -410,7 +410,7 @@
   <h3 id="worktree-convention">Convención de worktree por sesión (2026-11)</h3>
   <p>El pipeline de despacho anterior supone una cosa más: un lugar seguro donde escribir. La superficie de escritura de una sesión despachada — su puntero de rama y su árbol de trabajo — es <strong>estado mutable compartido</strong> cuando las sesiones se ejecutan concurrentemente, así que cada sesión de escritura obtiene el suyo propio mediante <code>git worktree</code>.</p>
   <p><strong>Cuándo se activa el aislamiento.</strong> Una sola pieza de evidencia de concurrencia lo selecciona: el árbol compartido está sucio (<code>git status --porcelain</code> no vacío), el checkout compartido no está en <code>main</code>, o existe cualquier PR abierto. El PM lo comprueba en el momento del despacho y declara el resultado en el briefing de la tarea; el especialista lo vuelve a comprobar al empezar, porque el estado puede cambiar entre el despacho y el inicio.</p>
-  <div class="table-compare narrow-col-2">
+  <div class="table-compare">
   <table>
     <thead><tr><th>Forma de la tarea</th><th>Regla</th></tr></thead>
     <tbody>

@@ -28,8 +28,16 @@
 <main><article class="reading">
   <div class="chapter-eyebrow">Apéndice D</div>
   <h1>Apéndice D · Operaciones de Hermes Agents</h1>
-  <p class="lead">Usa Hermes Agent dentro de la gobernanza existente sin crear una segunda fuente de instrucciones.</p>
-  <div class="keypoints"><div class="kp-title">En este capítulo</div><ul><li>Hermes platform surface</li><li>Trust and context budget</li><li>Skill mirrors and AGENTS.md</li><li>Verification and troubleshooting</li></ul></div>
+  <p class="lead">Usar Hermes Agent con seguridad dentro de la gobernanza existente exige distinguir dónde termina la propiedad del repositorio y dónde empieza la del usuario. Este apéndice ordena el espejo de habilidades, la configuración de confianza, el presupuesto de contexto, el archivo de instrucciones HERMES.md y las comprobaciones previas a la aceptación.</p>
+  <div class="keypoints">
+    <div class="kp-title">Qué cubre este apéndice</div>
+    <ul>
+      <li>El límite entre los archivos que posee el repositorio y la configuración que posee el usuario</li>
+      <li>Por qué el repositorio no debe cambiar la ruta de confianza ni el límite de longitud de contexto</li>
+      <li>El principio de mantener ligero el único archivo de instrucciones que se carga</li>
+      <li>La lista de comprobación previa a la aceptación: espejo, punteros y avisos de truncamiento</li>
+    </ul>
+  </div>
   <h2 id="surface">Comprende la superficie de plataforma de Hermes</h2><p>Hermes Agent es un arnés CLI independiente del proveedor. Un proyecto usa <code>.hermes/skills/</code> como ruta primaria de habilidades. Debe ser un espejo sincronizado de <code>skills/</code>, no un atajo directo que evada exclusiones de seguridad o alcance de país y variante.</p><p>Hermes descubre habilidades por directorios y las invoca con <code>/skill-name</code>; no necesita manifest ni espejo adicional de comandos.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Comprende la superficie de plataforma de Hermes">
     <title>Comprende la superficie de plataforma de Hermes</title>

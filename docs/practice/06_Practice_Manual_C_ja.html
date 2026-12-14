@@ -54,24 +54,16 @@
 <main>
  <article class="reading">
   <div class="chapter-eyebrow">第6章 §1-C</div>
-  <h1>Sub-Agent Usage Details — Codex-Focused</h1>
-  <p class="subtitle">Codex CLI / Codex Desktop Appで「サブエージェント」に相当する作業を遂行し、順次実行し、自動化単位に拡張する方法をCodex系列に限定してまとめた詳細ドキュメント &nbsp;|&nbsp; 共通概念は<a href="06_Practice_Manual_ja.html">第6章 §1 リファレンス</a>で、Claude系列は<a href="06_Practice_Manual_A_ja.html">第6章 §1-A</a>で、Antigravity系列は<a href="06_Practice_Manual_B_ja.html">第6章 §1-B</a>で扱う。</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">対象バージョン</span>: Codex CLI / Codex Desktop App — Claude対応は<a href="06_Practice_Manual_A_ja.html">§1-A</a>、Antigravity対応は<a href="06_Practice_Manual_B_ja.html">§1-B</a>参照</p>
-    <p class="source-line"><span class="document-meta-label">参考ドキュメントURL</span>: <a href="https://developers.openai.com/codex" target="_blank">developers.openai.com/codex</a></p>
-    <p class="source-line"><span class="document-meta-label">ドキュメント収集日</span>: 2026-09-12</p>
-    <p class="source-line"><span class="document-meta-label">バージョン確認方法</span>: Codex CLI: <code>codex --version</code> · Codex Desktop App: アプリの「バージョン情報」画面</p>
-  </div>
-
+  <h1>サブエージェント活用詳細(Codex中心)</h1>
+  <p class="lead">Codex系列にはClaudeのサブエージェントにそのまま対応する概念がない。代わりにPMが役割定義ファイルを読み、役割を順に演じ、環境とポリシーが許す場合に限って独立コンテキストのサブエージェントへ委任する。この節はその違いを前提に、役割定義、役割の切り替え、並列委任の条件、自動化の範囲をCodex系列に限って整理する。</p>
+  <p class="source-line">出典: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
-    <div class="kp-title">このページで扱うこと</div>
+    <div class="kp-title">この節で扱うこと</div>
     <ul>
-      <li>1. 役割を定義する</li>
-      <li>2. 役割を遂行/切り替える</li>
-      <li>3. 並列実行</li>
-      <li>4. 自動化/フック</li>
-      <li>参考リンク</li>
+      <li>役割・入力・出力・権限をまとめて記録する役割定義ファイルが何を決めるのか</li>
+      <li>1つのセッションでPMが役割を順に切り替える方法と、独立コンテキストへの委任が許される条件</li>
+      <li>複数のウィンドウでセッションを分けるとき、branchとindexが共有されて生じる衝突とworktree分離の理由</li>
+      <li>SessionStartとUserPromptSubmitのフックが発火する条件と、残りのゲートを手作業で確認すべき判断</li>
     </ul>
   </div>
 

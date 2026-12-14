@@ -36,14 +36,12 @@
   <p class="source-line">出典: <a href="https://github.com/5throck/ai-workspace-standards/blob/main/scripts/upgrade-project.ts" target="_blank">ai-workspace-standards/scripts/upgrade-project.ts</a>(v1.10.1時点) ・関連: <a href="08_Intro_Advanced_Deploy_ja.html#s1">第10章 §1 デプロイとSSOT</a></p>
 
   <div class="keypoints">
-    <div class="kp-title">本章で扱う内容</div>
+    <div class="kp-title">この章で扱うこと</div>
     <ul>
-      <li>フォークモデルにおいて「アップグレード」がなぜ自動ではなくコマンド実行を要する作業なのか</li>
-      <li><code>upgrade-project.ts</code>の基本的な使い方と<code>--dry-run</code>を先に行う原則</li>
-      <li>LOCKED・MERGE・DOCS_MERGE・VARIANT_DOCS_SYNC・COMMANDS_SYNC・SYNC_IF_NEWER・PRESERVE・PRUNEの8つのファイル処理方式</li>
-      <li>外部依存関係のマシナリー(2026-11): <code>external-deps.json</code>マニフェスト、スキャフォールド時のフェッチ、互換性ゲート付きEXTERNAL DEPSパス、ベンダリングガード</li>
-      <li>アップグレード前の復元点と<code>--rollback</code>の制限</li>
-      <li>第13章で扱う「昇格」とは方向が正反対である点</li>
+      <li>フォークモデルにおいて「アップグレード」がなぜ自動ではなく人がコマンドを実行する作業なのか</li>
+      <li><code>upgrade-project.ts</code>を<code>--dry-run</code>で先に確認してから実際に適用する手順</li>
+      <li>主要ファイルをLOCKED・MERGE・PRESERVEなどの処理方式に分ける仕組みと、外部依存を別パスで扱う構造</li>
+      <li>アップグレード前に復元点を確保したか、<code>--rollback</code>でどこまで戻せるかを確認する基準</li>
     </ul>
   </div>
 

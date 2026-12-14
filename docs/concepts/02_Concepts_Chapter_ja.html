@@ -36,20 +36,16 @@
  <article class="reading">
   <div class="chapter-eyebrow">第2章</div>
   <h1>ハーネスエンジニアリングとマルチエージェントチームの概念</h1>
-  <p class="lead">AIエージェントが実際のタスクを確実に動作させるためには、「何を指示するか」よりも「どのフレームワークの中で動かすか」が重要です。第1章では、なぜAIエージェントが必要なのかを見ました。本章では、ハーネスエンジニアリングの視点と、単一エージェントに頼るのではなく複数のエージェントがチームとして協働するマルチエージェントチームの基本構造について解説します。</p>
+  <p class="lead">AIエージェントが実際の業務で信頼できる動きをするかどうかは、何を指示するかよりも、どの枠組みの中で動かすかで決まる。本章はその枠組みをハーネスエンジニアリングという視点で整理し、複数のエージェントがチームとして協働するマルチエージェントチームの基本構造を扱う。単一エージェントの限界から始め、チームの構成要素、オーケストレーションパターン、異なるツールが同じハーネスを共有するための標準までを順に整理する。</p>
   <p class="source-line">出典: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank">Claude Code公式ドキュメント — サブエージェント</a>, <a href="https://github.com/5throck/ai-workspace-standards" target="_blank">ai-workspace-standardsリポジトリ</a>, <a href="https://www.faros.ai/blog/harness-engineering" target="_blank">Faros AI — Harness Engineering</a>, <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank">Anthropic — Building Effective Agents</a></p>
 
   <div class="keypoints">
-    <div class="kp-title">本章の内容</div>
+    <div class="kp-title">この章で扱うこと</div>
     <ul>
-      <li>プロンプトエンジニアリング → コンテキストエンジニアリング → ハーネスエンジニアリングへの進化</li>
-      <li>ハーネスエンジニアリングとは何か、そしてプロンプトエンジニアリングだけでは不十分な理由</li>
-      <li>単一エージェントが複雑な作業を扱う際に生じる構造的な限界</li>
-      <li>マルチエージェントチームを構成する3つの要素：オーケストレーター、スペシャリスト、ハンドオフ契約</li>
-      <li>スペシャリストを実際に実装するメカニズムであるサブエージェント：定義方法、事前定義 vs 動的生成 vs 役割コンテキスト、および使いどころ</li>
-      <li>Anthropicの5つのオーケストレーションパターン：プロンプトチェーン、ルーティング、並列化（セクショニング/投票）、オーケストレーター・ワーカー、評価者・最適化（検証後適用）、および失敗時のリトライ/ロールバック/エスカレーション</li>
-      <li>チーム編成がタスクごとに動的に変化する仕組みと、ドメインごとに異なるワークフローを自由に実装できる仕組み</li>
-      <li>AGENTS.md規格 — Claude Code/AppとAntigravity CLI/Desktopなど異なるツールが同じハーネスを共有できるようにする標準</li>
+      <li>プロンプトエンジニアリングからコンテキストエンジニアリング、ハーネスエンジニアリングへと至る流れと、ハーネスエンジニアリングとは何か、なぜプロンプトエンジニアリングだけでは足りないのか</li>
+      <li>単一のエージェントに複雑な作業を任せたときに現れる構造的な限界</li>
+      <li>オーケストレーター、スペシャリスト、ハンドオフ契約でチームを組み、サブエージェントでスペシャリストを実装する方法</li>
+      <li>オーケストレーションパターンと動的なチーム編成、そして異なるツールが同じハーネスを共有できるAGENTS.md標準を自プロジェクトに適用する基準</li>
     </ul>
   </div>
 
@@ -686,7 +682,7 @@
 
   <p>次の章に進む前に、このチームに実際のツールを渡す際に必要な安全装置について解説します。第3章では、サブエージェントに対して何を許可し何をブロックすべきか、そして人間がどこで必ず確認しなければならないかを解説します。その後、第6章ではClaude Desktop App/Antigravity Desktopを中心に（Claude Code/Antigravity CLIの手順も併記して）、オーケストレーター、スペシャリスト、ハンドオフがツールごとにどう現れるかをハンズオンで構築します。</p>
 
-  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 variant と L3 プロジェクトの所有権を区別する。L3 プロジェクトは独立して発展し、上位テンプレートの更新は明示的な手順で取り込む。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</text></svg></div><div class="keypoints"><div class="kp-title">Checklist</div><ul><li>AGENTS.md の適用指示と参照先を確認する。</li><li>L3 プロジェクトは明示的な手順で更新する。</li><li>PR の検査とマージはリポジトリの方針に従う。</li></ul></div><p><strong>新着情報（2026-10）</strong> &mdash; ワークスペースにLLMインタラクション標準（ADR-0098、<code>docs/standards/llm-interaction-standard.md</code>）が追加されました：「Precision In, Intuition Out（正確に入力し、直感的に出力する）」。入力側のルールは指示文を構造的に保ち（1文に1つの指示、手順文は20語以内）、出力側のルールはモデルが主張をKNOWN / INFERRED / ASSUMED / UNKNOWNで明示するよう求めます。標準はスキャフォールドされたプロジェクトを含む全レイヤーにそのまま配布され、アドバイザリです &mdash; 機械ゲートはありませんが、エージェントのロール定義はこれに従うことが期待されます。2026-11から、co-workspaceゲートウェイの新規セッションには§14の短縮形がメッセージ付録として注入され、<code>CO_WORKSPACE_INTERACTION_STANDARD=0</code>でオプトアウトできます（標準§13.1）。</p>
+  <h2 id="standards-operations">運用標準：薄い指示、明確な所有権、PR による変更</h2><p>AGENTS.md はすべての規則を複製するファイルではなく、薄いディスパッチャである。重要な境界と参照先だけを置き、詳細なガバナンスは単一の正本に分ける。スキルは L0 標準、L1 テンプレート、L2 variant と L3 プロジェクトの所有権を区別する。L3 プロジェクトは独立して発展し、上位テンプレートの更新は明示的な手順で取り込む。</p><p>ブランチは <code>pr/&lt;timestamp&gt;-&lt;slug&gt;</code> 形式で作成する。<code>/sync</code> による変更も必ず PR、CI 検証、マージを経る。</p><div class="diagram-frame"><svg viewBox="0 0 640 100" width="100%" role="img" aria-label="AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR"><title>AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</title><rect x="18" y="35" width="604" height="36" rx="9" fill="var(--bg-info)" stroke="var(--border)"/><text x="320" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">AGENTS.md → 参照文書 → L0/L1/L2 所有権 → L3 プロジェクト → PR</text></svg></div><div class="keypoints"><div class="kp-title">チェックリスト</div><ul><li>AGENTS.md の適用指示と参照先を確認する。</li><li>L3 プロジェクトは明示的な手順で更新する。</li><li>PR の検査とマージはリポジトリの方針に従う。</li></ul></div><p><strong>新着情報（2026-10）</strong> &mdash; ワークスペースにLLMインタラクション標準（ADR-0098、<code>docs/standards/llm-interaction-standard.md</code>）が追加されました：「Precision In, Intuition Out（正確に入力し、直感的に出力する）」。入力側のルールは指示文を構造的に保ち（1文に1つの指示、手順文は20語以内）、出力側のルールはモデルが主張をKNOWN / INFERRED / ASSUMED / UNKNOWNで明示するよう求めます。標準はスキャフォールドされたプロジェクトを含む全レイヤーにそのまま配布され、アドバイザリです &mdash; 機械ゲートはありませんが、エージェントのロール定義はこれに従うことが期待されます。2026-11から、co-workspaceゲートウェイの新規セッションには§14の短縮形がメッセージ付録として注入され、<code>CO_WORKSPACE_INTERACTION_STANDARD=0</code>でオプトアウトできます（標準§13.1）。</p>
   <div class="chapter-nav">
     <a href="../intro/01_Why_AI_Chapter_ja.html" class="prev"><div class="dir">← 前の章</div><div class="ttl">1章 · 導入</div></a>
     <a href="../guardrails/03_Guardrails_Chapter_ja.html" class="next" style="margin-left:auto;"><div class="dir">次の章 →</div><div class="ttl">3章 · ガードレールと権限モデル</div></a>

@@ -49,17 +49,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">第10章 §4</div>
   <h1>アーキテクチャ深掘り</h1>
-  <p class="lead">§1でL0→L1→L2の「何がどこからどこへ流れるか」を扱ったのに対し、この節ではその流れが<strong>実際にどのように実装されているか</strong>を掘り下げる — ファイルがそのままコピーされずに再生成される理由、継承フロントマターが解釈される順序、ボイラープレート・ティア戦略が実践でどのように適用されるかの具体例、そしてプラットフォームディレクトリ（.claude/.gemini/.agents/.codex）が構造的にずれないよう保たれる方法までを扱う。</p>
+  <p class="lead">§1でL0→L1→L2の「何がどこからどこへ流れるか」を扱ったのに対し、この節ではその流れが実際にどのように実装されているかを扱う。ファイルがそのままコピーされずに再生成される理由、継承フロントマターが解釈される順序、ボイラープレート・ティア戦略の適用例、プラットフォームディレクトリを構造的に揃える方法までを整理する。</p>
 
   <div class="keypoints">
-    <div class="kp-title">この節で扱う内容</div>
+    <div class="kp-title">この節で扱うこと</div>
     <ul>
-      <li>L2ファイルがL1をそのままコピーせず「再生成」される理由（Layout Reconstruction）</li>
-      <li><code>extends</code> フロントマターが実際に解釈される順序</li>
-      <li>LOCKED/MERGE/PRESERVE分類を実際のファイルに適用した例</li>
-      <li>3ティア戦略 — High/Medium/Lowの定義、frontmatter例、Tier Adjustment Rules、Tier Ceiling Rule</li>
-      <li><code>.claude/</code>・<code>.gemini/</code>・<code>.agents/</code>・<code>.codex/</code>のプラットフォームパリティが強制される仕組み</li>
-      <li>実行計画テンプレート — Design Gate（Row 0）、例外カテゴリ（E1〜E5）、実践例</li>
+      <li>L2ファイルがL1をそのままコピーせず再生成される理由(Layout Reconstruction)</li>
+      <li><code>extends</code>フロントマターが解釈される順序と、LOCKED/MERGE/PRESERVE分類を実際のファイルに適用した例</li>
+      <li>3ティア戦略を実行計画のDesign Gate(Row 0)と例外カテゴリ(E1〜E5)までつなげて適用する方法</li>
+      <li>プラットフォームディレクトリとtrailのリポジトリ文脈グラフが構造的にずれていないかを確認する方法</li>
     </ul>
   </div>
 

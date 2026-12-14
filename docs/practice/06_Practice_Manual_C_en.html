@@ -55,23 +55,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">Ch.6 §1-C</div>
   <h1>Sub-Agent Usage Details — Codex-Focused</h1>
-  <p class="subtitle">A detailed document, limited to the Codex family, covering how to perform, sequence, and scale to automation the work that corresponds to "subagents" in Codex CLI / Codex Desktop App &nbsp;|&nbsp; Shared concepts are covered in the <a href="06_Practice_Manual_en.html">Ch.6 §1 reference</a>, the Claude family in <a href="06_Practice_Manual_A_en.html">Ch.6 §1-A</a>, and the Antigravity family in <a href="06_Practice_Manual_B_en.html">Ch.6 §1-B</a>.</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">Target version</span>: Codex CLI / Codex Desktop App — see <a href="06_Practice_Manual_A_en.html">§1-A</a> for the Claude counterpart, <a href="06_Practice_Manual_B_en.html">§1-B</a> for Antigravity</p>
-    <p class="source-line"><span class="document-meta-label">Reference doc URL</span>: <a href="https://developers.openai.com/codex" target="_blank">developers.openai.com/codex</a></p>
-    <p class="source-line"><span class="document-meta-label">Docs collected on</span>: 2026-09-12</p>
-    <p class="source-line"><span class="document-meta-label">How to check version</span>: Codex CLI: <code>codex --version</code> · Codex Desktop App: the app's About screen</p>
-  </div>
-
+  <p class="lead">The Codex family has no concept that maps exactly onto Claude's subagent. Instead a PM reads role definition files and performs the roles in sequence, delegating to a separate-context subagent only when the environment and policy allow it. This section takes that difference as given and covers role definition, role switching, the conditions for parallel delegation, and the scope of automation on the Codex side.</p>
+  <p class="source-line">Source: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
-    <div class="kp-title">What this page covers</div>
+    <div class="kp-title">What this section covers</div>
     <ul>
-      <li>1. Defining Roles</li>
-      <li>2. Performing/Switching Roles</li>
-      <li>3. Parallel Execution</li>
-      <li>4. Automation/Hooks</li>
-      <li>Reference Links</li>
+      <li>What a role definition file fixes when it records role, input, output and permissions together</li>
+      <li>How the PM switches roles in sequence within one session, and when a separate-context hand-off is permitted</li>
+      <li>The collisions that appear when sessions are split across windows while branch and index stay shared, and why a separate worktree is used</li>
+      <li>When the SessionStart and UserPromptSubmit hooks fire, and why the remaining gates still need a manual check</li>
     </ul>
   </div>
 

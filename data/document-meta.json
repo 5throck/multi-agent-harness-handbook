@@ -1,0 +1,718 @@
+{
+  "schema": 1,
+  "note": "Internal registry. Not rendered in the published handbook.",
+  "documents": [
+    {
+      "path": "docs/practice/06_Practice_Examples_A.html",
+      "lang": "ko",
+      "title": "6장 §2-A · Claude-Focused Multi-Agent Team Practice",
+      "fields": {
+        "대상 버전/범위": "Claude Code/App 2026-07 릴리스 — Claude를 중심으로 안내하며, Antigravity 대응은 6장 §2-B를 참조",
+        "이 파일의 목적": "서브에이전트 정의·호출, 순차 파이프라인, 동적 팀 구성·워크플로우 조합, 병렬 실행, 모델 티어 비교를 Claude Desktop App/Code에서 손으로 따라해보는 5단계 실습 제공",
+        "레퍼런스 문서": "6장 §1 공통 · 6장 §1-A Claude 상세 · 6장 §1-B Antigravity 상세 — 각 시나리오에서 링크로 연결됩니다",
+        "작성일": "2026년 7월 14일"
+      },
+      "links": [
+        "06_Practice_Manual.html",
+        "06_Practice_Manual_A.html",
+        "06_Practice_Manual_B.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_A_en.html",
+      "lang": "en",
+      "title": "Chapter 6 §2-A · Multi-Agent Team Practice (Claude-Centered)",
+      "fields": {
+        "Target Version/Scope": "Claude Code/App 2026-07 release — this guide focuses on Claude; for the Antigravity equivalent see Ch.6 §2-B",
+        "Purpose of This File": "Provides five hands-on exercises to walk through in Claude Desktop App/Code: defining and calling subagents, sequential pipelines, dynamic team composition and workflow combinations, parallel execution, and model tier comparison",
+        "Reference Documents": "Ch.6 §1 Common · Ch.6 §1-A Claude Details · Ch.6 §1-B Antigravity Details — linked from each scenario",
+        "Written On": "July 14, 2026"
+      },
+      "links": [
+        "06_Practice_Manual_en.html",
+        "06_Practice_Manual_A_en.html",
+        "06_Practice_Manual_B_en.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_A_es.html",
+      "lang": "es",
+      "title": "Capítulo 6 §2-A · Práctica de equipos multiagente (Centrada en Claude)",
+      "fields": {
+        "Versión/ámbito objetivo": "Claude Code/App versión 2026-07 — esta guía se centra en Claude; para el equivalente de Antigravity consulte el Cap.6 §2-B",
+        "Propósito de este archivo": "Proporciona cinco ejercicios prácticos para realizar en Claude Desktop App/Code: definición e invocación de subagentes, canalizaciones secuenciales, composición dinámica de equipo y combinaciones de flujo de trabajo, ejecución en paralelo y comparación de niveles de modelos",
+        "Documentos de referencia": "Cap.6 §1 Común · Cap.6 §1-A Detalles de Claude · Cap.6 §1-B Detalles de Antigravity — enlazados desde cada escenario",
+        "Escrito el": "14 de julio de 2026"
+      },
+      "links": [
+        "06_Practice_Manual_es.html",
+        "06_Practice_Manual_A_es.html",
+        "06_Practice_Manual_B_es.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_A_ja.html",
+      "lang": "ja",
+      "title": "第6章 §2-A・マルチエージェントチーム実習 (Claude中心)",
+      "fields": {
+        "対象バージョン/範囲": "Claude Code/App 2026-07リリース — Claudeを中心に案内し、Antigravity対応は4章 §2-Bを参照",
+        "このファイルの目的": "サブエージェント定義・呼び出し、順次パイプライン、動的チーム構成・ワークフロー組み合わせ、並列実行、モデルティア比較をClaude Desktop App/Codeで手を動かして体験する5段階の実習を提供",
+        "リファレンス文書": "4章 §1 共通 · 4章 §1-A Claude詳細 · 4章 §1-B Antigravity詳細 — 各シナリオでリンクで接続されます",
+        "作成日": "2026年7月14日"
+      },
+      "links": [
+        "06_Practice_Manual_ja.html",
+        "06_Practice_Manual_A_ja.html",
+        "06_Practice_Manual_B_ja.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_B.html",
+      "lang": "ko",
+      "title": "6장 §2-B · 멀티 에이전트 팀 실습",
+      "fields": {
+        "대상 버전/범위": "Antigravity CLI (agy) 1.1.0+, Antigravity 2.0 — Antigravity를 중심으로 안내하며, Claude Desktop App/Code 대응은 6장 §2-A를 참조",
+        "이 파일의 목적": "서브에이전트 정의·호출, 순차 파이프라인, 동적 팀 구성·워크플로우 조합, 병렬 실행을 Antigravity(Desktop)/Antigravity CLI 위주로 손으로 따라해보는 4단계 실습 제공",
+        "레퍼런스 문서": "6장 §1 공통 · 6장 §1-A Claude 상세 · 6장 §1-B Antigravity 상세 — 각 시나리오에서 링크로 연결됩니다",
+        "작성일": "2026년 7월 14일"
+      },
+      "links": [
+        "06_Practice_Manual.html",
+        "06_Practice_Manual_A.html",
+        "06_Practice_Manual_B.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_B_en.html",
+      "lang": "en",
+      "title": "Chapter 6 §2-B · Multi-Agent Team Practice",
+      "fields": {
+        "Target version/scope": "Antigravity CLI (agy) 1.1.0+, Antigravity 2.0 — focused on Antigravity; for the Claude Desktop App/Code counterpart, see Chapter 6 §2-A",
+        "Purpose of this file": "A hands-on 4-stage practice covering subagent definition/invocation, sequential pipelines, dynamic team composition/workflow combination, and parallel execution, focused on Antigravity (Desktop)/Antigravity CLI",
+        "Reference documents": "Chapter 6 §1 Common · Chapter 6 §1-A Claude Details · Chapter 6 §1-B Antigravity Details — linked from each scenario",
+        "Date written": "July 14, 2026"
+      },
+      "links": [
+        "06_Practice_Manual_en.html",
+        "06_Practice_Manual_A_en.html",
+        "06_Practice_Manual_B_en.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_B_es.html",
+      "lang": "es",
+      "title": "Capítulo 6 §2-B · Práctica de equipos multiagente",
+      "fields": {
+        "Versión/ámbito objetivo": "Antigravity CLI (agy) 1.1.0+, Antigravity 2.0 — centrado en Antigravity; para el equivalente de Claude Desktop App/Code consulte el Cap.6 §2-A",
+        "Propósito de este archivo": "Práctica práctica de 4 etapas que cubre definición/invocación de subagentes, canalizaciones secuenciales, composición dinámica de equipo/combinación de flujos de trabajo y ejecución en paralelo, centrada en Antigravity (Escritorio)/Antigravity CLI",
+        "Documentos de referencia": "Cap.6 §1 Común · Cap.6 §1-A Detalles de Claude · Cap.6 §1-B Detalles de Antigravity — enlazados desde cada escenario",
+        "Escrito el": "14 de julio de 2026"
+      },
+      "links": [
+        "06_Practice_Manual_es.html",
+        "06_Practice_Manual_A_es.html",
+        "06_Practice_Manual_B_es.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_B_ja.html",
+      "lang": "ja",
+      "title": "第6章 §2-B・マルチエージェントチーム実習",
+      "fields": {
+        "対象バージョン/範囲": "Antigravity CLI (agy) 1.1.0+、Antigravity 2.0 — Antigravityを中心に案内し、Claude Desktop App/Code対応は第6章 §2-Aを参照",
+        "このファイルの目的": "サブエージェントの定義・呼び出し、順次パイプライン、動的チーム構成・ワークフローの組み合わせ、並列実行をAntigravity(Desktop)/Antigravity CLI中心に手を動かして実践する4段階の実習を提供",
+        "リファレンス文書": "第6章 §1 共通・第6章 §1-A Claude詳細・第6章 §1-B Antigravity詳細 — 各シナリオからリンクで接続されます",
+        "作成日": "2026年7月14日"
+      },
+      "links": [
+        "06_Practice_Manual_ja.html",
+        "06_Practice_Manual_A_ja.html",
+        "06_Practice_Manual_B_ja.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_C.html",
+      "lang": "ko",
+      "title": "6장 §2-C · Codex-Focused Multi-Agent Team Practice",
+      "fields": {
+        "대상 버전/범위": "Codex CLI/Desktop App 2026-09 릴리스 — Codex를 중심으로 안내하며, Claude·Antigravity 대응은 6장 §2-A·§2-B를 참조",
+        "이 파일의 목적": "역할 정의 읽기·수행, 순차 역할 전환, 요청에 따라 달라지는 역할 호출 순서 관찰, 세션 간 병렬 실행, 모델 티어 비교를 Codex Desktop App/CLI에서 손으로 따라해보는 5단계 실습 제공",
+        "레퍼런스 문서": "6장 §1 공통 · 6장 §1-A Claude 상세 · 6장 §1-B Antigravity 상세 · 6장 §1-C Codex 상세 — 각 시나리오에서 링크로 연결됩니다",
+        "작성일": "2026년 9월 12일"
+      },
+      "links": [
+        "06_Practice_Manual.html",
+        "06_Practice_Manual_A.html",
+        "06_Practice_Manual_B.html",
+        "06_Practice_Manual_C.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_C_en.html",
+      "lang": "en",
+      "title": "Chapter 6 §2-C · Codex-Focused Multi-Agent Team Practice",
+      "fields": {
+        "Target Version/Scope": "Codex CLI/Desktop App 2026-09 release — focused on Codex; see Ch.6 §2-A/§2-B for Claude/Antigravity equivalents",
+        "Purpose of This File": "A 5-step hands-on walkthrough on the Codex Desktop App/CLI covering: reading and performing a role definition, sequential role switching, observing how the role-call order varies by request, cross-session parallelism, and comparing model tiers",
+        "Reference Documents": "Ch.6 §1 Common · Ch.6 §1-A Claude Detail · Ch.6 §1-B Antigravity Detail · Ch.6 §1-C Codex Detail — linked from each scenario",
+        "Written On": "September 12, 2026"
+      },
+      "links": [
+        "06_Practice_Manual_en.html",
+        "06_Practice_Manual_A_en.html",
+        "06_Practice_Manual_B_en.html",
+        "06_Practice_Manual_C_en.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_C_es.html",
+      "lang": "es",
+      "title": "Capítulo 6 §2-C · Práctica de Equipos Multiagente Centrada en Codex",
+      "fields": {
+        "Versión/Alcance Objetivo": "Versión de Codex CLI/Desktop App 2026-09 — centrado en Codex; ver Cap.6 §2-A/§2-B para los equivalentes en Claude/Antigravity",
+        "Propósito de Este Archivo": "Un recorrido práctico de 5 pasos en Codex Desktop App/CLI que cubre: leer y ejecutar una definición de rol, cambio de rol secuencial, observar cómo varía el orden de invocación de roles según la solicitud, paralelismo entre sesiones y comparación de niveles de modelo",
+        "Documentos de Referencia": "Cap.6 §1 Común · Cap.6 §1-A Detalle de Claude · Cap.6 §1-B Detalle de Antigravity · Cap.6 §1-C Detalle de Codex — enlazados desde cada escenario",
+        "Fecha de Redacción": "12 de septiembre de 2026"
+      },
+      "links": [
+        "06_Practice_Manual_es.html",
+        "06_Practice_Manual_A_es.html",
+        "06_Practice_Manual_B_es.html",
+        "06_Practice_Manual_C_es.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Examples_C_ja.html",
+      "lang": "ja",
+      "title": "第6章 §2-C・Codex中心マルチエージェントチーム実習",
+      "fields": {
+        "対象バージョン/範囲": "Codex CLI/Desktop App 2026-09リリース — Codexを中心に案内し、Claude・Antigravity対応は第6章 §2-A・§2-Bを参照",
+        "このファイルの目的": "役割定義の読み込みと遂行、順次ロール切り替え、リクエストに応じて変わる役割呼び出し順序の観察、セッション間並列実行、モデルティア比較をCodex Desktop App/CLIで手を動かして実践する5段階の実習を提供",
+        "リファレンス文書": "第6章 §1 共通・第6章 §1-A Claude詳細・第6章 §1-B Antigravity詳細・第6章 §1-C Codex詳細 — 各シナリオからリンクで接続されます",
+        "作成日": "2026年9月12日"
+      },
+      "links": [
+        "06_Practice_Manual_ja.html",
+        "06_Practice_Manual_A_ja.html",
+        "06_Practice_Manual_B_ja.html",
+        "06_Practice_Manual_C_ja.html"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual.html",
+      "lang": "ko",
+      "title": "6장 §1 · 하네스 기반 멀티 에이전트 팀 활용",
+      "fields": {
+        "대상 버전": "Claude Code 2026-09 릴리스 / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "참조 문서 URL": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager) · developers.openai.com/codex",
+        "문서 수집일": "2026-09-12",
+        "버전 확인 방법": "Claude Code/App: claude --version · Antigravity CLI: agy --version 또는 세션 안에서 /usage · Antigravity Desktop: 앱 내 정보 화면 · Codex CLI: codex --version · Codex Desktop App: 앱 내 정보 화면",
+        "개정 시 확인 사항": "Claude Code Agent Teams와 Antigravity CLI/Agent Manager 모두 빠르게 변화하는 기능이라 플래그명·명령·UI 구성이 릴리스마다 바뀔 수 있으니 최신 릴리스 노트를 우선 확인. Codex에 네이티브 서브에이전트 도구가 추가됐는지도 재확인"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_A.html",
+      "lang": "ko",
+      "title": "Sub-Agent Usage Details — Claude-Focused",
+      "fields": {
+        "대상 버전": "Claude Code / Claude Desktop App 2026-07 릴리스 — Antigravity 대응은 §1-B 참조",
+        "참조 문서 URL": "code.claude.com/docs/en/sub-agents",
+        "문서 수집일": "2026-07-14",
+        "버전 확인 방법": "Claude Code/App: claude --version"
+      },
+      "links": [
+        "06_Practice_Manual_B.html",
+        "https://code.claude.com/docs/en/sub-agents"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_A_en.html",
+      "lang": "en",
+      "title": "Subagent Usage in Detail (Claude Focus)",
+      "fields": {
+        "Target Version": "Claude Code / Claude Desktop App 2026-07 release — see §1-B for the Antigravity counterpart",
+        "Reference Document URL": "code.claude.com/docs/en/sub-agents",
+        "Document Collection Date": "2026-07-14",
+        "How to Check Version": "Claude Code/App: claude --version"
+      },
+      "links": [
+        "06_Practice_Manual_B_en.html",
+        "https://code.claude.com/docs/en/sub-agents"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_A_es.html",
+      "lang": "es",
+      "title": "Uso detallado de subagentes (Enfoque en Claude)",
+      "fields": {
+        "Versión objetivo": "Claude Code / Claude Desktop App versión 2026-07 — consulte §1-B para el equivalente de Antigravity",
+        "URL del documento de referencia": "code.claude.com/docs/en/sub-agents",
+        "Fecha de recopilación del documento": "2026-07-14",
+        "Cómo verificar la versión": "Claude Code/App: claude --version"
+      },
+      "links": [
+        "06_Practice_Manual_B_es.html",
+        "https://code.claude.com/docs/en/sub-agents"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_A_ja.html",
+      "lang": "ja",
+      "title": "サブエージェント活用詳細（Claude中心）",
+      "fields": {
+        "対象バージョン": "Claude Code / Claude Desktop App 2026-07リリース — Antigravity対応は§1-Bを参照",
+        "参照文書URL": "code.claude.com/docs/en/sub-agents",
+        "文書収集日": "2026-07-14",
+        "バージョン確認方法": "Claude Code/App: claude --version"
+      },
+      "links": [
+        "06_Practice_Manual_B_ja.html",
+        "https://code.claude.com/docs/en/sub-agents"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_B.html",
+      "lang": "ko",
+      "title": "Sub-Agent Usage Details — Antigravity-Focused",
+      "fields": {
+        "대상 버전": "Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 — Claude 대응은 §1-A 참조",
+        "참조 문서 URL": "antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager)",
+        "문서 수집일": "2026-07-14",
+        "버전 확인 방법": "Antigravity CLI: agy --version 또는 세션 안에서 /usage · Antigravity Desktop: 앱 내 정보 화면"
+      },
+      "links": [
+        "06_Practice_Manual_A.html",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_B_en.html",
+      "lang": "en",
+      "title": "Subagent Usage in Detail (Antigravity Focus)",
+      "fields": {
+        "Target Version": "Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 — see §1-A for the Claude counterpart",
+        "Reference Document URL": "antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager)",
+        "Document Collection Date": "2026-07-14",
+        "Version Verification Method": "Antigravity CLI: agy --version or /usage inside a session · Antigravity Desktop: the info screen inside the app"
+      },
+      "links": [
+        "06_Practice_Manual_A_en.html",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_B_es.html",
+      "lang": "es",
+      "title": "Uso detallado de subagentes (Enfoque en Antigravity)",
+      "fields": {
+        "Versión objetivo": "Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 — consulte §1-A para el equivalente de Claude",
+        "URL del documento de referencia": "antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager)",
+        "Fecha de recopilación del documento": "2026-07-14",
+        "Método de verificación de versión": "Antigravity CLI: agy --version o /usage dentro de una sesión · Antigravity Escritorio: pantalla de información dentro de la aplicación"
+      },
+      "links": [
+        "06_Practice_Manual_A_es.html",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_B_ja.html",
+      "lang": "ja",
+      "title": "サブエージェント活用詳細(Antigravity中心)",
+      "fields": {
+        "対象バージョン": "Antigravity CLI(agy)1.1.0+ / Antigravity 2.0 — Claude版は§1-Aを参照",
+        "参照ドキュメントURL": "antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager)",
+        "ドキュメント収集日": "2026-07-14",
+        "バージョン確認方法": "Antigravity CLI:agy --versionまたはセッション内で/usage · Antigravity Desktop:アプリ内の情報画面"
+      },
+      "links": [
+        "06_Practice_Manual_A_ja.html",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_C.html",
+      "lang": "ko",
+      "title": "Sub-Agent Usage Details — Codex-Focused",
+      "fields": {
+        "대상 버전": "Codex CLI / Codex Desktop App — Claude 대응은 §1-A, Antigravity 대응은 §1-B 참조",
+        "참조 문서 URL": "developers.openai.com/codex",
+        "문서 수집일": "2026-09-12",
+        "버전 확인 방법": "Codex CLI: codex --version · Codex Desktop App: 앱 내 정보 화면"
+      },
+      "links": [
+        "06_Practice_Manual_A.html",
+        "06_Practice_Manual_B.html",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_C_en.html",
+      "lang": "en",
+      "title": "Sub-Agent Usage Details — Codex-Focused",
+      "fields": {
+        "Target version": "Codex CLI / Codex Desktop App — see §1-A for the Claude counterpart, §1-B for Antigravity",
+        "Reference doc URL": "developers.openai.com/codex",
+        "Docs collected on": "2026-09-12",
+        "How to check version": "Codex CLI: codex --version · Codex Desktop App: the app's About screen"
+      },
+      "links": [
+        "06_Practice_Manual_A_en.html",
+        "06_Practice_Manual_B_en.html",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_C_es.html",
+      "lang": "es",
+      "title": "Sub-Agent Usage Details — Codex-Focused",
+      "fields": {
+        "Versión objetivo": "Codex CLI / Codex Desktop App — vea §1-A para el equivalente de Claude, §1-B para Antigravity",
+        "URL de documento de referencia": "developers.openai.com/codex",
+        "Documentos recopilados el": "2026-09-12",
+        "Cómo verificar la versión": "Codex CLI: codex --version · Codex Desktop App: la pantalla Acerca de de la aplicación"
+      },
+      "links": [
+        "06_Practice_Manual_A_es.html",
+        "06_Practice_Manual_B_es.html",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_C_ja.html",
+      "lang": "ja",
+      "title": "Sub-Agent Usage Details — Codex-Focused",
+      "fields": {
+        "対象バージョン": "Codex CLI / Codex Desktop App — Claude対応は§1-A、Antigravity対応は§1-B参照",
+        "参考ドキュメントURL": "developers.openai.com/codex",
+        "ドキュメント収集日": "2026-09-12",
+        "バージョン確認方法": "Codex CLI: codex --version · Codex Desktop App: アプリの「バージョン情報」画面"
+      },
+      "links": [
+        "06_Practice_Manual_A_ja.html",
+        "06_Practice_Manual_B_ja.html",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_en.html",
+      "lang": "en",
+      "title": "Chapter 6 §1 · Using Harness-Based Multi-Agent Teams",
+      "fields": {
+        "Target Version": "Claude Code 2026-09 release / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "Reference Document URL": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager) · developers.openai.com/codex",
+        "Date Collected": "2026-09-12",
+        "How to Check Version": "Claude Code/App: claude --version · Antigravity CLI: agy --version or /usage within a session · Antigravity Desktop: the app's info screen · Codex CLI: codex --version · Codex Desktop App: the app's info screen",
+        "Notes for Revision": "Both Claude Code Agent Teams and Antigravity CLI/Agent Manager are rapidly evolving features, so flag names, commands, and UI layouts may change with each release — always check the latest release notes first. Also re-verify whether Codex has gained a native subagent tool"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_es.html",
+      "lang": "es",
+      "title": "Capítulo 6 §1 · Uso de equipos multiagente basados en arnés",
+      "fields": {
+        "Versión objetivo": "Claude Code versión 2026-09 / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "URL del documento de referencia": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager) · developers.openai.com/codex",
+        "Fecha de recopilación": "2026-09-12",
+        "Cómo verificar la versión": "Claude Code/App: claude --version · Antigravity CLI: agy --version o /usage dentro de una sesión · Antigravity Escritorio: pantalla de información de la aplicación · Codex CLI: codex --version · Codex Desktop App: pantalla de información de la aplicación",
+        "Notas para revisión": "Tanto los equipos de agentes de Claude Code como el Administrador de agentes de Antigravity CLI son funciones en rápida evolución, por lo que los nombres de indicadores, comandos y disposiciones de interfaz pueden cambiar con cada versión — siempre consulte las notas de la última versión primero. Verifique también si Codex ha ganado una herramienta nativa de subagentes"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/practice/06_Practice_Manual_ja.html",
+      "lang": "ja",
+      "title": "第6章 §1 · ハーネスベースのマルチエージェントチーム活用",
+      "fields": {
+        "対象バージョン": "Claude Code 2026-09リリース / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI・Desktop App",
+        "参照ドキュメントURL": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · antigravity.google/docs/cli/using · Antigravity (Agent Manager) · developers.openai.com/codex",
+        "資料収集日": "2026-09-12",
+        "バージョン確認方法": "Claude Code/App: claude --version · Antigravity CLI: agy --version またはセッション内で /usage · Antigravity Desktop: アプリ内の情報画面 · Codex CLI: codex --version · Codex Desktop App: アプリ内の情報画面",
+        "改訂時の確認事項": "Claude Code Agent TeamsとAntigravity CLI/Agent Managerはいずれも急速に変化する機能のため、フラグ名・コマンド・UI構成がリリースごとに変わる可能性があるので最新のリリースノートを優先的に確認すること。Codexにネイティブなサブエージェントツールが追加されたかも再確認"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://antigravity.google/docs/cli/using",
+        "https://antigravity.google/docs/home",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/tools/00_Tools_Manual.html",
+      "lang": "ko",
+      "title": "도구 비교 — Claude Code / Claude Desktop App / Antigravity CLI / Antigravity / Codex CLI / Codex Desktop App",
+      "fields": {
+        "대상 버전": "Claude Code 2026-09 / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "참조 문서 URL": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · Claude Code (Agent Manager) · developers.openai.com/codex",
+        "문서 수집일": "2026-09-12",
+        "버전 확인 방법": "Claude Code: claude --version · Antigravity CLI: agy --version 또는 세션 안에서 /usage · Antigravity Desktop: 앱 내 정보 화면 · Codex CLI: codex --version · Codex Desktop App: 앱 내 정보 화면",
+        "개정 시 확인 사항": "각 도구의 실험적(experimental) 기능 표시가 정식 기능으로 바뀌었는지, Desktop App의 훅 미지원 범위가 좁아졌는지, Codex에 네이티브 서브에이전트 도구가 추가됐는지 재확인"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://code.claude.com/docs",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/tools/00_Tools_Manual_en.html",
+      "lang": "en",
+      "title": "Tool Comparison — Claude Code / Claude Desktop App / Antigravity CLI / Antigravity / Codex CLI / Codex Desktop App",
+      "fields": {
+        "Target version": "Claude Code 2026-09 / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "Reference doc URLs": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · Claude Code (Agent Manager) · developers.openai.com/codex",
+        "Docs collected on": "2026-09-12",
+        "How to check version": "Claude Code: claude --version · Antigravity CLI: agy --version or /usage inside a session · Antigravity Desktop: the app's About screen · Codex CLI: codex --version · Codex Desktop App: the app's About screen",
+        "To re-verify at revision time": "Whether each tool's experimental-feature labels have graduated to stable, whether the Desktop App's unsupported-hook scope has narrowed, and whether Codex has gained a native subagent tool"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://code.claude.com/docs",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/tools/00_Tools_Manual_es.html",
+      "lang": "es",
+      "title": "Comparación de Herramientas — Claude Code / Claude Desktop App / Antigravity CLI / Antigravity / Codex CLI / Codex Desktop App",
+      "fields": {
+        "Versión objetivo": "Claude Code 2026-09 / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "URLs de documentos de referencia": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · Claude Code (Agent Manager) · developers.openai.com/codex",
+        "Documentos recopilados el": "2026-09-12",
+        "Cómo verificar la versión": "Claude Code: claude --version · Antigravity CLI: agy --version o /usage dentro de una sesión · Antigravity Escritorio: la pantalla Acerca de de la aplicación · Codex CLI: codex --version · Codex Desktop App: la pantalla Acerca de de la aplicación",
+        "Para reverificar en revisión": "Si las etiquetas de funciones experimentales de cada herramienta han pasado a estables, si el ámbito de hooks no soportados de la aplicación de escritorio se ha reducido, y si Codex ha ganado una herramienta nativa de subagentes"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://code.claude.com/docs",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/tools/00_Tools_Manual_ja.html",
+      "lang": "ja",
+      "title": "ツール比較 — Claude Code / Claude Desktop App / Antigravity CLI / Antigravity / Codex CLI / Codex Desktop App",
+      "fields": {
+        "対象バージョン": "Claude Code 2026-09 / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI·Desktop App",
+        "参考ドキュメントURL": "code.claude.com/docs/en/sub-agents · antigravity.google/docs/cli/getting-started · Claude Code (Agent Manager) · developers.openai.com/codex",
+        "ドキュメント収集日": "2026-09-12",
+        "バージョン確認方法": "Claude Code: claude --version · Antigravity CLI: agy --version またはセッション内 /usage · Antigravity Desktop: アプリの「バージョン情報」画面 · Codex CLI: codex --version · Codex Desktop App: アプリの「バージョン情報」画面",
+        "改訂時に再確認すべき点": "各ツールの実験的機能ラベルが安定版に昇格したか、デスクトップアプリの未対応フック範囲が縮小したか、Codexにネイティブなサブエージェントツールが追加されたか"
+      },
+      "links": [
+        "https://code.claude.com/docs/en/sub-agents",
+        "https://antigravity.google/docs/cli/getting-started",
+        "https://code.claude.com/docs",
+        "https://developers.openai.com/codex"
+      ]
+    },
+    {
+      "path": "docs/variant-advanced/14_VariantAdvanced_Examples.html",
+      "lang": "ko",
+      "title": "신규 variant 승격 실습 예시",
+      "fields": {
+        "대상 저장소": "ai-workspace-standards, main 브랜치",
+        "이 파일의 목적": "13장에서 설명한 승격(Phase B) 개념을 이 장의 전제 시나리오인 co-retail 프로토타입에 적용해보는 실습",
+        "레퍼런스 문서": "13_VariantAdvanced_Chapter.html — 각 시나리오에서 링크로 연결됩니다",
+        "작성일": "2026년 7월 14일"
+      },
+      "links": [
+        "13_VariantAdvanced_Chapter.html"
+      ]
+    },
+    {
+      "path": "docs/variant-advanced/14_VariantAdvanced_Examples_en.html",
+      "lang": "en",
+      "title": "Hands-on Examples for New Variant Promotion",
+      "fields": {
+        "Target Repository": "ai-workspace-standards, main branch",
+        "Purpose of This File": "Hands-on practice applying the promotion (Phase B) concept from Chapter 13 to the co-retail prototype created in Chapter 8 §2",
+        "Reference Document": "13_VariantAdvanced_Chapter_en.html — linked from each scenario",
+        "Written On": "July 14, 2026"
+      },
+      "links": [
+        "13_VariantAdvanced_Chapter_en.html"
+      ]
+    },
+    {
+      "path": "docs/variant-advanced/14_VariantAdvanced_Examples_es.html",
+      "lang": "es",
+      "title": "Ejemplos Prácticos de Promoción de Nueva Variante",
+      "fields": {
+        "Repositorio Destino": "ai-workspace-standards, rama principal",
+        "Propósito de Este Archivo": "Práctica de aplicación del concepto de promoción (Fase B) del Capítulo 13 al prototipo de co-retail creado en el Capítulo 8 §2",
+        "Documento de Referencia": "13_VariantAdvanced_Chapter_es.html — enlazado desde cada escenario",
+        "Escrito el": "14 de julio de 2026"
+      },
+      "links": [
+        "13_VariantAdvanced_Chapter_es.html"
+      ]
+    },
+    {
+      "path": "docs/variant-advanced/14_VariantAdvanced_Examples_ja.html",
+      "lang": "ja",
+      "title": "新規Variant昇格実習例",
+      "fields": {
+        "対象リポジトリ": "ai-workspace-standards、mainブランチ",
+        "本ファイルの目的": "第13章の昇格（Phase B）の概念を、この章の前提シナリオであるco-retailプロトタイプに適用する実習",
+        "参考ドキュメント": "13_VariantAdvanced_Chapter_ja.html — 各シナリオからリンク",
+        "執筆日": "2026年7月14日"
+      },
+      "links": [
+        "13_VariantAdvanced_Chapter_ja.html"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Examples.html",
+      "lang": "ko",
+      "title": "Variant 실습 예시",
+      "fields": {
+        "대상 저장소": "ai-workspace-standards, main 브랜치",
+        "이 파일의 목적": "8장 §1에서 설명한 명령들을 실제 시나리오 순서로 따라 해볼 수 있게 구성",
+        "레퍼런스 문서": "08_VariantPractice_Manual.html — 각 시나리오에서 링크로 연결됩니다",
+        "작성일": "2026년 7월 16일"
+      },
+      "links": [
+        "08_VariantPractice_Manual.html"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Examples_en.html",
+      "lang": "en",
+      "title": "Variant Practice Examples",
+      "fields": {
+        "Target repository": "ai-workspace-standards, main branch",
+        "Purpose of this file": "Lets you walk through the commands covered in Ch.8 §1 in the actual order of a real scenario",
+        "Reference document": "08_VariantPractice_Manual_en.html — linked from each scenario",
+        "Written on": "July 16, 2026"
+      },
+      "links": [
+        "08_VariantPractice_Manual_en.html"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Examples_es.html",
+      "lang": "es",
+      "title": "Ejemplos de práctica de variantes",
+      "fields": {
+        "Repositorio objetivo": "ai-workspace-standards, rama main",
+        "Propósito de este archivo": "Le permite recorrer los comandos cubiertos en el Cap.8 §1 en el orden real de un escenario práctico",
+        "Documento de referencia": "08_VariantPractice_Manual_es.html — enlazado desde cada escenario",
+        "Escrito el": "16 de julio de 2026"
+      },
+      "links": [
+        "08_VariantPractice_Manual_es.html"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Examples_ja.html",
+      "lang": "ja",
+      "title": "Variant実習例",
+      "fields": {
+        "対象リポジトリ": "ai-workspace-standards、mainブランチ",
+        "本ファイルの目的": "第8章 §1で扱うコマンドを実際のシナリオの順序で体験できるようにする",
+        "リファレンス文書": "08_VariantPractice_Manual_ja.html — 各シナリオからリンク",
+        "作成日": "2026年7月16日"
+      },
+      "links": [
+        "08_VariantPractice_Manual_ja.html"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Manual.html",
+      "lang": "ko",
+      "title": "ai-workspace-standards 로컬 설치와 프로젝트 스캐폴딩",
+      "fields": {
+        "대상 저장소": "ai-workspace-standards",
+        "대상 브랜치": "main",
+        "참조 문서 URL": "github.com/5throck/ai-workspace-standards",
+        "문서 수집일": "2026-07-14",
+        "버전 확인 방법": "git --version, bun --version으로 로컬 도구 버전 확인. 워크스페이스 자체는 templates/VERSION과 각 베리언트(variant)의 template-vX.Y.Z 태그로 버전을 관리한다.",
+        "개정 시 확인 사항": "저장소의 CONSTITUTION.md, scripts/new-project.ts, scripts/list-template-versions.ts가 바뀌었는지 원본 저장소에서 재확인한다."
+      },
+      "links": [
+        "https://github.com/5throck/ai-workspace-standards"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Manual_en.html",
+      "lang": "en",
+      "title": "Local Installation of ai-workspace-standards and Project Scaffolding",
+      "fields": {
+        "Target Repository": "ai-workspace-standards",
+        "Target Branch": "main",
+        "Reference Document URL": "github.com/5throck/ai-workspace-standards",
+        "Documentation Collected On": "2026-07-14",
+        "How to Check Version": "Check local tool versions with git --version and bun --version. The workspace itself is versioned via templates/VERSION and each variant's template-vX.Y.Z tag.",
+        "What to Check on Revision": "Re-verify in the original repository whether CONSTITUTION.md, scripts/new-project.ts, or scripts/list-template-versions.ts have changed."
+      },
+      "links": [
+        "https://github.com/5throck/ai-workspace-standards"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Manual_es.html",
+      "lang": "es",
+      "title": "Instalación local de ai-workspace-standards y andamiaje de proyecto",
+      "fields": {
+        "Repositorio objetivo": "ai-workspace-standards",
+        "Rama objetivo": "main",
+        "URL del documento de referencia": "github.com/5throck/ai-workspace-standards",
+        "Documentación recopilada el": "14 de julio de 2026",
+        "Cómo verificar la versión": "Verifique las versiones de las herramientas locales con git --version y bun --version. El espacio de trabajo en sí se versiona a través de templates/VERSION y la etiqueta template-vX.Y.Z de cada variante.",
+        "Qué verificar en cada revisión": "Volver a verificar en el repositorio original si CONSTITUTION.md, scripts/new-project.ts o scripts/list-template-versions.ts han cambiado."
+      },
+      "links": [
+        "https://github.com/5throck/ai-workspace-standards"
+      ]
+    },
+    {
+      "path": "docs/variant-practice/08_VariantPractice_Manual_ja.html",
+      "lang": "ja",
+      "title": "ai-workspace-standards のローカルインストールとプロジェクトスキャフォールディング",
+      "fields": {
+        "対象リポジトリ": "ai-workspace-standards",
+        "対象ブランチ": "main",
+        "参照ドキュメントURL": "github.com/5throck/ai-workspace-standards",
+        "資料収集日": "2026-07-14",
+        "バージョン確認方法": "git --version、bun --versionでローカルツールのバージョンを確認する。ワークスペース自体はtemplates/VERSIONと各variant(バリアント)のtemplate-vX.Y.Zタグでバージョンを管理する。",
+        "改訂時の確認事項": "リポジトリのCONSTITUTION.md、scripts/new-project.ts、scripts/list-template-versions.tsが変更されていないか、元のリポジトリで再確認する。"
+      },
+      "links": [
+        "https://github.com/5throck/ai-workspace-standards"
+      ]
+    }
+  ]
+}

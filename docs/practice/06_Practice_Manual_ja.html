@@ -51,24 +51,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">第6章 §1</div>
   <h1>第6章 §1 · ハーネスベースのマルチエージェントチーム活用</h1>
-  <p class="subtitle">Claude Code / Claude Desktop App / Antigravity CLI / Antigravity(Desktop) / Codex CLI / Codex Desktop Appの6つのツールでサブエージェント（またはそれに相当する作業）を定義し、遂行し、並列・自動化の単位に拡張する方法を並べて整理したリファレンス &nbsp;|&nbsp; 公式ドキュメント: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank">Claude Code — Subagents</a> · <a href="https://antigravity.google/docs/cli/getting-started" target="_blank">Antigravity CLI — Getting Started</a> · <a href="https://antigravity.google/docs/cli/using" target="_blank">Antigravity CLI — Using</a> · <a href="https://antigravity.google/docs/home" target="_blank">Antigravity — Agent Manager</a> · <a href="https://developers.openai.com/codex" target="_blank">Codex</a></p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">対象バージョン</span>: Claude Code 2026-09リリース / Antigravity CLI (agy) 1.1.0+ / Antigravity 2.0 / Codex CLI・Desktop App</p>
-    <p class="source-line"><span class="document-meta-label">参照ドキュメントURL</span>: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank">code.claude.com/docs/en/sub-agents</a> · <a href="https://antigravity.google/docs/cli/getting-started" target="_blank">antigravity.google/docs/cli/getting-started</a> · <a href="https://antigravity.google/docs/cli/using" target="_blank">antigravity.google/docs/cli/using</a> · <a href="https://antigravity.google/docs/home" target="_blank">Antigravity (Agent Manager)</a> · <a href="https://developers.openai.com/codex" target="_blank">developers.openai.com/codex</a></p>
-    <p class="source-line"><span class="document-meta-label">資料収集日</span>: 2026-09-12</p>
-    <p class="source-line"><span class="document-meta-label">バージョン確認方法</span>: Claude Code/App: <code>claude --version</code> · Antigravity CLI: <code>agy --version</code> またはセッション内で <code>/usage</code> · Antigravity Desktop: アプリ内の情報画面 · Codex CLI: <code>codex --version</code> · Codex Desktop App: アプリ内の情報画面</p>
-    <p class="source-line"><span class="document-meta-label">改訂時の確認事項</span>: Claude Code Agent TeamsとAntigravity CLI/Agent Managerはいずれも急速に変化する機能のため、フラグ名・コマンド・UI構成がリリースごとに変わる可能性があるので最新のリリースノートを優先的に確認すること。Codexにネイティブなサブエージェントツールが追加されたかも再確認</p>
-  </div>
-
+  <p class="lead">同じ「マルチエージェントチーム」でも、Claude、Antigravity、Codexではサブエージェントの定義方法と呼び出し方法が異なる。この節は6つのツールを定義・呼び出し・並列実行・自動化の4つの軸で並べ、どこが同じでどこが違うのかだけを整理する。ツールごとの詳細は§1-Aから§1-Cで個別に扱う。</p>
+  <p class="source-line">出典: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/sub-agents</a> · <a href="https://antigravity.google/docs/cli/getting-started" target="_blank" rel="noopener noreferrer">antigravity.google/docs/cli/getting-started</a> · <a href="https://antigravity.google/docs/cli/using" target="_blank" rel="noopener noreferrer">antigravity.google/docs/cli/using</a> · <a href="https://antigravity.google/docs/home" target="_blank" rel="noopener noreferrer">Antigravity (Agent Manager)</a> · <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
-    <div class="kp-title">このページで扱うこと</div>
+    <div class="kp-title">この節で扱うこと</div>
     <ul>
-      <li>概要 — 全体構造</li>
-      <li>1. サブエージェントの定義 — 事前定義 vs 動的生成</li>
-      <li>2. サブエージェントの呼び出し/委任</li>
-      <li>3. 並列実行 — 6つのツール比較</li>
-      <li>4. 自動化/フック — 何が自動的に発火するか</li>
+      <li>サブエージェントを事前に定義するツールと、実行時に動的につくるツールの違い</li>
+      <li>定義したサブエージェントを呼び出し、作業を委任する手段の違い</li>
+      <li>6つのツールが並列作業をどう広げるのか、同時に書き込むときにぶつかる点</li>
+      <li>フックが実際に自動で発火する範囲と、自分の環境に合うツールの選び方</li>
     </ul>
   </div>
 

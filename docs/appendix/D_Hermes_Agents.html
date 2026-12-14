@@ -28,8 +28,16 @@
 <main><article class="reading">
   <div class="chapter-eyebrow">부록 D</div>
   <h1>부록 D · Hermes Agents 운영</h1>
-  <p class="lead">Hermes Agent를 기존 워크스페이스 거버넌스 안에서 안전하게 사용하는 경로와 경계를 정리한다.</p>
-  <div class="keypoints"><div class="kp-title">이 장에서 다루는 것</div><ul><li>Hermes의 플랫폼 표면</li><li>신뢰 설정과 컨텍스트 길이</li><li>스킬 미러와 AGENTS.md 원칙</li><li>검증과 문제 해결</li></ul></div>
+  <p class="lead">Hermes Agent를 기존 워크스페이스 거버넌스 안에서 안전하게 쓰려면 어디까지가 저장소 소유이고 어디부터가 사용자 소유인지 구분해야 한다. 이 부록은 스킬 미러, 신뢰 설정, 컨텍스트 예산, HERMES.md 지시 파일, 인수 전 확인 항목을 순서대로 정리한다.</p>
+  <div class="keypoints">
+    <div class="kp-title">이 부록에서 다루는 것</div>
+    <ul>
+      <li>저장소가 소유하는 파일과 사용자가 소유하는 설정의 경계</li>
+      <li>신뢰 경로와 컨텍스트 길이 제한을 저장소가 바꾸면 안 되는 이유</li>
+      <li>하나만 읽히는 지시 파일을 얇게 유지하는 원칙</li>
+      <li>인수 전에 미러·포인터·잘림 경고를 확인하는 점검 목록</li>
+    </ul>
+  </div>
   <h2 id="surface">Hermes는 다섯 번째 플랫폼 디렉터리를 사용한다</h2><p>현재 표준에서 Hermes Agent는 모델 공급자와 분리된 CLI 하네스다. 프로젝트에서는 <code>.hermes/skills/</code>를 우선 스킬 경로로 사용한다. 이 폴더는 <code>skills/</code> 단일 출처에서 동기화된 미러여야 하며, 원본 폴더를 직접 가리키게 하면 보안 제외·국가 범위·variant 범위 정책을 우회할 수 있다.</p><p>Hermes는 스킬을 디렉터리에서 찾아 <code>/skill-name</code> 형태로 호출한다. 따라서 다른 플랫폼처럼 명령어 미러나 <code>skills.json</code> 등록 파일을 만들 필요가 없다. 없는 파일을 억지로 추가하는 것보다 플랫폼이 실제로 읽는 표면만 유지하는 편이 안전하다.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Hermes는 다섯 번째 플랫폼 디렉터리를 사용한다">
     <title>Hermes는 다섯 번째 플랫폼 디렉터리를 사용한다</title>

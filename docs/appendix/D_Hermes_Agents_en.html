@@ -28,8 +28,16 @@
 <main><article class="reading">
   <div class="chapter-eyebrow">Appendix D</div>
   <h1>Appendix D · Hermes Agents Operations</h1>
-  <p class="lead">Use Hermes Agent inside the existing workspace governance model without creating a second source of instructions.</p>
-  <div class="keypoints"><div class="kp-title">In this chapter</div><ul><li>Hermes platform surface</li><li>Trust and context budget</li><li>Skill mirrors and AGENTS.md</li><li>Verification and troubleshooting</li></ul></div>
+  <p class="lead">Using Hermes Agent safely inside existing workspace governance requires knowing where repository ownership ends and user ownership begins. This appendix lays out the skill mirror, the trust setting, the context budget, the HERMES.md instruction file, and the checks to run before acceptance.</p>
+  <div class="keypoints">
+    <div class="kp-title">What this appendix covers</div>
+    <ul>
+      <li>The boundary between files the repository owns and settings the user owns</li>
+      <li>Why the repository must not change the trust path or the context length limit</li>
+      <li>The principle of keeping the single loaded instruction file thin</li>
+      <li>The pre-acceptance checklist for mirror, pointers, and truncation warnings</li>
+    </ul>
+  </div>
   <h2 id="surface">Hermes uses a fifth platform directory</h2><p>In the current standard Hermes Agent is a provider-neutral CLI harness. A project uses <code>.hermes/skills/</code> as its primary skill path. That directory must be a synchronized mirror of the <code>skills/</code> source of truth; pointing Hermes directly at the source would bypass security exclusions and country- or variant-scoped pruning.</p><p>Hermes discovers skills from directories and invokes them as <code>/skill-name</code>. It needs neither a command mirror nor a <code>skills.json</code> registration file.</p><div class="diagram-frame">
   <svg viewBox="0 0 640 145" width="100%" role="img" aria-label="Hermes uses a fifth platform directory">
     <title>Hermes uses a fifth platform directory</title>

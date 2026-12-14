@@ -59,23 +59,15 @@
  <article class="reading">
   <div class="chapter-eyebrow">第6章 §1-A</div>
   <h1>サブエージェント活用詳細（Claude中心）</h1>
-  <p class="subtitle">Claude Code / Claude Desktop Appでサブエージェントを定義し、呼び出し、並列・自動化の単位に拡張する方法をClaude系列に限定してまとめた詳細文書 &nbsp;|&nbsp; 共通の概念は<a href="06_Practice_Manual_ja.html">第6章 §1リファレンス</a>で、Antigravity系列は<a href="06_Practice_Manual_B_ja.html">第6章 §1-B Antigravity中心</a>で扱う。</p>
-
-  <div class="document-meta">
-    <p class="source-line"><span class="document-meta-label">対象バージョン</span>: Claude Code / Claude Desktop App 2026-07リリース — Antigravity対応は<a href="06_Practice_Manual_B_ja.html">§1-B</a>を参照</p>
-    <p class="source-line"><span class="document-meta-label">参照文書URL</span>: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank">code.claude.com/docs/en/sub-agents</a></p>
-    <p class="source-line"><span class="document-meta-label">文書収集日</span>: 2026-07-14</p>
-    <p class="source-line"><span class="document-meta-label">バージョン確認方法</span>: Claude Code/App: <code>claude --version</code></p>
-  </div>
-
+  <p class="lead">Claude系列では、サブエージェントをマークダウンファイル1つで事前に定義し、必要になったときに独立したコンテキストの作業単位として起動する。この節はClaude系列に限り、Claude Desktop AppとClaude Codeが共有する定義ファイルの形式、呼び出し手段、並列実行の選択肢、フックによる自動化を整理する。他のツールとの比較ではなく、2つのツールの共通部分と残った差分を確認することが目的である。</p>
+  <p class="source-line">出典: <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">code.claude.com/docs/en/sub-agents</a></p>
   <div class="keypoints">
-    <div class="kp-title">このページで扱うこと</div>
+    <div class="kp-title">この節で扱うこと</div>
     <ul>
-      <li>1. サブエージェントの定義</li>
-      <li>2. サブエージェントの呼び出し/委任</li>
-      <li>3. 並列実行</li>
-      <li>4. 自動化/フック</li>
-      <li>参考リンク</li>
+      <li><code>.claude/agents/*.md</code> の1ファイルでサブエージェントを定義する方式と、frontmatter各フィールドの役割</li>
+      <li>Agent（Task）ツールでサブエージェントを起動するとき、プロンプトに何を含める必要があるか</li>
+      <li>Agent Teamsと1メッセージ内の複数呼び出しという並列化の2つの道筋と、同時作業で生じる衝突への注意</li>
+      <li>フックが自動で発火する地点と、Desktop Appで実行確認が必要になる場合の見分け方</li>
     </ul>
   </div>
 

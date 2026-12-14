@@ -171,7 +171,7 @@ Familia OpenAI
   <hr>
 
   <h2 id="section-3">3. Codex Desktop App y Codex CLI</h2>
-  <p>El Codex actual admite subagentes con contextos separados y puede delegar en paralelo cuando el entorno y la configuración lo permiten. El cambio secuencial de roles es otra opción. Compruebe las capacidades y los permisos de la sesión y la política del repositorio.</p>
+  <p>Codex no tiene subagentes con contextos separados. Lee los archivos de rol y desempeña los roles en secuencia, y el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees). Compruebe las capacidades y los permisos de la sesión y la política del repositorio.</p>
   <p>En este workspace Codex admite los hooks SessionStart y UserPromptSubmit con configuración de confianza. No suponga que todos los eventos o puertas de Claude tienen equivalente: revise CODEX.md y los registros reales.</p>
   <p>Las definiciones de roles pueden estar en agents/&lt;name&gt;.md. Defina entradas, salidas y permisos antes de delegar y aísle las áreas de escritura de archivos compartidos.</p>
   <p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">Documentación oficial de subagentes</a></p>
@@ -198,7 +198,7 @@ Familia OpenAI
         <td>(El Administrador de Agentes opera por espacio de trabajo. El aislamiento es por espacio de trabajo/proyecto en lugar de un concepto separado de archivo de definición de agente.)</td>
         <td><code>.claude/agents/*.md</code> (predefinidos)</td>
         <td>El orquestador los crea dinámicamente a partir del objetivo (no se necesita predefinición)</td>
-        <td>Codex admite subagentes con contextos separados y delegación paralela cuando el entorno y la política lo permiten. El cambio secuencial de roles es otra opción.</td>
+        <td>Sin subagente con contexto propio — <code>agents/&lt;name&gt;.md</code> se lee como contexto de rol de solo lectura y se desempeña en secuencia</td>
       </tr>
       <tr>
         <td>Método de invocación de subagentes</td>
@@ -206,7 +206,7 @@ Familia OpenAI
         <td>El Administrador de Agentes crea un agente por espacio de trabajo</td>
         <td>Herramienta <code>Agent</code>/<code>Task</code></td>
         <td><code>/goal</code> (ejecución hasta completar) o confirmación paso a paso predeterminada; <code>/agent</code> para delegación en segundo plano</td>
-        <td>Codex admite subagentes con contextos separados y delegación paralela cuando el entorno y la política lo permiten. El cambio secuencial de roles es otra opción.</td>
+        <td>Sin mecanismo de invocación — el PM lee el archivo de rol y desempeña ese rol en secuencia</td>
       </tr>
       <tr>
         <td>Unidad de ejecución paralela</td>
@@ -214,7 +214,7 @@ Familia OpenAI
         <td>Agente independiente por espacio de trabajo (Modo Local / Modo Nuevo Worktree)</td>
         <td>Múltiples llamadas <code>Agent</code> en un mensaje / Agent Teams</td>
         <td>Dentro de la sesión (el orquestador ejecuta múltiples subagentes en paralelo) + entre sesiones (múltiples terminales)</td>
-        <td>Verifique la delegación y el paralelismo en el entorno activo y aísle las áreas de escritura de archivos compartidos.</td>
+        <td>Solo entre sesiones (varias ventanas/terminales, worktrees). Aísle las áreas de escritura de archivos compartidos.</td>
       </tr>
       <tr>
         <td>Ejecución no interactiva/automatizada</td>
@@ -267,7 +267,7 @@ Familia OpenAI
     <li><strong>Si necesita supervisar varios proyectos diferentes a la vez.</strong> El Administrador de Agentes de Antigravity (Escritorio) (aislamiento por espacio de trabajo) está diseñado exactamente para este escenario.</li>
     <li>Las configuraciones de confianza admiten los hooks SessionStart y UserPromptSubmit. Compruebe la configuración y los registros para las demás puertas y su ejecución real.</li>
     <li><strong>Si quiere que un orquestador divida las cosas por sí mismo sin definir subagentes uno por uno.</strong> Antigravity CLI (<code>agy</code>) crea subagentes dinámicamente a partir de un objetivo. A cambio, el control granulado es relativamente limitado.</li>
-    <li>Codex admite subagentes con contextos separados y delegación paralela cuando el entorno y la política lo permiten. El cambio secuencial de roles es otra opción.</li>
+    <li>Codex no tiene subagentes con contextos separados; lee los archivos de rol y desempeña los roles en secuencia. El paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees).</li>
   </ol>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">

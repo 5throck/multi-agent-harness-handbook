@@ -105,8 +105,9 @@ git config --global user.email "you@example.com"</pre>
     <li>Confirme que se muestra "Logged in" al ejecutar <code>gh auth status</code></li>
   </ul>
 
-  <h2 id="s6">6. Configuración del entorno del proyecto (después de clonar el repositorio)</h2>
-  <p>Al usar las variantes <strong>co-develop</strong> o <strong>co-consult</strong>:</p>
+  <h2 id="s6">6. Configuración del entorno del proyecto (en el repositorio del proyecto del taller)</h2>
+  <p>Ejecute los comandos siguientes en la raíz del <strong>repositorio del proyecto del taller, no en el repositorio setup</strong>. El repositorio setup no incluye <code>.env.sample</code>.</p>
+  <p>Al usar las variantes <strong>co-develop</strong> o <strong>co-consult</strong> — en la raíz del proyecto:</p>
   <div style="position:relative">
     <pre class="code-block">cp .env.sample .env
 # Abra el archivo .env y complete los valores requeridos</pre>
@@ -117,17 +118,17 @@ git config --global user.email "you@example.com"</pre>
     <li>Ingresadas las claves API / valores de configuración requeridos</li>
   </ul>
 
-  <p>Proyectos Python de <strong>co-develop</strong> — use <strong>uv</strong> (obligatorio):</p>
+  <p>Dependencias de Python de la variante <strong>co-consult</strong> — use <strong>uv</strong>:</p>
   <div style="position:relative">
-    <pre class="code-block">uv sync          # Instalar dependencias basadas en pyproject.toml
-# O, si usa requirements.txt:
-uv pip install -r requirements.txt</pre>
+    <pre class="code-block">uv venv                                       # Crear .venv en la raíz del proyecto
+uv pip install -r python/requirements.txt</pre>
     <button class="copy-btn">Copiar</button>
   </div>
   <ul class="chk-list">
     <li>Confirmado que <code>uv</code> está instalado y disponible (<code>uv --version</code>)</li>
-    <li>Dependencias de Python instaladas mediante <code>uv</code></li>
+    <li>Dependencias de <code>python/requirements.txt</code> instaladas mediante <code>uv</code></li>
   </ul>
+  <p><strong>co-develop</strong> no tiene archivos de dependencias de Python (<code>python/</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>), así que este paso no es necesario.</p>
 
   <div class="note"><strong>Docker</strong> es opcional. Instálelo solo si el facilitador se lo indica específicamente. Agregue la opción <code>--docker</code> en macOS/Linux o la opción <code>-Docker</code> en Windows al script de instalación.
   <ul class="chk-list" style="margin-top:8px;"><li><em>(Opcional)</em> Confirme que Docker está instalado y el daemon se está ejecutando</li></ul></div>

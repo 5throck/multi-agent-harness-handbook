@@ -104,7 +104,7 @@
   </div>
 
   <div class="note" >
-    この演習はツール中立の役割仕様と順次実行を示す。Codex は環境と方針が許せば独立したコンテキストのサブエージェントへの委任もサポートする。
+    この演習はツール中立の役割仕様と順次実行を示す。Codex には独立したコンテキストのサブエージェントがないため、役割ファイルを読み、順に役割を演じる。並列はセッション間(ウィンドウ/ターミナル、worktree)でのみ可能である。
   </div>
 
   <div class="warning-box">
@@ -209,6 +209,12 @@ git -C ./setup status --short</pre>
   <div style="position:relative">
   <p>ターミナルを開き直した場合は、まずクローンした<code>setup</code>ディレクトリへ移動する。</p>
   <pre class="code-block">bun setup-common.ts</pre>
+  <button class="copy-btn">コピー</button>
+</div>
+
+  <p>検証が終わったらインストール用リポジトリの外へ出る。実習フォルダ<code>harness-lab/</code>は<code>setup/</code>の中ではなく、その外の作業ディレクトリに作る。</p>
+  <div style="position:relative">
+  <pre class="code-block">cd ..</pre>
   <button class="copy-btn">コピー</button>
 </div>
 
@@ -319,6 +325,18 @@ EOF</pre>
             </div>
           </div>
         </li>
+        <li>
+          <div class="step-content">
+            <strong>④ Git リポジトリを初期化し最初のコミットを作る</strong>
+            <p>P-1 はコミットを基準に worktree を作る。<code>git worktree add</code> にはコミット済みの HEAD が必要なので、<code>harness-lab/</code> を Git リポジトリとして初期化し、上で作ったファイルを最初のコミットに含める。最初のコミットがないと、P-1 の <code>git rev-parse --verify HEAD</code> は失敗する。</p>
+            <div style="position:relative">
+              <pre class="code-block">git init
+git add AGENTS.md agents/reviewer.md
+git commit -m "役割仕様を追加"</pre>
+              <button class="copy-btn">コピー</button>
+            </div>
+          </div>
+        </li>
       </ol>
 
       <div class="platform-block codexapp">
@@ -339,7 +357,7 @@ EOF</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                この例では PM が <code>agents/reviewer.md</code> を役割コンテキストとして読み、読み取り専用レビューを行う。環境と方針が許せば別のサブエージェントにも委任できる。
+                この例では PM が <code>agents/reviewer.md</code> を役割コンテキストとして読み、読み取り専用レビューを行う。Codex には別のサブエージェントがないため、PM 自身がレビューを実行する。
               </div>
             </div>
           </li>
@@ -374,7 +392,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        G-1の役割仕様を使い、writerの下書き後にreviewerが検討する順序を観察します。これは同一セッション内の例であり、環境と方針が許せばCodexは別コンテキストのサブエージェントにも委任できます。
+        G-1の役割仕様を使い、writerの下書き後にreviewerが検討する順序を観察します。これは同一セッション内の例である。Codex は役割ファイルを読み、順に役割を演じる。並列はセッション間(ウィンドウ/ターミナル、worktree)でのみ可能である。
       </div>
 
       <div class="note">
@@ -403,7 +421,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">最終成果物</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">完成</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">この図は同一セッションの順次実行例です。対応環境では別のサブエージェントへの委任も可能です。</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">この図は同一セッションの順次実行例です。並列が必要な場合はセッションを分けます。</p>
       </div>
 
       <div class="cmd-list">
@@ -496,13 +514,13 @@ EOF</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                PMは<code>agents/writer.md</code>を参照して<code>draft.txt</code>を作成し、完了後に<code>agents/reviewer.md</code>に従って検討します。環境と方針が許せば別のサブエージェントも利用できます。
+                PMは<code>agents/writer.md</code>を参照して<code>draft.txt</code>を作成し、完了後に<code>agents/reviewer.md</code>に従って検討します。Codex には別のサブエージェントがないため、PM が二つの役割を順に実行します。
               </div>
             </div>
           </li>
         </ol>
         <div class="warning-box">
-          依存する作業は順序を明示する。独立した作業は環境と方針が許せば並列委任できる。
+          依存する作業は順序を明示する。独立した作業はウィンドウやターミナルを分け、セッション間でのみ並列実行できる。
         </div>
         <div class="tip-box">
           <strong>結果の確認</strong> — チャット画面に<code>agents/writer.md</code>の読み込み → draft.txt作成 → <code>agents/reviewer.md</code>の読み込み → 検討結果の順にツール呼び出しが表示されるのが正常。完了後<code>harness-lab/draft.txt</code>を開いて下書きが実際に保存されているかも確認する。
@@ -522,7 +540,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        要求を変えて役割の選択と順序を観察する。独立レビューは環境と方針に応じて並列委任できる。
+        要求を変えて役割の選択と順序を観察する。独立レビューはセッションを分けて並列実行できる。
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -584,7 +602,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">結果</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">順次2回</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">図は順次実行の例です。独立レビューは環境と方針が許せば並列委任できます。</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">図は順次実行の例です。独立レビューはセッションを分けて並列実行します。</text>
         </svg>
       </div>
 
@@ -619,7 +637,7 @@ EOF</pre>
                 <button class="copy-btn">コピー</button>
               </div>
               <div class="flow-box">
-                下書きができたら reviewer 役割で文法と論理を確認する。順次実行または許可された並列委任を選べる。
+                下書きができたら reviewer 役割で文法と論理を確認する。Codex では順次実行し、並列が必要ならセッションを分ける。
               </div>
             </div>
           </li>
@@ -656,7 +674,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        独立した二つの下書きには別セッションを利用できる。対応環境ではサブエージェントへの並列委任も可能である。共有ファイルの書き込み競合を避ける。
+        独立した二つの下書きには別セッションを利用する。Codex には独立したコンテキストのサブエージェントがないため、並列はセッション間でのみ可能である。共有ファイルの書き込み競合を避ける。
       </div>
 
       <div class="cmd-list">
@@ -681,7 +699,7 @@ git worktree list</pre><button class="copy-btn">コピー</button></div>
       </div>
 
       <div class="related-cmds">
-        <strong>あわせて読む:</strong> <a href="06_Practice_Manual_C_ja.html#section-3">第6章 §1-C Codex詳細 — 並列委任と環境別の代替案</a>
+        <strong>あわせて読む:</strong> <a href="06_Practice_Manual_C_ja.html#section-3">第6章 §1-C Codex詳細 — セッション間並列と環境別の代替案</a>
       </div>
 
     </div>

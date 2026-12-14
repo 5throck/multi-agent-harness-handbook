@@ -104,7 +104,7 @@
   </div>
 
   <div class="note" >
-    Este ejercicio presenta especificaciones de roles independientes de la herramienta y ejecución secuencial. Codex también admite delegar en subagentes con contextos separados cuando el entorno y la política lo permiten.
+    Este ejercicio presenta especificaciones de roles independientes de la herramienta y ejecución secuencial. Codex no tiene subagentes con contextos separados: lee los archivos de rol y desempeña los roles en secuencia, y el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees).
   </div>
 
   <div class="warning-box">
@@ -209,6 +209,12 @@ git -C ./setup status --short</pre>
   <div style="position:relative">
   <p>Si ha reabierto la terminal, primero cambie al directorio <code>setup</code> clonado.</p>
   <pre class="code-block">bun setup-common.ts</pre>
+  <button class="copy-btn">Copiar</button>
+</div>
+
+  <p>Cuando termine la verificación, salga del repositorio de instalación. Cree la carpeta de práctica <code>harness-lab/</code> en un directorio de trabajo fuera de <code>setup/</code>, no dentro de él.</p>
+  <div style="position:relative">
+  <pre class="code-block">cd ..</pre>
   <button class="copy-btn">Copiar</button>
 </div>
 
@@ -319,6 +325,18 @@ EOF</pre>
             </div>
           </div>
         </li>
+        <li>
+          <div class="step-content">
+            <strong>④ Inicializar el repositorio y crear el primer commit</strong>
+            <p>P-1 crea los worktrees a partir de un commit. <code>git worktree add</code> necesita un HEAD confirmado, así que inicialice <code>harness-lab/</code> como repositorio Git y confirme en el primer commit los archivos creados arriba. Sin un primer commit, <code>git rev-parse --verify HEAD</code> falla en P-1.</p>
+            <div style="position:relative">
+              <pre class="code-block">git init
+git add AGENTS.md agents/reviewer.md
+git commit -m "Agregar especificación de roles"</pre>
+              <button class="copy-btn">Copiar</button>
+            </div>
+          </div>
+        </li>
       </ol>
 
       <div class="platform-block codexapp">
@@ -339,7 +357,7 @@ EOF</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                En este ejemplo el PM lee <code>agents/reviewer.md</code> como contexto para una revisión de solo lectura. También puede delegarse en un subagente cuando el entorno y la política lo permiten.
+                En este ejemplo el PM lee <code>agents/reviewer.md</code> como contexto para una revisión de solo lectura. Codex no tiene subagente separado, así que el PM realiza la revisión directamente.
               </div>
             </div>
           </li>
@@ -374,7 +392,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Con las especificaciones de G-1, observe cómo writer redacta un borrador y reviewer lo revisa después. Este ejemplo usa roles secuenciales en una sesión; Codex también puede delegar a subagentes con contextos separados si el entorno y la política lo permiten.
+        Con las especificaciones de G-1, observe cómo writer redacta un borrador y reviewer lo revisa después. Este ejemplo usa roles secuenciales en una sesión. Codex lee los archivos de rol y desempeña los roles en secuencia; el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees).
       </div>
 
       <div class="note">
@@ -403,7 +421,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">Resultado final</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">completo</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">El diagrama muestra roles secuenciales en una sesión. En entornos compatibles también es posible delegar a subagentes separados.</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">El diagrama muestra roles secuenciales en una sesión. Para el paralelismo, reparta el trabajo en sesiones separadas.</p>
       </div>
 
       <div class="cmd-list">
@@ -496,13 +514,13 @@ EOF</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                El PM consulta <code>agents/writer.md</code> para crear <code>draft.txt</code> y después lo revisa según <code>agents/reviewer.md</code>. Espere a que termine el borrador antes de revisarlo. Puede usar subagentes separados si el entorno y la política lo permiten.
+                El PM consulta <code>agents/writer.md</code> para crear <code>draft.txt</code> y después lo revisa según <code>agents/reviewer.md</code>. Espere a que termine el borrador antes de revisarlo. Codex no tiene subagente separado, así que el PM desempeña ambos roles en secuencia.
               </div>
             </div>
           </li>
         </ol>
         <div class="warning-box">
-          Especifique el orden de tareas dependientes. Las tareas independientes pueden delegarse en paralelo cuando el entorno y la política lo permiten.
+          Especifique el orden de tareas dependientes. Las tareas independientes solo pueden ejecutarse en paralelo entre sesiones (ventanas o terminales separadas).
         </div>
         <div class="tip-box">
           <strong>Verificar el Resultado</strong> — el chat debería mostrar llamadas de herramienta en este orden: leer <code>agents/writer.md</code> → escribir draft.txt → leer <code>agents/reviewer.md</code> → resultado de la revisión. Después de completarse, abre también <code>harness-lab/draft.txt</code> para confirmar que el borrador se guardó realmente.
@@ -522,7 +540,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Varíe la solicitud y observe la selección y el orden de roles. Las revisiones independientes pueden delegarse en paralelo cuando el entorno y la política lo permiten.
+        Varíe la solicitud y observe la selección y el orden de roles. Las revisiones independientes solo pueden ejecutarse en paralelo repartiendo sesiones.
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -584,7 +602,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">Resultado</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">2x secuencial</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">Este diagrama es un ejemplo secuencial. Las revisiones independientes pueden delegarse en paralelo si el entorno y la política lo permiten.</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">Este diagrama es un ejemplo secuencial. Las revisiones independientes se ejecutan en paralelo repartiendo sesiones.</text>
         </svg>
       </div>
 
@@ -619,7 +637,7 @@ EOF</pre>
                 <button class="copy-btn">Copiar</button>
               </div>
               <div class="flow-box">
-                Una vez listo el borrador, revise la gramática y la lógica con el rol reviewer. Puede elegir ejecución secuencial o delegación paralela permitida.
+                Una vez listo el borrador, revise la gramática y la lógica con el rol reviewer. Codex las ejecuta en secuencia; reparta sesiones cuando necesite paralelismo.
               </div>
             </div>
           </li>
@@ -656,7 +674,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        Para dos borradores independientes, se pueden usar sesiones separadas. Los entornos compatibles también permiten delegar en subagentes en paralelo. Evite conflictos de escritura en archivos compartidos.
+        Para dos borradores independientes, use sesiones separadas. Codex no tiene subagentes con contextos separados, así que el paralelismo solo es posible entre sesiones. Evite conflictos de escritura en archivos compartidos.
       </div>
 
       <div class="cmd-list">
@@ -681,7 +699,7 @@ git worktree list</pre><button class="copy-btn">Copiar</button></div>
       </div>
 
       <div class="related-cmds">
-        <strong>Ver También:</strong> <a href="06_Practice_Manual_C_es.html#section-3">Cap.6 §1-C Detalle de Codex — Delegación Paralela y Alternativas Según el Entorno</a>
+        <strong>Ver También:</strong> <a href="06_Practice_Manual_C_es.html#section-3">Cap.6 §1-C Detalle de Codex — Paralelismo Entre Sesiones y Alternativas Según el Entorno</a>
       </div>
 
     </div>

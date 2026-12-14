@@ -55,30 +55,30 @@
  <article class="reading">
   <div class="chapter-eyebrow">Ch.6 §1-C</div>
   <h1>Sub-Agent Usage Details — Codex-Focused</h1>
-  <p class="lead">The Codex family has no concept that maps exactly onto Claude's subagent. Instead a PM reads role definition files and performs the roles in sequence, delegating to a separate-context subagent only when the environment and policy allow it. This section takes that difference as given and covers role definition, role switching, the conditions for parallel delegation, and the scope of automation on the Codex side.</p>
+  <p class="lead">The Codex family has no concept that maps exactly onto Claude's subagent. Instead a PM reads role definition files and performs the roles in sequence. There is no separate-context subagent, so parallelism is possible only across sessions (windows/terminals, worktrees). This section takes that difference as given and covers role definition, role switching, the conditions for cross-session parallelism, and the scope of automation on the Codex side.</p>
   <p class="source-line">Source: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
     <div class="kp-title">What this section covers</div>
     <ul>
       <li>What a role definition file fixes when it records role, input, output and permissions together</li>
-      <li>How the PM switches roles in sequence within one session, and when a separate-context hand-off is permitted</li>
+      <li>How the PM switches roles in sequence within one session, and when cross-session parallelism is possible</li>
       <li>The collisions that appear when sessions are split across windows while branch and index stay shared, and why a separate worktree is used</li>
       <li>When the SessionStart and UserPromptSubmit hooks fire, and why the remaining gates still need a manual check</li>
     </ul>
   </div>
 
-  <div class="warning-box">Codex supports subagents with separate contexts. This exercise also shows sequential role switching as an alternative. Check available features and repository policy in the current environment.</div>
+  <div class="warning-box">Codex has no separate-context subagent. It reads role definition files and performs roles sequentially, and parallelism is possible only across sessions (windows/terminals, worktrees). Check available features and repository policy in the current environment.</div>
 
   <hr>
 
   <!-- ── Section 1 ── -->
   <h2 id="section-1">1. Defining Roles</h2>
 
-  <p>Role definitions describe responsibilities, inputs, outputs, and permissions. Depending on the instructions and environment, the PM can read them directly or pass them to an appropriate subagent.</p>
+  <p>Role definitions describe responsibilities, inputs, outputs, and permissions. The PM reads these files directly and performs that role.</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> agents/&lt;name&gt;.md — Read-Only Role Context</h3>
-    <p>Role definitions describe responsibilities, inputs, outputs, and permissions. Depending on the instructions and environment, the PM can read them directly or pass them to an appropriate subagent.</p>
+    <p>Role definitions describe responsibilities, inputs, outputs, and permissions. The PM reads these files directly and performs that role.</p>
     <div style="position:relative">
   <pre class="code-block">Contents of agents/reviewer.md (may share
 the same format as the Claude version):
@@ -127,11 +127,11 @@ given file and report a list of improvements.</pre>
   <!-- ── Section 2 ── -->
   <h2 id="section-2">2. Performing/Switching Roles</h2>
 
-  <p>Sequential role switching is one way to perform work in a single session. Current Codex can also use subagents with separate contexts where the environment and policy permit.</p>
+  <p>Sequential role switching is the only way to perform work in a single Codex session. With no separate-context subagent, parallelism is possible only across sessions (windows/terminals, worktrees).</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — Sequential Role-Switching by the PM</h3>
-    <p>In this example the PM reads role definitions and performs roles sequentially. Codex may also delegate to subagents with separate contexts in parallel when the environment and policy permit.</p>
+    <p>In this example the PM reads role definitions and performs roles sequentially. Codex cannot delegate to subagents, so parallelism means splitting windows or terminals into separate sessions.</p>
     <div style="position:relative">
   <pre class="code-block">User: "Review the session-expiry logic in
 src/auth/login.ts and fix any bugs you find."
@@ -152,16 +152,16 @@ within one session):
     <p>The exact same sequential role-switching approach as Codex Desktop App. Making the same natural-language request in a terminal is handled the same way, with the PM changing roles as it works.</p>
   </div>
 
-  <div class="warning-box">Sequential role switching is one way to perform work in a single session. Current Codex can also use subagents with separate contexts where the environment and policy permit.</div>
+  <div class="warning-box">Sequential role switching is the only way to perform work in a single Codex session. With no separate-context subagent, parallelism is possible only across sessions (windows/terminals, worktrees).</div>
 
   <hr>
 
   <!-- ── Section 3 ── -->
   <h2 id="section-3">3. Parallel Execution</h2>
 
-  <p>Parallel delegation is available when the environment and tools support it. Isolate write scopes and shared state, and follow project policy.</p>
+  <p>Codex parallelism is possible only across sessions (windows/terminals, worktrees). Isolate write scopes and shared state, and follow project policy.</p>
 
-  <div class="warning-box">Parallel delegation is available when the environment and tools support it. Isolate write scopes and shared state, and follow project policy.</div>
+  <div class="warning-box">Codex parallelism is possible only across sessions (windows/terminals, worktrees). Isolate write scopes and shared state, and follow project policy.</div>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — Cross-Session Parallelism via Multiple Windows</h3>
@@ -179,8 +179,8 @@ within one session):
     <tbody>
       <tr>
         <td>Parallel execution unit</td>
-        <td>When supported by the environment and policy, use within-session subagent delegation or separate window sessions.</td>
-        <td>When supported by the environment and policy, use within-session subagent delegation or separate terminal sessions.</td>
+        <td>Within-session subagent delegation does not exist. Use separate window sessions for parallelism.</td>
+        <td>Within-session subagent delegation does not exist. Use separate terminal sessions for parallelism.</td>
       </tr>
     </tbody>
   </table>

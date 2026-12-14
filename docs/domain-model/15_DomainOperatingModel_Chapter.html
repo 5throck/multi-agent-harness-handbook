@@ -121,7 +121,7 @@
         <line x1="330" y1="174" x2="330" y2="140" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
       </g>
     </svg>
-  <p class="fig-caption">그림 13-1. Process·Governance·Execution 세 그룹의 데이터가 Graph에서 하나의 연결된 실행 지식으로 모인다.</p>
+  <p class="fig-caption">그림 15-1. Process·Governance·Execution 세 그룹의 데이터가 Graph에서 하나의 연결된 실행 지식으로 모인다.</p>
   </div>
 
   <p>계층 구조도 명확하다. AI Workspace가 스키마와 계약을 소유하고(레이어 L0·L1), Domain Operating Model이 그 위에서 각 도메인의 운영 원리를 정의하며, Template(<code>templates/co-*/</code>)이 정확히 하나의 도메인을 패키징하고, Project(L3)가 그것을 실제 업무에 인스턴스화한다. 7장에서 본 L0→L1→L2→L3 계층과 도메인 운영 모델이 어떻게 포개지는지를 보여주는 것이다.</p>
@@ -179,7 +179,7 @@ stages:
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">co-deck 예시 — 경계가 phase와 나란히 맞물리지 않는다</text>
       </g>
     </svg>
-  <p class="fig-caption">그림 13-2. phase는 모든 variant에 공통인 PM 실행 순서, stage는 variant마다 다른 도메인 업무 흐름 — 두 축은 서로 독립적이다.</p>
+  <p class="fig-caption">그림 15-2. phase는 모든 variant에 공통인 PM 실행 순서, stage는 variant마다 다른 도메인 업무 흐름 — 두 축은 서로 독립적이다.</p>
   </div>
 
   <h3>기계가 먼저 만들고, 사람이 다듬는다</h3>
@@ -251,10 +251,10 @@ gates:
         <text x="505" y="100" text-anchor="middle" font-size="9" fill="var(--text-dim)">"2026-09-20 판정: proceed"</text>
       </g>
     </svg>
-  <p class="fig-caption">그림 13-3. 게이트는 통과해야 할 규칙의 선언이고, 결정 기록은 실제로 내려진 그 판정의 흔적이다.</p>
+  <p class="fig-caption">그림 15-3. 게이트는 통과해야 할 규칙의 선언이고, 결정 기록은 실제로 내려진 그 판정의 흔적이다.</p>
   </div>
 
-  <p>이 마이그레이션으로 9개 governed 템플릿의 절차에서 서술형 <code>quality_gates</code> 필드가 완전히 제거됐다. 품질 기준이 문장으로 흩어져 있는 대신, 이름과 담당자·입력·판정 결과를 가진 데이터가 된 것이다.</p>
+  <p>이 마이그레이션으로 9개 governed 템플릿 중 8개는 절차에서 서술형 <code>quality_gates</code> 필드가 완전히 제거됐다. 다만 co-deck에는 active 절차 2개(<code>lecture-deck-production</code>, <code>slidedata-derived-doc-sync</code>)에 이 필드가 남아 있다. 품질 기준이 문장으로 흩어져 있는 대신, 이름과 담당자·입력·판정 결과를 가진 데이터가 된 것이다.</p>
 
   <h2 id="s5">Graph — Domain Execution Graph</h2>
   <p>네 번째 그룹은 관계층이다. 참고 C에서 배운 스킬 관계 그래프(<code>docs/skill-graph.json</code>)는 매 <code>/sync</code>마다 원천 파일에서 다시 생성되는 투영(projection)이며, 그 자체는 1차 저장소가 아니다. Domain Execution Graph는 이 그래프 위에 얹는 <strong>어휘 프로파일</strong>이다 — 그래프에 <code>graph_profile: "deg/v2"</code> 표식이 붙고, 새 노드와 엣지 유형이 추가된다.</p>

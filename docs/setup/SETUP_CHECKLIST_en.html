@@ -105,8 +105,9 @@ git config --global user.email "you@example.com"</pre>
     <li>Confirm "Logged in" is displayed when running <code>gh auth status</code></li>
   </ul>
 
-  <h2 id="s6">6. Project Environment Setup (after cloning the repository)</h2>
-  <p>When using the <strong>co-develop</strong> or <strong>co-consult</strong> variants:</p>
+  <h2 id="s6">6. Project Environment Setup (in the Workshop Project Repository)</h2>
+  <p>Run the commands below in the root of the <strong>workshop project repository, not the setup repository</strong>. The setup repository has no <code>.env.sample</code>.</p>
+  <p>When using the <strong>co-develop</strong> or <strong>co-consult</strong> variants — in the project root:</p>
   <div style="position:relative">
     <pre class="code-block">cp .env.sample .env
 # Open the .env file and fill in the required values</pre>
@@ -117,17 +118,17 @@ git config --global user.email "you@example.com"</pre>
     <li>Entered required API keys / configuration values</li>
   </ul>
 
-  <p><strong>co-develop</strong> Python projects — use <strong>uv</strong> (required):</p>
+  <p><strong>co-consult</strong> variant Python dependencies — use <strong>uv</strong>:</p>
   <div style="position:relative">
-    <pre class="code-block">uv sync          # Install dependencies based on pyproject.toml
-# Or, if using requirements.txt:
-uv pip install -r requirements.txt</pre>
+    <pre class="code-block">uv venv                                       # Create .venv in the project root
+uv pip install -r python/requirements.txt</pre>
     <button class="copy-btn">Copy</button>
   </div>
   <ul class="chk-list">
     <li>Confirmed <code>uv</code> is installed and available (<code>uv --version</code>)</li>
-    <li>Installed Python dependencies via <code>uv</code></li>
+    <li>Installed <code>python/requirements.txt</code> dependencies via <code>uv</code></li>
   </ul>
+  <p><strong>co-develop</strong> has no Python dependency files (<code>python/</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>), so this step is not needed.</p>
 
   <div class="note"><strong>Docker</strong> is optional. Install it only if the facilitator specifically instructs you to. Add the <code>--docker</code> flag on macOS/Linux or the <code>-Docker</code> flag on Windows to the installation script.
   <ul class="chk-list" style="margin-top:8px;"><li><em>(Optional)</em> Confirm Docker is installed and the daemon is running</li></ul></div>

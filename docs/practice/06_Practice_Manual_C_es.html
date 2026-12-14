@@ -55,30 +55,30 @@
  <article class="reading">
   <div class="chapter-eyebrow">Cap.6 §1-C</div>
   <h1>Uso detallado de subagentes (Enfoque en Codex)</h1>
-  <p class="lead">La familia Codex no tiene un concepto que equivalga exactamente al subagente de Claude. En su lugar, un PM lee archivos de definición de rol y desempeña los roles en secuencia, y delega en un subagente con contexto propio solo cuando el entorno y las políticas lo permiten. Esta sección asume esa diferencia y cubre la definición de roles, el cambio de rol, las condiciones de la delegación en paralelo y el alcance de la automatización en el lado Codex.</p>
+  <p class="lead">La familia Codex no tiene un concepto que equivalga exactamente al subagente de Claude. En su lugar, un PM lee archivos de definición de rol y desempeña los roles en secuencia, y no hay subagente con contexto propio, así que el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees). Esta sección asume esa diferencia y cubre la definición de roles, el cambio de rol, las condiciones del paralelismo entre sesiones y el alcance de la automatización en el lado Codex.</p>
   <p class="source-line">Fuente: <a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">developers.openai.com/codex</a></p>
   <div class="keypoints">
     <div class="kp-title">Qué cubre esta sección</div>
     <ul>
       <li>Qué fija un archivo de definición de rol cuando registra juntos rol, entrada, salida y permisos</li>
-      <li>Cómo cambia de rol el PM en secuencia dentro de una sesión y cuándo se permite ceder el trabajo a otro contexto</li>
+      <li>Cómo cambia de rol el PM en secuencia dentro de una sesión y cuándo es posible el paralelismo entre sesiones</li>
       <li>Las colisiones que aparecen al repartir sesiones en varias ventanas cuando branch e index se comparten, y por qué se usa un worktree aparte</li>
       <li>Cuándo se disparan los ganchos SessionStart y UserPromptSubmit, y por qué el resto de puertas hay que comprobarlas a mano</li>
     </ul>
   </div>
 
-  <div class="warning-box">Codex admite subagentes con contextos separados. Este ejercicio también muestra el cambio secuencial de roles como alternativa. Compruebe las funciones disponibles y la política del repositorio.</div>
+  <div class="warning-box">Codex no tiene subagentes con contextos separados. Lee los archivos de definición de rol y desempeña los roles en secuencia, y el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees). Compruebe las funciones disponibles y la política del repositorio.</div>
 
   <hr>
 
   <!-- ── Sección 1 ── -->
   <h2 id="section-1">1. Definir roles</h2>
 
-  <p>Las definiciones de roles describen responsabilidades, entradas, salidas y permisos. Según las instrucciones y el entorno, el PM puede leerlas directamente o entregarlas a un subagente apropiado.</p>
+  <p>Las definiciones de roles describen responsabilidades, entradas, salidas y permisos. El PM las lee directamente y desempeña ese rol.</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> agents/&lt;name&gt;.md — Contexto de rol de solo lectura</h3>
-    <p>Las definiciones de roles describen responsabilidades, entradas, salidas y permisos. Según las instrucciones y el entorno, el PM puede leerlas directamente o entregarlas a un subagente apropiado.</p>
+    <p>Las definiciones de roles describen responsabilidades, entradas, salidas y permisos. El PM las lee directamente y desempeña ese rol.</p>
     <div style="position:relative">
   <pre class="code-block">Contenido de agents/reviewer.md (puede
 compartir el mismo formato que la
@@ -130,11 +130,11 @@ mejoras.</pre>
   <!-- ── Sección 2 ── -->
   <h2 id="section-2">2. Desempeñar/cambiar de rol</h2>
 
-  <p>Cambiar de rol secuencialmente es una forma de trabajar en una sesión. El Codex actual también puede usar subagentes con contextos separados cuando el entorno y la política lo permiten.</p>
+  <p>Cambiar de rol secuencialmente es la única forma de trabajar en una sesión de Codex. Al no haber subagentes con contextos separados, el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees).</p>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — Cambio de rol secuencial por el PM</h3>
-    <p>En este ejemplo el PM lee definiciones y realiza roles secuencialmente. Codex también puede delegar en paralelo a subagentes con contextos separados cuando el entorno y la política lo permiten.</p>
+    <p>En este ejemplo el PM lee definiciones y realiza roles secuencialmente. Codex no puede delegar en subagentes, así que el paralelismo consiste en repartir ventanas o terminales en sesiones separadas.</p>
     <div style="position:relative">
   <pre class="code-block">Usuario: "Revisa la lógica de expiración
 de sesión en src/auth/login.ts y corrige
@@ -157,16 +157,16 @@ dentro de una sesión):
     <p>El mismo enfoque exacto de cambio de rol secuencial que Codex Desktop App. Hacer la misma solicitud en lenguaje natural en una terminal se maneja de la misma forma, con el PM cambiando de rol a medida que trabaja.</p>
   </div>
 
-  <div class="warning-box">Cambiar de rol secuencialmente es una forma de trabajar en una sesión. El Codex actual también puede usar subagentes con contextos separados cuando el entorno y la política lo permiten.</div>
+  <div class="warning-box">Cambiar de rol secuencialmente es la única forma de trabajar en una sesión de Codex. Al no haber subagentes con contextos separados, el paralelismo solo es posible entre sesiones (ventanas/terminales, worktrees).</div>
 
   <hr>
 
   <!-- ── Sección 3 ── -->
   <h2 id="section-3">3. Ejecución paralela</h2>
 
-  <p>La delegación paralela está disponible cuando el entorno y las herramientas la admiten. Aísle las áreas de escritura y el estado compartido, y siga la política del proyecto.</p>
+  <p>El paralelismo de Codex solo es posible entre sesiones (ventanas/terminales, worktrees). Aísle las áreas de escritura y el estado compartido, y siga la política del proyecto.</p>
 
-  <div class="warning-box">La delegación paralela está disponible cuando el entorno y las herramientas la admiten. Aísle las áreas de escritura y el estado compartido, y siga la política del proyecto.</div>
+  <div class="warning-box">El paralelismo de Codex solo es posible entre sesiones (ventanas/terminales, worktrees). Aísle las áreas de escritura y el estado compartido, y siga la política del proyecto.</div>
 
   <div class="platform-block codexapp">
     <h3><span class="badge">Codex Desktop App</span> — Paralelismo entre sesiones mediante múltiples ventanas</h3>
@@ -184,8 +184,8 @@ dentro de una sesión):
     <tbody>
       <tr>
         <td>Unidad de ejecución paralela</td>
-        <td>Cuando el entorno y la política lo permitan, use delegación paralela a subagentes dentro de la sesión o sesiones en ventanas separadas.</td>
-        <td>Cuando el entorno y la política lo permitan, use delegación paralela a subagentes dentro de la sesión o sesiones en terminales separadas.</td>
+        <td>No existe delegación paralela a subagentes dentro de la sesión. Use sesiones en ventanas separadas para el paralelismo.</td>
+        <td>No existe delegación paralela a subagentes dentro de la sesión. Use sesiones en terminales separadas para el paralelismo.</td>
       </tr>
     </tbody>
   </table>

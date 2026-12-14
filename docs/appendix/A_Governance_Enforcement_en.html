@@ -68,7 +68,7 @@
     <li>What <strong>schemas, interfaces, or types</strong> the file exports</li>
     <li>Whether user instructions impose <strong>scope constraints</strong> on this task</li>
   </ul>
-  <p>Once the investigation completes, it emits a structured <code>[GATEGUARD] Pre-edit investigation complete</code> block with a risk level and recommendation. There are two modes — <strong>ask mode</strong> (Claude default) holds progress until the agent presents its findings, while <strong>deny mode</strong> (Gemini default; opt-in for Claude via <code>--mode deny</code>) hard-blocks the edit with exit code 2. Session state persists as PID-keyed JSON in <code>.gateguard-state/</code>, surviving hook process re-spawns. Safe paths such as <code>memory/</code> and <code>CHANGELOG.md</code> are exempt.</p>
+  <p>Once the investigation completes, it emits a structured <code>[GATEGUARD] Pre-edit investigation complete</code> block with a risk level and recommendation. There are two modes — <strong>ask mode</strong> (Claude default) holds progress until the agent presents its findings, while <strong>deny mode</strong> (Gemini default; opt-in for Claude via <code>--mode deny</code>) hard-blocks the edit with exit code 2. State is held per-invocation only — there is no cross-invocation state (the Phase 3 PID-keyed persistence in <code>.gateguard-state/</code> was withdrawn in v1.3.0; see the Phase 3 note below). Safe paths such as <code>memory/</code> and <code>CHANGELOG.md</code> are exempt.</p>
   <div class="note">
     The core insight of GateGuard: "most agent mistakes come from insufficient investigation." Just checking who imports a file before editing it filters out a large share of schema-breaking edits. The device does not make rule-breaking impossible — it makes <strong>proceeding without thinking properly</strong> impossible.
   </div>
@@ -78,7 +78,7 @@
   <ul>
     <li><strong>Phase 1 — Core infrastructure (P0)</strong>: the three-layer model, GateGuard hook + prompt + skill, JSON schemas for agent/skill frontmatter, prompt-defense baselines (encoding vigilance, abuse-pattern detection), and CONSTITUTION §11</li>
     <li><strong>Phase 2 — Hardening (P1)</strong>: command frontmatter schema, GateGuard <code>--mode ask|deny</code> configurability, Gemini <code>AfterTool</code> integration (<code>post-write-lifecycle-check.ts</code>), hook-reliability subprocess unit tests</li>
-    <li><strong>Phase 3 — Maturation (P2)</strong>: PID-keyed state persistence (<code>.gateguard-state/</code>), automated encoding vigilance in audit.ts (CRLF, homoglyphs, zero-width characters), and gating of high-value config files (<code>CLAUDE.md</code>, <code>CONSTITUTION.md</code>, <code>package.json</code>) via <code>GOVERNED_CONFIG_PATHS</code></li>
+    <li><strong>Phase 3 — Maturation (P2)</strong>: PID-keyed state persistence (<code>.gateguard-state/</code> — introduced in Phase 3, withdrawn in v1.3.0; only per-invocation state remains), automated encoding vigilance in audit.ts (CRLF, homoglyphs, zero-width characters), and gating of high-value config files (<code>CLAUDE.md</code>, <code>CONSTITUTION.md</code>, <code>package.json</code>) via <code>GOVERNED_CONFIG_PATHS</code></li>
   </ul>
   <p>The lesson is simple — governance is software too. Don't aim for completeness in the first version; grow it through core → hardening → maturation, absorbing real blockage cases along the way.</p>
 

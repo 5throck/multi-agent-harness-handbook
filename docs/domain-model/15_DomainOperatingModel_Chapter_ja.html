@@ -121,7 +121,7 @@
         <line x1="330" y1="174" x2="330" y2="140" stroke="var(--text-dim)" stroke-width="1.5" marker-end="url(#deg-arrow)"/>
       </g>
     </svg>
-  <p class="fig-caption">図13-1. Process・Governance・Executionの3グループのデータがGraphで一つのつながった実行知識に集約される。</p>
+  <p class="fig-caption">図15-1. Process・Governance・Executionの3グループのデータがGraphで一つのつながった実行知識に集約される。</p>
   </div>
 
   <p>階層構造も明確だ。AI Workspaceがスキーマと契約を所有し(L0・L1層)、Domain Operating Modelがその上で各ドメインの運用原理を定義し、Template(<code>templates/co-*/</code>)がちょうど一つのドメインをパッケージし、Project(L3)がそれを実際の業務にインスタンス化する。第7章で見たL0→L1→L2→L3階層とドメイン運用モデルがどう重なり合うかを示すものである。</p>
@@ -179,7 +179,7 @@ stages:
         <text x="20" y="215" font-size="10" fill="var(--text-dim)">co-deck の例 — 境界はphaseときれいには噛み合わない</text>
       </g>
     </svg>
-  <p class="fig-caption">図13-2. phaseは全variant共通のPM実行順序、stageはvariantごとに異なるドメイン業務フロー — 二つの軸は互いに独立している。</p>
+  <p class="fig-caption">図15-2. phaseは全variant共通のPM実行順序、stageはvariantごとに異なるドメイン業務フロー — 二つの軸は互いに独立している。</p>
   </div>
 
   <h3>機械が先に作り、人が仕上げる</h3>
@@ -251,10 +251,10 @@ gates:
         <text x="505" y="100" text-anchor="middle" font-size="9" fill="var(--text-dim)">"2026-09-20 判定: proceed"</text>
       </g>
     </svg>
-  <p class="fig-caption">図13-3. ゲートは通過すべきルールの宣言であり、判断記録は実際に下されたその判断の痕跡である。</p>
+  <p class="fig-caption">図15-3. ゲートは通過すべきルールの宣言であり、判断記録は実際に下されたその判断の痕跡である。</p>
   </div>
 
-  <p>この移行により、9つのgovernedテンプレートの手順から散文的な<code>quality_gates</code>フィールドが完全に削除された。品質基準が文として散らばる代わりに、名前・判断者・入力・判定結果を持つデータになったのだ。</p>
+  <p>この移行により、9つのgovernedテンプレートのうち8つでは手順から散文的な<code>quality_gates</code>フィールドが完全に削除された。ただしco-deckではactive手順2つ（<code>lecture-deck-production</code>、<code>slidedata-derived-doc-sync</code>）にこのフィールドが残っている。品質基準が文として散らばる代わりに、名前・判断者・入力・判定結果を持つデータになったのだ。</p>
 
   <h2 id="s5">Graph — Domain Execution Graph</h2>
   <p>第4のグループは関係層だ。参考Cで学んだスキル関係グラフ(<code>docs/skill-graph.json</code>)は毎回の<code>/sync</code>でソースファイルから再生成される投影(projection)であり、それ自体は一次ストアではない。Domain Execution Graphはこのグラフの上に重ねる<strong>語彙プロファイル</strong>だ — グラフに<code>graph_profile: "deg/v2"</code>マーカーが付き、新しいノードとエッジ型が追加される。</p>

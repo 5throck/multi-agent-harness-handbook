@@ -171,7 +171,7 @@ OpenAI 계열
   <hr>
 
   <h2 id="section-3">3. Codex Desktop App과 Codex CLI</h2>
-  <p>현재 Codex는 별도 컨텍스트를 가진 서브에이전트를 지원하며 환경과 설정에 따라 병렬 위임을 사용할 수 있다. 순차적 역할 전환도 한 가지 방법이다. 기능과 사용 권한은 해당 세션과 저장소 정책을 확인한다.</p>
+  <p>Codex에는 별도 컨텍스트를 가진 서브에이전트가 없다. 역할 파일을 읽고 순차로 수행하며, 병렬은 세션 간(창·터미널, worktree)으로만 가능하다. 기능과 사용 권한은 해당 세션과 저장소 정책을 확인한다.</p>
   <p>이 workspace의 Codex는 신뢰된 설정에서 SessionStart와 UserPromptSubmit 훅을 지원한다. 모든 Claude 이벤트나 게이트가 동일하게 지원된다고 가정하지 말고 CODEX.md와 실제 실행 기록을 확인한다.</p>
   <p>역할 정의는 agents/&lt;name&gt;.md에 둘 수 있다. 위임 전에 입력·출력·권한을 명확히 하고 공용 파일의 쓰기 범위를 분리한다.</p>
   <p><a href="https://learn.chatgpt.com/docs/agent-configuration/subagents">공식 서브에이전트 문서</a></p>
@@ -198,7 +198,7 @@ OpenAI 계열
         <td>(Agent Manager는 워크스페이스 단위. 별도 에이전트 정의 파일 개념보다 워크스페이스/프로젝트 단위 격리)</td>
         <td><code>.claude/agents/*.md</code> (사전 정의)</td>
         <td>오케스트레이터가 목표를 보고 동적으로 생성 (사전 정의 불필요)</td>
-        <td>Codex는 환경과 정책에 따라 별도 컨텍스트의 서브에이전트와 병렬 위임을 지원한다. 순차적 역할 전환도 가능하다.</td>
+        <td>별도 컨텍스트의 서브에이전트 없음 — <code>agents/&lt;name&gt;.md</code>를 읽기 전용 역할 컨텍스트로 읽고 순차 수행</td>
       </tr>
       <tr>
         <td>서브에이전트 호출 방식</td>
@@ -206,7 +206,7 @@ OpenAI 계열
         <td>Agent Manager에서 워크스페이스별 에이전트 생성</td>
         <td><code>Agent</code>/<code>Task</code> 도구</td>
         <td><code>/goal</code>(완주형) 또는 기본 단계별 확인형, <code>/agent</code>로 백그라운드 위임</td>
-        <td>Codex는 환경과 정책에 따라 별도 컨텍스트의 서브에이전트와 병렬 위임을 지원한다. 순차적 역할 전환도 가능하다.</td>
+        <td>호출 메커니즘 없음 — PM이 역할 파일을 읽고 그 역할을 순차 수행</td>
       </tr>
       <tr>
         <td>병렬 실행 단위</td>
@@ -214,7 +214,7 @@ OpenAI 계열
         <td>워크스페이스별 독립 에이전트 (Local Mode / New Worktree Mode)</td>
         <td>한 메시지에 여러 <code>Agent</code> 호출 / Agent Teams</td>
         <td>세션 내부(오케스트레이터가 여러 서브에이전트 병렬 실행) + 세션 간(터미널 여러 개)</td>
-        <td>위임과 병렬 작업은 실제 환경에서 지원 여부를 확인하고 공유 파일의 쓰기 범위를 분리한다.</td>
+        <td>세션 간(창·터미널 여러 개, worktree)으로만 가능하다. 공유 파일의 쓰기 범위를 분리한다.</td>
       </tr>
       <tr>
         <td>비대화형/자동화 실행</td>
@@ -267,7 +267,7 @@ OpenAI 계열
     <li><strong>여러 서로 다른 프로젝트를 동시에 감독하고 싶다면.</strong> Antigravity(Desktop)의 Agent Manager(워크스페이스 단위 격리)가 이런 시나리오에 맞춰 설계돼 있다.</li>
     <li>신뢰된 설정에서는 SessionStart와 UserPromptSubmit 훅을 사용할 수 있다. 나머지 게이트와 실제 실행은 설정과 로그를 확인한다.</li>
     <li><strong>서브에이전트를 일일이 정의하지 않고 오케스트레이터가 알아서 쪼개 주길 원한다면.</strong> Antigravity CLI(<code>agy</code>)가 목표만 주면 동적으로 서브에이전트를 만들어 준다. 대신 세부 제어는 상대적으로 덜하다.</li>
-    <li>Codex는 환경과 정책에 따라 별도 컨텍스트의 서브에이전트와 병렬 위임을 지원한다. 순차적 역할 전환도 가능하다.</li>
+    <li>Codex에는 별도 컨텍스트의 서브에이전트가 없다. 역할 파일을 읽고 순차 수행하며, 병렬은 세션 간(창·터미널, worktree)으로만 가능하다.</li>
   </ol>
 
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">

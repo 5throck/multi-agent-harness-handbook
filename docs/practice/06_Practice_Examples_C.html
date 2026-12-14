@@ -104,7 +104,7 @@
   </div>
 
   <div class="note" >
-    이 실습은 도구 중립적인 역할 명세와 순차적 역할 수행을 보여 준다. Codex는 환경과 정책이 허용하면 별도 컨텍스트의 서브에이전트 위임도 지원한다.
+    이 실습은 도구 중립적인 역할 명세와 순차적 역할 수행을 보여 준다. Codex에는 별도 컨텍스트의 서브에이전트가 없어 역할 파일을 읽고 순차 수행하며, 병렬은 세션 간(창·터미널, worktree)으로만 가능하다.
   </div>
 
   <div class="warning-box">
@@ -209,6 +209,12 @@ git -C ./setup status --short</pre>
   <div style="position:relative">
   <p>터미널을 다시 열었다면 저장소를 복제한 위치의 <code>setup</code> 디렉터리로 먼저 이동한다.</p>
   <pre class="code-block">bun setup-common.ts</pre>
+  <button class="copy-btn">복사</button>
+</div>
+
+  <p>검증을 마치면 설치 저장소를 벗어난다. 실습 폴더 <code>harness-lab/</code>는 <code>setup/</code> 안이 아니라 그 밖의 작업 디렉터리에 만든다.</p>
+  <div style="position:relative">
+  <pre class="code-block">cd ..</pre>
   <button class="copy-btn">복사</button>
 </div>
 
@@ -319,6 +325,18 @@ EOF</pre>
             </div>
           </div>
         </li>
+        <li>
+          <div class="step-content">
+            <strong>④ Git 저장소 초기화와 첫 커밋</strong>
+            <p>P-1은 커밋을 기준으로 worktree를 만든다. <code>git worktree add</code>에는 커밋된 HEAD가 필요하므로 <code>harness-lab/</code>을 Git 저장소로 초기화하고, 위에서 만든 파일을 첫 커밋에 넣는다. 첫 커밋이 없으면 P-1의 <code>git rev-parse --verify HEAD</code>가 실패한다.</p>
+            <div style="position:relative">
+              <pre class="code-block">git init
+git add AGENTS.md agents/reviewer.md
+git commit -m "역할 명세 추가"</pre>
+              <button class="copy-btn">복사</button>
+            </div>
+          </div>
+        </li>
       </ol>
 
       <div class="platform-block codexapp">
@@ -339,7 +357,7 @@ EOF</pre>
                 <button class="copy-btn">복사</button>
               </div>
               <div class="flow-box">
-                이 예제에서는 PM이 <code>agents/reviewer.md</code>를 역할 컨텍스트로 읽어 읽기 전용 검토를 수행한다. 환경과 정책에 따라 별도 서브에이전트 위임도 가능하다.
+                이 예제에서는 PM이 <code>agents/reviewer.md</code>를 역할 컨텍스트로 읽어 읽기 전용 검토를 직접 수행한다. Codex에는 별도 서브에이전트가 없다.
               </div>
             </div>
           </li>
@@ -374,7 +392,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        G-1의 역할 정의를 바탕으로 writer가 초안을 작성한 뒤 reviewer가 검토하는 순서를 관찰한다. 이 예는 같은 세션의 역할 전환을 보여 주지만, Codex는 환경과 정책이 허용하면 별도 컨텍스트의 서브에이전트에 위임할 수도 있다.
+        G-1의 역할 정의를 바탕으로 writer가 초안을 작성한 뒤 reviewer가 검토하는 순서를 관찰한다. 이 예는 같은 세션의 역할 전환을 보여 준다. Codex는 역할 파일을 읽고 순차 수행하며, 병렬은 세션 간(창·터미널, worktree)으로만 가능하다.
       </div>
 
       <div class="note">
@@ -403,7 +421,7 @@ EOF</pre>
           <text x="585" y="40" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="var(--accent-purple)">최종 결과물</text>
           <text x="585" y="55" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-size="10" fill="var(--accent-purple)">완성</text>
         </svg>
-        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">이 그림은 같은 세션에서 순차적으로 역할을 수행하는 한 가지 예다. 지원되는 환경에서는 별도 서브에이전트 위임도 가능하다.</p>
+        <p class="text-dim" style="text-align:center;margin-top:8px;font-size:12px;">이 그림은 같은 세션에서 순차적으로 역할을 수행하는 한 가지 예다. 병렬이 필요하면 세션을 나눈다.</p>
       </div>
 
       <div class="cmd-list">
@@ -496,13 +514,13 @@ EOF</pre>
                 <button class="copy-btn">복사</button>
               </div>
               <div class="flow-box">
-                PM은 <code>agents/writer.md</code>의 역할을 참고해 <code>draft.txt</code>를 만든 뒤 <code>agents/reviewer.md</code>에 따라 검토한다. 초안이 완료된 후 검토하도록 순서를 명시한다. 환경과 정책이 허용하면 별도 서브에이전트를 사용할 수도 있다.
+                PM은 <code>agents/writer.md</code>의 역할을 참고해 <code>draft.txt</code>를 만든 뒤 <code>agents/reviewer.md</code>에 따라 검토한다. 초안이 완료된 후 검토하도록 순서를 명시한다. Codex에는 별도 서브에이전트가 없어 PM이 두 역할을 순차로 수행한다.
               </div>
             </div>
           </li>
         </ol>
         <div class="warning-box">
-          의존 작업은 순서를 명시한다. 독립 작업은 환경과 정책이 허용하면 서브에이전트에 병렬 위임할 수 있다.
+          의존 작업은 순서를 명시한다. 독립 작업은 창·터미널을 나눠 세션 간으로만 병렬 실행할 수 있다.
         </div>
         <div class="tip-box">
           <strong>결과 확인</strong> — 채팅 화면에 <code>agents/writer.md</code> 읽기 → draft.txt 작성 → <code>agents/reviewer.md</code> 읽기 → 검토 결과 순서로 도구 호출이 표시되어야 정상이다. 완료 후 <code>harness-lab/draft.txt</code>를 열어 초안이 실제로 저장돼 있는지도 확인한다.
@@ -522,7 +540,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        요청을 바꾸며 역할 선택과 순서를 관찰한다. 독립 검토는 환경과 정책에 따라 병렬 위임할 수 있다.
+        요청을 바꾸며 역할 선택과 순서를 관찰한다. 독립 검토는 세션을 나눠 병렬로 실행할 수 있다.
       </div>
 
       <div style="background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:20px;margin:20px 0 28px;">
@@ -584,7 +602,7 @@ EOF</pre>
           <text x="525" y="200" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--accent)">결과</text>
           <text x="570" y="200" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="10" fill="var(--accent-green)" font-weight="600">순차 2회</text>
 
-          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">이 그림은 순차 예시다. 독립된 리뷰는 환경과 정책이 허용하면 병렬 위임할 수 있다.</text>
+          <text x="320" y="255" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI','Noto Sans KR',sans-serif" font-size="11" font-weight="600" fill="var(--text-dim)">이 그림은 순차 예시다. 독립 리뷰는 세션을 나눠 병렬로 실행한다.</text>
         </svg>
       </div>
 
@@ -619,7 +637,7 @@ EOF</pre>
                 <button class="copy-btn">복사</button>
               </div>
               <div class="flow-box">
-                초안이 준비된 뒤 reviewer 역할로 문법과 논리 관점을 검토한다. 순차 수행 또는 허용된 병렬 위임을 선택할 수 있다.
+                초안이 준비된 뒤 reviewer 역할로 문법과 논리 관점을 검토한다. Codex에서는 순차로 수행하며, 병렬이 필요하면 세션을 나눈다.
               </div>
             </div>
           </li>
@@ -656,7 +674,7 @@ EOF</pre>
     <div class="card-body">
 
       <div class="situation">
-        독립적인 두 초안을 동시에 만들 때 별도 세션을 사용할 수 있다. 지원되는 환경에서는 서브에이전트 병렬 위임도 가능하다. 공유 파일의 쓰기 충돌을 피한다.
+        독립적인 두 초안을 동시에 만들 때 별도 세션을 사용한다. Codex에는 별도 컨텍스트의 서브에이전트가 없어 병렬은 세션 간으로만 가능하다. 공유 파일의 쓰기 충돌을 피한다.
       </div>
 
       <div class="cmd-list">
@@ -681,7 +699,7 @@ git worktree list</pre><button class="copy-btn">복사</button></div>
       </div>
 
       <div class="related-cmds">
-        <strong>함께 보기:</strong> <a href="06_Practice_Manual_C.html#section-3">6장 §1-C Codex 상세 — 병렬 위임과 환경별 대안</a>
+        <strong>함께 보기:</strong> <a href="06_Practice_Manual_C.html#section-3">6장 §1-C Codex 상세 — 세션 간 병렬과 환경별 대안</a>
       </div>
 
     </div>
